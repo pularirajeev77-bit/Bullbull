@@ -35,6 +35,7 @@ and keeps your list/tree shape) · **list** = the whole list at once ·
 | [Plane><Text](#planetext) | `PlaneTextConverter.cs` | Plane → text, and text → plane |
 | [Leader Points](#leader-points) | `LeaderPoints.cs` | Leader line with a landing leg, from a plane |
 | [Format-RealNumbers](#format-realnumbers) | `FormatRealNumbers.cs` | Number -> text with exactly 14 decimals (exact value, no e-notation) |
+| [Compare](#compare) | `UniversalCompareFilter.cs` | Filter objects by a property (Key / Operator / Value), combine with And / Or / Not |
 
 ---
 
@@ -316,3 +317,40 @@ to even), and gives the same text.
 - Renamed `x` / `R` to `Number` / `Text`; metadata and tooltips added.
 - The algorithm was checked against Python's `Decimal` on 40,000 random values
   (identical); not compiled here (no Rhino) - test in Grasshopper.
+
+---
+
+## Compare
+
+**File:** `UniversalCompareFilter.cs`
+
+One component that builds a filter rule like `Layer.Parent contains "subtract"`,
+combines rules with And / Or / Not, shows the rule as text, and splits objects
+into Pass / Fail.
+
+| Input | Access | Meaning |
+|---|---|---|
+| `Objects` | list | Items to test: Rhino objects, referenced geometry, Guids, numbers, text |
+| `Key` | item | Property path, e.g. `Layer.Parent`, `Name`, `ObjectType`, `Layer.FullPath`, `UserText.Floor`. Empty = the item itself |
+| `Value` | item | Value to compare against. Empty = only combine the `Chain` filters |
+| `Operator` | item | Equal, Not equal, <, <=, >, >=, Contains, Starts with, Ends with, Text equals, Wildcards, Regular expression |
+| `IgnoreCase` | item | True = `WALL` and `wall` count as the same |
+| `Negate` | item | True = flips this component's final result (NOT) |
+| `Chain` | list | `Filter` outputs of other Compare components |
+| `Join` | item | `And` or `Or`: how `Chain` and this rule combine |
+
+| Output | Meaning |
+|---|---|
+| `Filter` | The finished filter. Connect it to another Compare's `Chain` |
+| `Expression` | The rule as text, e.g. `x => (x.Layer.Parent.Contains("subtract")) & (x.ObjectType = "Mesh")` |
+| `Pass` | Objects that match (referenced objects keep their Rhino link) |
+| `Fail` | Objects that do not match |
+| `Mask` | True / False per object, for Cull Pattern or Dispatch |
+
+**Good to know**
+- If `Operator` is not connected, a drop-down list with all operators is created and
+  connected automatically (in place of a right-click menu).
+- Numbers are compared as numbers (`12.5 > 3`), with a tiny tolerance for `=`.
+- A bad pattern or a missing key gives a warning and a False, never a crash.
+- Compiled against RhinoCommon 8 / Grasshopper 8 (0 errors, 0 warnings); 47 logic
+  tests pass. The canvas drop-down and real referenced objects still need a test in Rhino.
