@@ -22,9 +22,9 @@ public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
 		List<Point3d> Points,
-		ref object PtA,
-		ref object PtB,
-		ref object MaxDist)
+		ref object PointA,
+		ref object PointB,
+		ref object MaxDistance)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "FarthestPair";
@@ -37,20 +37,20 @@ public class Script_Instance : GH_ScriptInstance
 
       SetTip(this.Component.Params.Input, 0, "Points",
         "The points to search (need at least 2). List access.");
-      SetTip(this.Component.Params.Output, 0, "PtA",
+      SetTip(this.Component.Params.Output, 0, "PointA",
         "One end of the farthest pair.");
-      SetTip(this.Component.Params.Output, 1, "PtB",
+      SetTip(this.Component.Params.Output, 1, "PointB",
         "The other end of the farthest pair.");
-      SetTip(this.Component.Params.Output, 2, "MaxDist",
-        "Distance between PtA and PtB.");
+      SetTip(this.Component.Params.Output, 2, "MaxDistance",
+        "Distance between PointA and PointB.");
     }
 
     // --- Safety: handle empty or insufficient input ---
     if (Points == null || Points.Count < 2)
     {
-      PtA = Point3d.Unset;
-      PtB = Point3d.Unset;
-      MaxDist = 0.0;
+      PointA = Point3d.Unset;
+      PointB = Point3d.Unset;
+      MaxDistance = 0.0;
       return;
     }
 
@@ -77,9 +77,9 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // --- Outputs ---
-    PtA = pointA;
-    PtB = pointB;
-    MaxDist = maxDist;
+    PointA = pointA;
+    PointB = pointB;
+    MaxDistance = maxDist;
   }
 
   private void SetTip(System.Collections.Generic.IList<IGH_Param> ps, int i, string name, string tip)

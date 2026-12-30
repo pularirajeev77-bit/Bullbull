@@ -17,7 +17,7 @@
 
   Outputs:
     SortedPoints    : List<Point3d> - Points in sorted order
-    UVParams        : List<Point2d> - Their (u, v) on the surface
+    UVParameters        : List<Point2d> - Their (u, v) on the surface
     OriginalIndices : List<int>     - Index of each sorted point in the input list
 */
 #endregion
@@ -40,7 +40,7 @@ public class Script_Instance : GH_ScriptInstance
         bool SortUFirst,
         double Tolerance,
         ref object SortedPoints,
-        ref object UVParams,
+        ref object UVParameters,
         ref object OriginalIndices)
     {
         // Metadata + pin tooltips (kept up to date)
@@ -60,7 +60,7 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(pi, "Tolerance", "Points whose primary parameter differs by less than this form one row. Surface parameter units. 0 = 0.001. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "SortedPoints", "The points in sorted order, row by row.");
-            SetTip(po, "UVParams", "(u, v) of each sorted point on the surface.");
+            SetTip(po, "UVParameters", "(u, v) of each sorted point on the surface.");
             SetTip(po, "OriginalIndices", "Index of each sorted point in the input list.");
         }
 
@@ -120,7 +120,7 @@ public class Script_Instance : GH_ScriptInstance
             }
 
         SortedPoints    = sortedPts;
-        UVParams        = sortedUVs;
+        UVParameters        = sortedUVs;
         OriginalIndices = sortedIdx;
         Component.Message = "SurfaceUVSort v0.0.1 | " + rows.Count + " rows";
     }

@@ -42,7 +42,7 @@ Removes **duplicate points** from a list. Two points closer together than
 
 | Output | Meaning |
 |---|---|
-| `UniquePts` | The points with duplicates removed |
+| `UniquePoints` | The points with duplicates removed |
 
 **Good to know**
 - This is a real **distance** test, so points a hair apart still merge. The
@@ -68,9 +68,9 @@ between them - useful for the overall span or bounding size of a point set.
 
 | Output | Meaning |
 |---|---|
-| `PtA` | One end of the farthest pair |
-| `PtB` | The other end |
-| `MaxDist` | Distance between `PtA` and `PtB` |
+| `PointA` | One end of the farthest pair |
+| `PointB` | The other end |
+| `MaxDistance` | Distance between `PointA` and `PointB` |
 
 **Good to know**
 - Fewer than 2 points returns unset points and a distance of 0.
@@ -92,9 +92,9 @@ between them - useful for spotting the tightest spacing or near-collisions.
 
 | Output | Meaning |
 |---|---|
-| `PtA` | One of the two closest points |
-| `PtB` | The other |
-| `MinDist` | Distance between `PtA` and `PtB` |
+| `PointA` | One of the two closest points |
+| `PointB` | The other |
+| `MinDistance` | Distance between `PointA` and `PointB` |
 
 **Good to know**
 - Fewer than 2 points returns unset points and a distance of 0.
@@ -114,22 +114,22 @@ normal to define which way is up.
 | Input | Access | Meaning |
 |---|---|---|
 | `Points` | list | The points to sort |
-| `Crv` | item | The dividing curve. Left/Right follow the curve's direction |
-| `Pln` | item | Plane whose normal defines "up" for the test. Invalid = World XY |
+| `Curve` | item | The dividing curve. Left/Right follow the curve's direction |
+| `Plane` | item | Plane whose normal defines "up" for the test. Invalid = World XY |
 
 | Output | Meaning |
 |---|---|
-| `LeftPts` | Points on the left |
-| `RightPts` | Points on the right (points exactly on the curve go here) |
-| `LeftIdx` | Original indices of the left points |
-| `RightIdx` | Original indices of the right points |
+| `LeftPoints` | Points on the left |
+| `RightPoints` | Points on the right (points exactly on the curve go here) |
+| `LeftIndices` | Original indices of the left points |
+| `RightIndices` | Original indices of the right points |
 
 **Good to know**
 - "Left" and "Right" depend on the **curve's direction** - flip the curve to
   swap the two sides.
-- The `Pln` normal sets which way is up; with World XY, left/right are as seen
-  from above. Points sitting exactly on the curve go to `RightPts`.
-- Use `LeftIdx` / `RightIdx` to pull matching data from other lists.
+- The `Plane` normal sets which way is up; with World XY, left/right are as seen
+  from above. Points sitting exactly on the curve go to `RightPoints`.
+- Use `LeftIndices` / `RightIndices` to pull matching data from other lists.
 
 ---
 
@@ -142,21 +142,21 @@ For each **branch of curves**, tests which of the points lie **on** a curve
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | tree | Curves to test against. Each branch is tested on its own |
-| `Pts` | list | The points to test (the same list is used for every branch) |
-| `Tol` | item | A point counts as "on" if it is within this distance. 0 or less uses the model tolerance |
+| `Curve` | tree | Curves to test against. Each branch is tested on its own |
+| `Points` | list | The points to test (the same list is used for every branch) |
+| `Tolerance` | item | A point counts as "on" if it is within this distance. 0 or less uses the model tolerance |
 
 | Output | Meaning |
 |---|---|
-| `OnCrv` | Per branch: True/False for each point - is it on any curve in that branch? |
-| `OnIdx` | Per branch: indices of the points that ARE on a curve |
-| `OffIdx` | Per branch: indices of the points that are NOT on any curve |
+| `OnCurve` | Per branch: True/False for each point - is it on any curve in that branch? |
+| `OnIndices` | Per branch: indices of the points that ARE on a curve |
+| `OffIndices` | Per branch: indices of the points that are NOT on any curve |
 
 **Good to know**
 - The same point list is compared against every curve branch, so you get one
   set of results per branch (matching the curve tree's paths).
-- A point is "on" if it lies within `Tol` of any curve in that branch.
-- `OnIdx` / `OffIdx` are positions in the input `Pts` list, for pulling
+- A point is "on" if it lies within `Tolerance` of any curve in that branch.
+- `OnIndices` / `OffIndices` are positions in the input `Points` list, for pulling
   matching data from other lists.
 
 ---
@@ -170,12 +170,12 @@ for ordering scattered points into a clean loop or fan.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Pts` | list | The points to sort |
-| `Pln` | item | Plane to sort around: origin = centre, X axis = angle 0, normal = CCW direction. Invalid = World XY |
+| `Points` | list | The points to sort |
+| `Plane` | item | Plane to sort around: origin = centre, X axis = angle 0, normal = CCW direction. Invalid = World XY |
 
 | Output | Meaning |
 |---|---|
-| `SortedPts` | The points ordered counter-clockwise, starting from the plane's X axis |
+| `SortedPoints` | The points ordered counter-clockwise, starting from the plane's X axis |
 
 **Good to know**
 - Angle is measured in the plane, so points are flattened onto it first - the
@@ -204,7 +204,7 @@ Key = `XMult * X^2 + YMult * Y^2 + ZMult * Z^2`
 
 | Output | Meaning |
 |---|---|
-| `SortedPts` | The points ordered by key, smallest first |
+| `SortedPoints` | The points ordered by key, smallest first |
 | `Indices` | Original index of each sorted point |
 | `Keys` | The key value of each point, in sorted order |
 
@@ -237,7 +237,7 @@ axis and points inside each row along the other axis.
 | Output | Meaning |
 |---|---|
 | `SortedPoints` | Points in sorted order |
-| `UVParams` | Their `(u, v)` on the surface |
+| `UVParameters` | Their `(u, v)` on the surface |
 | `OriginalIndices` | Index of each sorted point in the input |
 
 **Good to know**

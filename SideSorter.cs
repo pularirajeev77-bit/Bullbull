@@ -22,12 +22,12 @@ public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
 		List<Point3d> Points,
-		Curve Crv,
-		Plane Pln,
-		ref object LeftPts,
-		ref object RightPts,
-		ref object LeftIdx,
-		ref object RightIdx)
+		Rhino.Geometry.Curve Curve,
+		Rhino.Geometry.Plane Plane,
+		ref object LeftPoints,
+		ref object RightPoints,
+		ref object LeftIndices,
+		ref object RightIndices)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "SideSorter";
@@ -40,32 +40,32 @@ public class Script_Instance : GH_ScriptInstance
 
       SetTip(this.Component.Params.Input, 0, "Points",
         "Points to sort into left and right of the curve. List access.");
-      SetTip(this.Component.Params.Input, 1, "Crv",
+      SetTip(this.Component.Params.Input, 1, "Curve",
         "The dividing curve. 'Left'/'Right' follow the curve's direction. Item access.");
-      SetTip(this.Component.Params.Input, 2, "Pln",
+      SetTip(this.Component.Params.Input, 2, "Plane",
         "Plane whose normal defines 'up' for the left/right test. Invalid = World XY. Item access.");
-      SetTip(this.Component.Params.Output, 0, "LeftPts",
+      SetTip(this.Component.Params.Output, 0, "LeftPoints",
         "Points on the left of the curve.");
-      SetTip(this.Component.Params.Output, 1, "RightPts",
+      SetTip(this.Component.Params.Output, 1, "RightPoints",
         "Points on the right of the curve (points exactly on the curve go here).");
-      SetTip(this.Component.Params.Output, 2, "LeftIdx",
+      SetTip(this.Component.Params.Output, 2, "LeftIndices",
         "Original indices of the left points.");
-      SetTip(this.Component.Params.Output, 3, "RightIdx",
+      SetTip(this.Component.Params.Output, 3, "RightIndices",
         "Original indices of the right points.");
     }
 
     // --- Safety checks ---
-    if (Points == null || Points.Count == 0 || Crv == null || !Crv.IsValid)
+    if (Points == null || Points.Count == 0 || Curve == null || !Curve.IsValid)
     {
-      LeftPts = new List<Point3d>();
-      RightPts = new List<Point3d>();
-      LeftIdx = new List<int>();
-      RightIdx = new List<int>();
+      LeftPoints = new List<Point3d>();
+      RightPoints = new List<Point3d>();
+      LeftIndices = new List<int>();
+      RightIndices = new List<int>();
       return;
     }
 
     // Default to WorldXY if plane is invalid
-    Plane plane = Pln.IsValid ? Pln : Plane.WorldXY;
+    Rhino.Geometry.Plane plane = Plane.IsValid ? Plane : Rhino.Geometry.Plane.WorldXY;
 
     // --- Initialize outputs ---
     List<Point3d> leftPts = new List<Point3d>();
@@ -79,13 +79,13 @@ public class Script_Instance : GH_ScriptInstance
       Point3d pt = Points[i];
 
       double t;
-      if (!Crv.ClosestPoint(pt, out t)) continue;
+      if (!Curve.ClosestPoint(pt, out t)) continue;
 
-      Point3d crvPt = Crv.PointAt(t);
+      Point3d crvPt = Curve.PointAt(t);
       Vector3d vec = pt - crvPt;
 
       // Cross product of curve tangent and test vector
-      Vector3d tangent = Crv.TangentAt(t);
+      Vector3d tangent = Curve.TangentAt(t);
       Vector3d cross = Vector3d.CrossProduct(tangent, vec);
 
       // Dot with plane normal to determine which side
@@ -107,10 +107,10 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // --- Outputs ---
-    LeftPts = leftPts;
-    RightPts = rightPts;
-    LeftIdx = leftIdx;
-    RightIdx = rightIdx;
+    LeftPoints = leftPts;
+    RightPoints = rightPts;
+    LeftIndices = leftIdx;
+    RightIndices = rightIdx;
   }
 
   private void SetTip(System.Collections.Generic.IList<IGH_Param> ps, int i, string name, string tip)

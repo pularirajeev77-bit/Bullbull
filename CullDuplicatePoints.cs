@@ -20,7 +20,7 @@ using Grasshopper.Kernel.Types;
 
 public class Script_Instance : GH_ScriptInstance
 {
-  private void RunScript(List<Point3d> Points, double Tolerance, ref object UniquePts)
+  private void RunScript(List<Point3d> Points, double Tolerance, ref object UniquePoints)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "CullDuplicatePoints";
@@ -35,14 +35,14 @@ public class Script_Instance : GH_ScriptInstance
         "The points to de-duplicate (list). List access.");
       SetTip(this.Component.Params.Input, 1, "Tolerance",
         "Two points closer than this are treated as the same. 0 or less uses the model tolerance. Item access.");
-      SetTip(this.Component.Params.Output, 0, "UniquePts",
+      SetTip(this.Component.Params.Output, 0, "UniquePoints",
         "The points with duplicates removed, first occurrence of each kept.");
     }
 
     // --- Safety: handle empty input ---
     if (Points == null || Points.Count == 0)
     {
-      UniquePts = new List<Point3d>();
+      UniquePoints = new List<Point3d>();
       return;
     }
 
@@ -58,7 +58,7 @@ public class Script_Instance : GH_ScriptInstance
 
     if (valid.Count == 0)
     {
-      UniquePts = new List<Point3d>();
+      UniquePoints = new List<Point3d>();
       return;
     }
 
@@ -70,7 +70,7 @@ public class Script_Instance : GH_ScriptInstance
     // Point3d.CullDuplicates does a proper within-tolerance cull.
     Point3d[] culled = Point3d.CullDuplicates(valid, tol);
 
-    UniquePts = (culled != null) ? new List<Point3d>(culled) : valid;
+    UniquePoints = (culled != null) ? new List<Point3d>(culled) : valid;
   }
 
   private void SetTip(System.Collections.Generic.IList<IGH_Param> ps, int i, string name, string tip)

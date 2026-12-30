@@ -20,7 +20,7 @@ using Grasshopper.Kernel.Types;
 
 public class Script_Instance : GH_ScriptInstance
 {
-  private void RunScript(List<Point3d> Pts, Plane Pln, ref object SortedPts)
+  private void RunScript(List<Point3d> Points, Rhino.Geometry.Plane Plane, ref object SortedPoints)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "RadialSort";
@@ -31,23 +31,23 @@ public class Script_Instance : GH_ScriptInstance
       this.Component.Message = "RadialSort v0.0.1";
       this.Component.Description = "Sorts points by angle around a plane, counter-clockwise.";
 
-      SetTip(this.Component.Params.Input, 0, "Pts",
+      SetTip(this.Component.Params.Input, 0, "Points",
         "Points to sort by angle around the plane. List access.");
-      SetTip(this.Component.Params.Input, 1, "Pln",
+      SetTip(this.Component.Params.Input, 1, "Plane",
         "Plane to sort around. Its origin is the centre, its X axis is angle 0, and its normal sets the CCW direction. Invalid = World XY. Item access.");
-      SetTip(this.Component.Params.Output, 0, "SortedPts",
+      SetTip(this.Component.Params.Output, 0, "SortedPoints",
         "The points ordered counter-clockwise, starting from the plane's X axis.");
     }
 
     // --- Safety ---
-    if (Pts == null || Pts.Count == 0)
+    if (Points == null || Points.Count == 0)
     {
-      SortedPts = new List<Point3d>();
+      SortedPoints = new List<Point3d>();
       return;
     }
 
     // Default to WorldXY if plane is invalid
-    Plane plane = Pln.IsValid ? Pln : Plane.WorldXY;
+    Rhino.Geometry.Plane plane = Plane.IsValid ? Plane : Rhino.Geometry.Plane.WorldXY;
 
     Point3d origin = plane.Origin;
     Vector3d xAxis = plane.XAxis;
@@ -57,7 +57,7 @@ public class Script_Instance : GH_ScriptInstance
     // Tuple stores: <Angle, OriginalPoint>
     List<Tuple<double, Point3d>> anglePairs = new List<Tuple<double, Point3d>>();
 
-    foreach (Point3d pt in Pts)
+    foreach (Point3d pt in Points)
     {
       Vector3d vec = pt - origin;
 
@@ -80,7 +80,7 @@ public class Script_Instance : GH_ScriptInstance
     foreach (var pair in anglePairs)
       sorted.Add(pair.Item2);
 
-    SortedPts = sorted;
+    SortedPoints = sorted;
   }
 
   private void SetTip(System.Collections.Generic.IList<IGH_Param> ps, int i, string name, string tip)

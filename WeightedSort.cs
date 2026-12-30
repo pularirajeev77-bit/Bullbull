@@ -25,7 +25,7 @@ public class Script_Instance : GH_ScriptInstance
 		double XMult,
 		double YMult,
 		double ZMult,
-		ref object SortedPts,
+		ref object SortedPoints,
 		ref object Indices,
 		ref object Keys)
   {
@@ -46,7 +46,7 @@ public class Script_Instance : GH_ScriptInstance
         "Weight on Y. The key uses YMult * Y squared. Item access.");
       SetTip(this.Component.Params.Input, 3, "ZMult",
         "Weight on Z. The key uses ZMult * Z squared. Item access.");
-      SetTip(this.Component.Params.Output, 0, "SortedPts",
+      SetTip(this.Component.Params.Output, 0, "SortedPoints",
         "The points ordered by their key, smallest first.");
       SetTip(this.Component.Params.Output, 1, "Indices",
         "Original index of each sorted point.");
@@ -57,7 +57,7 @@ public class Script_Instance : GH_ScriptInstance
     // --- Safety check ---
     if (Points == null || Points.Count == 0)
     {
-      SortedPts = new List<Point3d>();
+      SortedPoints = new List<Point3d>();
       Indices = new List<int>();
       Keys = new List<double>();
       return;
@@ -100,7 +100,7 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // --- Assign Outputs ---
-    SortedPts = sortedPts;
+    SortedPoints = sortedPts;
     Indices = sortedIdx;
     Keys = sortedKeys;
   }
