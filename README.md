@@ -1,24 +1,8 @@
-# Bullbull - `subd` branch
+# Bullbull - SubD
 
 C# script components for **Rhino 8 Grasshopper**: SubD tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) &middot;
-[`intersect`](https://github.com/pularirajeev77-bit/Bullbull/tree/intersect) &middot;
-[`shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/shape) &middot;
-[`grid`](https://github.com/pularirajeev77-bit/Bullbull/tree/grid) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -31,13 +15,13 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [SubDCrease](#subdcrease) | `SubDEdgeCrease.cs` | Creases or smooths chosen SubD edges by edge index |
+| [SubDEdgeCrease](#subdedgecrease) | `SubDEdgeCrease.cs` | Creases or smooths chosen SubD edges by edge index |
 
 ---
 
-## SubDCrease
+## SubDEdgeCrease
 
-**File:** `SubDEdgeCrease.cs` &middot; Component name: *SubD Edge Crease Manager* &middot; v2.1
+**File:** `SubDEdgeCrease.cs` &middot; v0.0.1
 
 Creases or smooths chosen **edges of SubD objects**, picked by edge index. Crease edges give sharp
 lines on the SubD's limit surface; smooth edges blend into the surrounding faces. Works on
@@ -69,7 +53,7 @@ same path. If there is none, branch `{0}` is used - so one flat list of indices 
   cleared, so the limit surface and display rebuild correctly.
 - Indices outside the SubD's edge range are skipped with a warning.
 
-**v2.1 fixes**
+**Fixes**
 - **Wrong edges:** edges were looked up with `Edges.Find(index)`, which searches by edge **ID**,
   not by position. IDs don't start at 0, so index 0 matched nothing, other indices hit a different
   edge, and the last edge was refused. Edges are now taken by position.

@@ -1,7 +1,7 @@
 /*
-  Component : SubD Edge Crease Manager  (nickname: SubDCrease)
+  Component : SubDEdgeCrease
   Author    : Rajeev Pulari
-  Version   : 2.1  (2026-10-15)
+  Version   : 0.0.1  (2026-10-15)
   Platform  : Rhino 8 | Grasshopper C# Script
 
   Purpose
@@ -26,8 +26,8 @@
   Branch matching: each SubD branch uses the EdgeIndices / CreaseValues branch
   with the same path; if that path does not exist, branch {0} is used for all.
 
-  v2.1 changes
-  ------------
+  Changes
+  -------
   - Wrong edges: edges were looked up with Edges.Find(index), which searches
     by edge ID, not by position. Rhino's edge IDs do not start at 0, so index
     0 matched nothing, every other index hit a different edge, and the last
@@ -67,7 +67,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object ChangedEdges)
     {
         SetMetadata();
-        Component.Message = "SubD Crease v2.1";
+        Component.Message = "SubDEdgeCrease v0.0.1";
 
         var outTree = new DataTree<SubD>();
         var changedTree = new DataTree<int>();
@@ -159,7 +159,7 @@ public class Script_Instance : GH_ScriptInstance
 
         CreasedSubDs = outTree;
         ChangedEdges = changedTree;
-        Component.Message = "SubD Crease v2.1\n" + creased + " creased, " + smoothed + " smoothed";
+        Component.Message = "SubDEdgeCrease v0.0.1\n" + creased + " creased, " + smoothed + " smoothed";
     }
 
     // Branch with the same path, else branch {0}, else empty.
@@ -176,16 +176,16 @@ public class Script_Instance : GH_ScriptInstance
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "SubD Edge Crease Manager";
-        Component.NickName = "SubDCrease";
+        Component.Name = "SubDEdgeCrease";
+        Component.NickName = "SubDEdgeCrease";
         Component.Description =
             "Creases or smooths SubD edges by edge index (Rhino's edge order). Works on copies; " +
-            "vertex tags are updated so the limit surface evaluates correctly. Rajeev Pulari, v2.1.";
+            "vertex tags are updated so the limit surface evaluates correctly. Rajeev Pulari, v0.0.1.";
 
         var ins = Component.Params.Input;
-        SetTip(ins, "SubDs", "SubD objects to modify (tree). They are copied - the originals are not changed.");
-        SetTip(ins, "EdgeIndices", "Edge indices to change, in Rhino's edge order (0 = first edge). Branch matched by path, else branch {0}.");
-        SetTip(ins, "CreaseValues", "Per index: > 0 = Crease, <= 0 = Smooth. Shorter list reuses its last value. Empty = all Crease.");
+        SetTip(ins, "SubDs", "SubD objects to modify (tree). They are copied - the originals are not changed. Tree access.");
+        SetTip(ins, "EdgeIndices", "Edge indices to change, in Rhino's edge order (0 = first edge). Branch matched by path, else branch {0}. Tree access.");
+        SetTip(ins, "CreaseValues", "Per index: > 0 = Crease, <= 0 = Smooth. Shorter list reuses its last value. Empty = all Crease. Tree access.");
 
         var outs = Component.Params.Output;
         SetTip(outs, "CreasedSubDs", "Copies of the SubDs with the new edge tags (same tree as SubDs).");
