@@ -1,6 +1,6 @@
 # Bullbull
 
-83 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
+84 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
 
 **Where is the code?** This page (`main`) is only the index. Each topic has its own
 branch with its codes and a full guide. Click a branch or a code below to open it.
@@ -19,7 +19,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | [`Model`](https://github.com/pularirajeev77-bit/Bullbull/tree/Model) | Bake and export (DWG, DXF, AI) | 5 |
 | [`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) | Planes | 1 |
 | [`Point`](https://github.com/pularirajeev77-bit/Bullbull/tree/Point) | Sort and filter points | 8 |
-| [`Shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/Shape) | Interlocking notches | 1 |
+| [`Shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/Shape) | Interlocking notches and recesses | 2 |
 | [`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) | Space-frame nodes and hardware | 3 |
 | [`SubD`](https://github.com/pularirajeev77-bit/Bullbull/tree/SubD) | SubD edges | 1 |
 | [`Surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/Surface) | Edit and analyse surfaces | 7 |
@@ -129,6 +129,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | Code | Version | What it does |
 |---|---|---|
 | [HybridInterlockNotcher](https://github.com/pularirajeev77-bit/Bullbull/blob/Shape/HybridInterlockNotcher.cs) | 0.0.1 | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
+| [SplitRecess](https://github.com/pularirajeev77-bit/Bullbull/blob/Shape/SplitRecess.cs) | 0.0.1 | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
 
 ### SpaceFrame
 
