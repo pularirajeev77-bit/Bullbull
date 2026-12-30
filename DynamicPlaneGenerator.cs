@@ -1,7 +1,7 @@
 /*
-  Component : Dynamic Plane Generator  (nickname: CamPlane)
+  Component : DynamicPlaneGenerator
   Author    : Rajeev Pulari
-  Version   : 2.1  (2026-10-09)
+  Version   : 0.0.1  (2026-10-09)
   Platform  : Rhino 8 | Grasshopper C# Script
 
   Purpose
@@ -20,8 +20,8 @@
   -------
   Planes       One camera-facing plane per point, same order as Points.
 
-  v2.1 changes
-  ------------
+  Changes
+  -------
   - Wrong / missing pin names and tooltips: they were set by pin POSITION, and
     Rhino 8 script components can have an extra "out" pin first, so the
     "Planes" tooltip landed on the wrong pin. It also overwrote each pin's Name
@@ -191,16 +191,16 @@ public class Script_Instance : GH_ScriptInstance
   {
     if (Component == null || !PinsChanged()) return;
 
-    Component.Name = "Dynamic Plane Generator";
-    Component.NickName = "CamPlane";
+    Component.Name = "DynamicPlaneGenerator";
+    Component.NickName = "DynamicPlaneGenerator";
     Component.Description =
       "Planes at points that face the active viewport's camera (X = screen right, Y = screen up). " +
-      "AutoRefresh keeps them facing you while you orbit. Rajeev Pulari, v2.1.";
+      "AutoRefresh keeps them facing you while you orbit. Rajeev Pulari, v0.0.1.";
 
     SetTip(Component.Params.Input, "Points",
-      "Points to place planes at (list or tree). One plane per point, same order.");
+      "Points to place planes at (list or tree). One plane per point, same order. List access.");
     SetTip(Component.Params.Input, "AutoRefresh",
-      "True = planes follow the camera as you orbit/pan/zoom (re-solves only when the camera moves). False = fixed.");
+      "True = planes follow the camera as you orbit/pan/zoom (re-solves only when the camera moves). False = fixed. Item access.");
     SetTip(Component.Params.Output, "Planes",
       "Camera-facing planes: X = screen right, Y = screen up, normal toward the viewer.");
   }

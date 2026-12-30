@@ -1,14 +1,8 @@
-# Bullbull - `Plane` branch
+# Bullbull - Plane
 
 C# script components for **Rhino 8 Grasshopper**: plane tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve tools) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (general utilities) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) (point tools) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) (surface tools) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -23,13 +17,13 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [CamPlane](#camplane) | `DynamicPlaneGenerator.cs` | Planes at points that face the camera |
+| [DynamicPlaneGenerator](#dynamicplanegenerator) | `DynamicPlaneGenerator.cs` | Planes at points that face the camera |
 
 ---
 
-## CamPlane
+## DynamicPlaneGenerator
 
-**File:** `DynamicPlaneGenerator.cs` &middot; Component name: *Dynamic Plane Generator* &middot; v2.1
+**File:** `DynamicPlaneGenerator.cs` &middot; v0.0.1
 
 Makes a plane at each point that **faces the active viewport's camera** - X = screen right,
 Y = screen up, normal toward you. Handy for text tags, icons or symbols that should always
@@ -53,7 +47,7 @@ The message shows **Auto-Refreshing** or **Static**.
 - No points, or no active view, gives a warning and no output.
 - A deleted component unhooks itself, so it cannot keep re-solving in the background.
 
-**v2.1 fixes**
+**Fixes**
 - **Pin names and tooltips:** they were set by pin position. Rhino 8 script components can have
   an extra `out` pin first, so the `Planes` tooltip landed on the wrong pin; it also overwrote
   each pin's script name. Pins are now found by name, and only the visible name and tooltip are set.
