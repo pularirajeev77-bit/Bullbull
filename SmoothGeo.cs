@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + Gemini
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : Universal Smoother
+  Version     : 0.0.1  (2026-10-02)
+  Component   : SmoothGeo
   NickName    : SmoothGeo
-  Message     : Smooth v2.1
+  Message     : SmoothGeo v0.0.1
   Description : Rhino's Smooth command for Meshes, Curves, Surfaces and single-face
                 Breps / Extrusions: moves points towards the average of their
                 neighbours, step by step, optionally only along X / Y / Z of the
@@ -58,24 +58,24 @@ public class Script_Instance : GH_ScriptInstance
     ref object Info)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Universal Smoother";
+    bool newComponent = Component != null && Component.Name != "SmoothGeo";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Universal Smoother";
+      Component.Name = "SmoothGeo";
       if (newComponent) Component.NickName = "SmoothGeo";
-      Component.Message = "Smooth v2.1";
+      Component.Message = "SmoothGeo v0.0.1";
       Component.Description = "Smooths Meshes, Curves, Surfaces and single-face Breps (Rhino Smooth), with direction and coordinate-system control.";
 
       var pi = Component.Params.Input;
-      SetTip(pi, "Geometry", "Mesh, Curve, Surface, single-face Brep or Extrusion.");
-      SetTip(pi, "SmoothFactor", "-1..1, how far points move per step. 0 = 0.5.");
-      SetTip(pi, "Steps", "Number of smoothing passes. 0 = 1.");
-      SetTip(pi, "SmoothX", "Allow movement along X of the coordinate system.");
-      SetTip(pi, "SmoothY", "Allow movement along Y of the coordinate system.");
-      SetTip(pi, "SmoothZ", "Allow movement along Z of the coordinate system.");
-      SetTip(pi, "FixBoundaries", "Keep open edges / curve end points fixed.");
-      SetTip(pi, "CoordSystem", "0 = World, 1 = CPlane (uses SmoothPlane), 2 = Object.");
-      SetTip(pi, "SmoothPlane", "Plane used when CoordSystem = 1. Missing = World XY.");
+      SetTip(pi, "Geometry", "Mesh, Curve, Surface, single-face Brep or Extrusion. Item access.");
+      SetTip(pi, "SmoothFactor", "-1..1, how far points move per step. 0 = 0.5. Item access.");
+      SetTip(pi, "Steps", "Number of smoothing passes. 0 = 1. Item access.");
+      SetTip(pi, "SmoothX", "Allow movement along X of the coordinate system. Item access.");
+      SetTip(pi, "SmoothY", "Allow movement along Y of the coordinate system. Item access.");
+      SetTip(pi, "SmoothZ", "Allow movement along Z of the coordinate system. Item access.");
+      SetTip(pi, "FixBoundaries", "Keep open edges / curve end points fixed. Item access.");
+      SetTip(pi, "CoordSystem", "0 = World, 1 = CPlane (uses SmoothPlane), 2 = Object. Item access.");
+      SetTip(pi, "SmoothPlane", "Plane used when CoordSystem = 1. Missing = World XY. Item access.");
       SetTip(pi, "VertexIndices", "Mesh only: smooth just these vertex indices. Empty = all. List access.");
       SetTip(Component.Params.Output, "Result", "The smoothed geometry, same type as the input.");
       SetTip(Component.Params.Output, "Info", "Message about what was smoothed, or why nothing changed.");

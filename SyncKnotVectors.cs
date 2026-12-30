@@ -2,8 +2,8 @@
 /*
   Platform    : Rhino 8 | Grasshopper C#
   Component   : SyncKnotVectors
-  NickName    : SyncK
-  Message     : SyncK v2.1 (Pro)
+  NickName    : SyncKnotVectors
+  Message     : SyncKnotVectors v0.0.1
   Description : Copies the knot vectors (parameterisation) of a base surface onto
                 a target surface with the same NURBS structure, so both share the
                 same U/V spacing - e.g. before blending, morphing or matching
@@ -42,12 +42,12 @@ public class Script_Instance : GH_ScriptInstance
         if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "SyncKnotVectors";
-            if (newComponent) Component.NickName = "SyncK";
-            Component.Message = "SyncK v2.1 (Pro)";
+            if (newComponent) Component.NickName = "SyncKnotVectors";
+            Component.Message = "SyncKnotVectors v0.0.1";
             Component.Description = "Transfers the knot vectors (parameterisation) of a base surface to a structurally identical target surface.";
 
-            SetTip(Component.Params.Input, "BaseSurface", "Surface whose knot vectors are copied.");
-            SetTip(Component.Params.Input, "TargetSurface", "Surface that receives them - must have the same degrees and control point counts.");
+            SetTip(Component.Params.Input, "BaseSurface", "Surface whose knot vectors are copied. Item access.");
+            SetTip(Component.Params.Input, "TargetSurface", "Surface that receives them - must have the same degrees and control point counts. Item access.");
             SetTip(Component.Params.Output, "SyncedSurface", "Target surface with the base surface's knot vectors.");
         }
 

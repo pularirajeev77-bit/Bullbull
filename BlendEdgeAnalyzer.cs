@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + Gemini
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : Brep Advanced Blender
-  NickName    : BlendAnalyze
-  Message     : Brep Edge Blend v2.2
+  Version     : 0.0.1  (2026-10-02)
+  Component   : BlendEdgeAnalyzer
+  NickName    : BlendEdgeAnalyzer
+  Message     : BlendEdgeAnalyzer v0.0.1
   Description : Blend surface between an edge of Brep A and an edge of Brep B
                 (like Rhino BlendSrf), then reads its NURBS structure: control
                 points, weights and Greville (u, v) parameters, in Grasshopper's
@@ -59,23 +59,23 @@ public class Script_Instance : GH_ScriptInstance
         ref object Report)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Brep Advanced Blender";
+        bool newComponent = Component != null && Component.Name != "BlendEdgeAnalyzer";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Brep Advanced Blender";
-            if (newComponent) Component.NickName = "BlendAnalyze";
-            Component.Message = "Brep Edge Blend v2.2";
+            Component.Name = "BlendEdgeAnalyzer";
+            if (newComponent) Component.NickName = "BlendEdgeAnalyzer";
+            Component.Message = "BlendEdgeAnalyzer v0.0.1";
             Component.Description = "Blend surface between two brep edges (G0-G2) plus its control points, weights and Greville parameters.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "BrepA", "Brep that holds the first edge of the blend.");
-            SetTip(pi, "EdgeIndexA", "Edge of BrepA to blend from.");
-            SetTip(pi, "FlipA", "Flip the blend direction on side A.");
-            SetTip(pi, "ContinuityA", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature.");
-            SetTip(pi, "BrepB", "Brep that holds the second edge of the blend.");
-            SetTip(pi, "EdgeIndexB", "Index of the edge on BrepB to blend to.");
-            SetTip(pi, "FlipB", "Flip the blend direction on side B.");
-            SetTip(pi, "ContinuityB", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature.");
+            SetTip(pi, "BrepA", "Brep that holds the first edge of the blend. Item access.");
+            SetTip(pi, "EdgeIndexA", "Edge of BrepA to blend from. Item access.");
+            SetTip(pi, "FlipA", "Flip the blend direction on side A. Item access.");
+            SetTip(pi, "ContinuityA", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature. Item access.");
+            SetTip(pi, "BrepB", "Brep that holds the second edge of the blend. Item access.");
+            SetTip(pi, "EdgeIndexB", "Index of the edge on BrepB to blend to. Item access.");
+            SetTip(pi, "FlipB", "Flip the blend direction on side B. Item access.");
+            SetTip(pi, "ContinuityB", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "BlendBrep", "The blend surface(s) between the two edges.");
             SetTip(po, "ControlPoints", "Control points of the blend, U outer / V inner (like Surface CP).");
@@ -176,7 +176,7 @@ public class Script_Instance : GH_ScriptInstance
             if (results.Length > 1) sb.AppendLine("Blend pieces: " + results.Length + " (analysis uses the first)");
             Report = sb.ToString();
 
-            Component.Message = "Brep Edge Blend v2.2 | G" + cA + "/G" + cB;
+            Component.Message = "BlendEdgeAnalyzer v0.0.1 | G" + cA + "/G" + cB;
         }
         catch (Exception ex)
         {

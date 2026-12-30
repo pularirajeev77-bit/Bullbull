@@ -1,13 +1,8 @@
-# Bullbull - `surface` branch
+# Bullbull - Surface
 
 C# script components for **Rhino 8 Grasshopper**: surface and Brep tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve tools) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (general utilities) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) (point tools) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -22,19 +17,19 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [EdgeAn](#edgean) | `EdgeAnalyzer.cs` | Sorts a Brep's edges: outer, inner, naked, interior, non-manifold |
-| [DraftThick](#draftthick) | `DraftedThicken.cs` | Thickens a surface/polysurface/closed brep along its normals with a draft angle |
-| [SrfExt](#srfext) | `SurfaceExtender.cs` | Extends surfaces by a distance on each side (N/E/S/W) |
+| [EdgeAnalyzer](#edgeanalyzer) | `EdgeAnalyzer.cs` | Sorts a Brep's edges: outer, inner, naked, interior, non-manifold |
+| [DraftedThicken](#draftedthicken) | `DraftedThicken.cs` | Thickens a surface/polysurface/closed brep along its normals with a draft angle |
+| [SurfaceExtender](#surfaceextender) | `SurfaceExtender.cs` | Extends surfaces by a distance on each side (N/E/S/W) |
 | [SmoothGeo](#smoothgeo) | `SmoothGeo.cs` | Smooths meshes, curves and surfaces (Rhino Smooth) with axis / coordinate control |
-| [BlendAnalyze](#blendanalyze) | `BlendEdgeAnalyzer.cs` | Blend surface between two brep edges (G0-G2) + its CVs, weights, Greville |
-| [MUVN+](#muvn) | `MoveUVNMatch.cs` | Moves surface CVs along U/V/Normal, or shrink-wraps the surface onto a target |
-| [SyncK](#synck) | `SyncKnotVectors.cs` | Copies a surface's knot vectors onto a structurally identical surface |
+| [BlendEdgeAnalyzer](#blendedgeanalyzer) | `BlendEdgeAnalyzer.cs` | Blend surface between two brep edges (G0-G2) + its CVs, weights, Greville |
+| [MoveUvnMatch](#moveuvnmatch) | `MoveUvnMatch.cs` | Moves surface CVs along U/V/Normal, or shrink-wraps the surface onto a target |
+| [SyncKnotVectors](#syncknotvectors) | `SyncKnotVectors.cs` | Copies a surface's knot vectors onto a structurally identical surface |
 
 ---
 
-## EdgeAn
+## EdgeAnalyzer
 
-**File:** `EdgeAnalyzer.cs`
+**File:** `EdgeAnalyzer.cs` &middot; v0.0.1
 
 Analyzes the **edges** of a Brep (surface or polysurface) and sorts them into
 groups - useful for finding open borders, holes, or bad (non-manifold) edges.
@@ -71,9 +66,9 @@ groups - useful for finding open borders, holes, or bad (non-manifold) edges.
 
 ---
 
-## DraftThick
+## DraftedThicken
 
-**File:** `DraftedThicken.cs`
+**File:** `DraftedThicken.cs` &middot; v0.0.1
 
 Thickens a **surface, polysurface or closed brep** along its local normals and
 gives the open edges a **draft angle** (walls lean inward or outward), returning
@@ -105,9 +100,9 @@ a solid. A closed brep becomes a hollow shell (outer + inner skin).
 
 ---
 
-## SrfExt
+## SurfaceExtender
 
-**File:** `SurfaceExtender.cs`
+**File:** `SurfaceExtender.cs` &middot; v0.0.1
 
 Extends one or more **surfaces** (or every face of a Brep) by a distance on each
 side, keeping the surface smooth (curvature-continuous extension). Can also give
@@ -146,7 +141,7 @@ you the frame at the centre of each original surface.
 
 ## SmoothGeo
 
-**File:** `SmoothGeo.cs` &middot; Component name: *Universal Smoother*
+**File:** `SmoothGeo.cs` &middot; v0.0.1
 
 Rhino's **Smooth** command as a component, for **Meshes, Curves, Surfaces** and
 single-face **Breps / Extrusions**. Each step moves points towards the average of
@@ -189,9 +184,9 @@ which coordinate system.
 
 ---
 
-## BlendAnalyze
+## BlendEdgeAnalyzer
 
-**File:** `BlendEdgeAnalyzer.cs` &middot; Component name: *Brep Advanced Blender*
+**File:** `BlendEdgeAnalyzer.cs` &middot; v0.0.1
 
 Builds a **blend surface between an edge of Brep A and an edge of Brep B** (like
 Rhino's *BlendSrf*) and reads out its **NURBS structure**: control points,
@@ -232,9 +227,9 @@ inner), so they line up with *Surface CP* style outputs.
 
 ---
 
-## MUVN+
+## MoveUvnMatch
 
-**File:** `MoveUVNMatch.cs` &middot; Component name: *Move UVN + Match*
+**File:** `MoveUvnMatch.cs` &middot; v0.0.1
 
 Rhino's **MoveUVN** for surface control points, with a **shrink-wrap** mode.
 
@@ -273,9 +268,9 @@ In fit mode the component message shows the passes used and the remaining gap.
 
 ---
 
-## SyncK
+## SyncKnotVectors
 
-**File:** `SyncKnotVectors.cs` &middot; Component name: *SyncKnotVectors*
+**File:** `SyncKnotVectors.cs` &middot; v0.0.1
 
 Copies the **knot vectors** (parameterisation) of a base surface onto a target
 surface with the **same NURBS structure**, so both share the same U/V spacing -

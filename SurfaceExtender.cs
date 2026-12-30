@@ -1,5 +1,5 @@
 /*
-  Surface Extender v2.1
+  Surface Extender v0.0.1
   Rhino 8 | Grasshopper C#
   Extends one or more surfaces (or every face of a Brep) by a distance on each
   side: North (v max), East (u max), South (v min), West (u min).
@@ -30,21 +30,21 @@ public class Script_Instance : GH_ScriptInstance
         ref object Planes)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Surface Extender";
+        bool newComponent = Component != null && Component.Name != "SurfaceExtender";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Surface Extender";
-            if (newComponent) Component.NickName = "SrfExt";
-            Component.Message = "Surface Extender v2.1";
+            Component.Name = "SurfaceExtender";
+            if (newComponent) Component.NickName = "SurfaceExtender";
+            Component.Message = "SurfaceExtender v0.0.1";
             Component.Description = "Extends surfaces (or Brep faces) by a distance on each side: North, East, South, West.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Surfaces", "Surfaces or Breps (each face is extended). List access.");
-            SetTip(pi, "North", "Extension at the v-max edge. 0 = none.");
-            SetTip(pi, "East", "Extension at the u-max edge. 0 = none.");
-            SetTip(pi, "South", "Extension at the v-min edge. 0 = none.");
-            SetTip(pi, "West", "Extension at the u-min edge. 0 = none.");
-            SetTip(pi, "CenterPlanes", "True = also output the frame at the centre of each original surface.");
+            SetTip(pi, "North", "Extension at the v-max edge. 0 = none. Item access.");
+            SetTip(pi, "East", "Extension at the u-max edge. 0 = none. Item access.");
+            SetTip(pi, "South", "Extension at the v-min edge. 0 = none. Item access.");
+            SetTip(pi, "West", "Extension at the u-min edge. 0 = none. Item access.");
+            SetTip(pi, "CenterPlanes", "True = also output the frame at the centre of each original surface. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "Extended", "Extended surfaces as Breps (one per input surface / face).");
             SetTip(po, "Planes", "Centre frames of the original surfaces (only when CenterPlanes is True).");

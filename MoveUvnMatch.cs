@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : Move UVN + Match
-  NickName    : MUVN+
-  Message     : UVN + Target Match v2.1
+  Version     : 0.0.1  (2026-10-02)
+  Component   : MoveUvnMatch
+  NickName    : MoveUvnMatch
+  Message     : MoveUvnMatch v0.0.1
   Description : Rhino's MoveUVN for surface control points, plus a "shrink-wrap"
                 mode that pulls the surface onto a target.
                   MatchTarget = False -> each control point moves by U / V / N
@@ -56,22 +56,22 @@ public class Script_Instance : GH_ScriptInstance
         ref object MovedSrf)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Move UVN + Match";
+        bool newComponent = Component != null && Component.Name != "MoveUvnMatch";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Move UVN + Match";
-            if (newComponent) Component.NickName = "MUVN+";
-            Component.Message = "UVN + Target Match v2.1";
+            Component.Name = "MoveUvnMatch";
+            if (newComponent) Component.NickName = "MoveUvnMatch";
+            Component.Message = "MoveUvnMatch v0.0.1";
             Component.Description = "Moves surface control points along U/V/Normal (like MoveUVN), or fits the surface onto a target geometry.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "BaseSurface", "Surface whose control points are moved.");
+            SetTip(pi, "BaseSurface", "Surface whose control points are moved. Item access.");
             SetTip(pi, "UValues", "Move along U per control point, row by row (U outer, V inner). Cycles. Empty = 0. List access.");
             SetTip(pi, "VValues", "Move along V per control point. Cycles. Empty = 0. List access.");
             SetTip(pi, "NValues", "Move along the surface normal per control point. Cycles. Empty = 0. List access.");
-            SetTip(pi, "FixBoundaries", "Keep the edge control points where they are.");
-            SetTip(pi, "MatchTarget", "True = fit the surface onto TargetGeometry (U/V/N values are ignored).");
-            SetTip(pi, "TargetGeometry", "Surface, Brep, Extrusion or Mesh to fit onto.");
+            SetTip(pi, "FixBoundaries", "Keep the edge control points where they are. Item access.");
+            SetTip(pi, "MatchTarget", "True = fit the surface onto TargetGeometry (U/V/N values are ignored). Item access.");
+            SetTip(pi, "TargetGeometry", "Surface, Brep, Extrusion or Mesh to fit onto. Item access.");
             SetTip(Component.Params.Output, "MovedSrf", "The edited surface, as a NURBS surface.");
         }
 
@@ -163,7 +163,7 @@ public class Script_Instance : GH_ScriptInstance
                     }
             }
 
-            Component.Message = "UVN + Target Match v2.1 | " + iter + " pass(es), gap " + maxGap.ToString("0.###");
+            Component.Message = "MoveUvnMatch v0.0.1 | " + iter + " pass(es), gap " + maxGap.ToString("0.###");
             if (maxGap > tol)
                 Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Remark,
                     "Largest remaining gap after " + MAX_ITERATIONS + " passes: " + maxGap.ToString("0.####") +
@@ -191,7 +191,7 @@ public class Script_Instance : GH_ScriptInstance
             if (failed > 0)
                 Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
                     failed + " control point(s) had no U/V/N directions (degenerate spot) and were not moved.");
-            Component.Message = "UVN + Target Match v2.1 | UVN";
+            Component.Message = "MoveUvnMatch v0.0.1 | UVN";
         }
 
         MovedSrf = nSrf;

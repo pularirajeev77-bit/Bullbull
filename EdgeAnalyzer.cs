@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.05b
-  Component: Brep Edge Analyzer (Tree Accurate)
+  Version: 0.0.1  (2025-11-05)
+  Component: EdgeAnalyzer
     - Outer         : exterior naked edges (the outside border)
     - Inner         : interior naked edges (hole borders)
     - Naked         : all naked edges (valence = Naked)
@@ -42,12 +42,12 @@ public class Script_Instance : GH_ScriptInstance
 		ref object NonManifoldIdx)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Brep Edge Analyzer";
+    bool newComponent = this.Component != null && this.Component.Name != "EdgeAnalyzer";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Brep Edge Analyzer";
-      if (newComponent) this.Component.NickName = "EdgeAn";
-      this.Component.Message = "Brep Edge Analyzer v2.1";
+      this.Component.Name = "EdgeAnalyzer";
+      if (newComponent) this.Component.NickName = "EdgeAnalyzer";
+      this.Component.Message = "EdgeAnalyzer v0.0.1";
       this.Component.Description = "Sorts a Brep's edges into outer/inner naked, interior and non-manifold, with matching edge indices. Set the Breps input to Tree access.";
 
       SetTip(this.Component.Params.Input, 0, "Breps",

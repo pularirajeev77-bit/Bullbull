@@ -1,3 +1,4 @@
+// Version : 0.0.1
 #region Visual Meta Data
 // Inputs:
 //   Surface    : Rhino.Geometry.Brep (Item Access, Type Hint: Brep)   - Surface, polysurface or closed brep
@@ -59,23 +60,23 @@ public class Script_Instance : GH_ScriptInstance
         // Metadata + pin tooltips (name/tooltips once, message every solve)
         if (Component != null)
         {
-            bool newComponent = Component.Name != "Drafted Thicken";
+            bool newComponent = Component.Name != "DraftedThicken";
             if (PinsChanged() | newComponent)
             {
-                Component.Name = "Drafted Thicken";
-                if (newComponent) Component.NickName = "DraftThick";
+                Component.Name = "DraftedThicken";
+                if (newComponent) Component.NickName = "DraftedThicken";
                 Component.Description = "Thickens a surface, polysurface or closed brep along local normals, " +
                                         "with a draft angle on the open edges (inward / outward via FlipSide).";
                 var pi = Component.Params.Input;
-                SetTip(pi, 0, "Surface", "Surface, polysurface or closed brep to thicken.");
-                SetTip(pi, 1, "Height", "Thickness along the local surface normal (negative = other side).");
-                SetTip(pi, 2, "Angle", "Draft angle in degrees on the open edges (0 = walls normal to surface).");
-                SetTip(pi, 3, "FlipSide", "False = draft inward, True = draft outward.");
-                SetTip(pi, 4, "MiterLimit", "Max corner overshoot x draft offset (0 = off, try 2).");
-                SetTip(pi, 5, "AutoFit", "Reduce the draft automatically if the top folds over.");
-                SetTip(pi, 6, "MergeFaces", "Merge coplanar faces in the result.");
-                SetTip(pi, 7, "FastZero", "Use Rhino's own offset when Angle = 0 (open breps).");
-                SetTip(pi, 8, "WallsOnly", "Output only the side walls (no base / top cap).");
+                SetTip(pi, 0, "Surface", "Surface, polysurface or closed brep to thicken. Item access.");
+                SetTip(pi, 1, "Height", "Thickness along the local surface normal (negative = other side). Item access.");
+                SetTip(pi, 2, "Angle", "Draft angle in degrees on the open edges (0 = walls normal to surface). Item access.");
+                SetTip(pi, 3, "FlipSide", "False = draft inward, True = draft outward. Item access.");
+                SetTip(pi, 4, "MiterLimit", "Max corner overshoot x draft offset (0 = off, try 2). Item access.");
+                SetTip(pi, 5, "AutoFit", "Reduce the draft automatically if the top folds over. Item access.");
+                SetTip(pi, 6, "MergeFaces", "Merge coplanar faces in the result. Item access.");
+                SetTip(pi, 7, "FastZero", "Use Rhino's own offset when Angle = 0 (open breps). Item access.");
+                SetTip(pi, 8, "WallsOnly", "Output only the side walls (no base / top cap). Item access.");
                 SetTip(Component.Params.Output, 0, "Solid", "Drafted solid, hollow solid for closed input, or walls only.");
             }
             Component.Message = WallsOnly ? "Walls Only" : "Draft Offset Solid";
