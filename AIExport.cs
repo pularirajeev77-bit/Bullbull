@@ -1,7 +1,7 @@
 #region Visual Meta Data
-// Component Name : AI Export (Tree)
-// Nickname       : AI Export
-// Version        : 1.0.0
+// Component Name : AIExport
+// Nickname       : AIExport
+// Version        : 0.0.1
 // Date           : 2026-11-18
 // Category       : Export / Illustrator
 // Target Platform: Rhino 8 (C# Script Editor / Roslyn engine), Grasshopper 1
@@ -44,10 +44,10 @@ using Grasshopper.Kernel.Types;
 public class Script_Instance : GH_ScriptInstance
 {
     // Component display info (canvas label, tooltip and the message under the component)
-    private const string ComponentName = "AI Export (Tree)";
-    private const string ComponentNickName = "AI Export";
+    private const string ComponentName = "AIExport";
+    private const string ComponentNickName = "AIExport";
     private const string ComponentDescription = "Exports a geometry tree to Adobe Illustrator (.ai), one file per branch, at 1:1 in model units, keeping Rhino object/layer colors unless overridden.";
-    private const string ComponentMessage = "v1.0.0";
+    private const string ComponentMessage = "AIExport v0.0.1";
 
     // Button state between solutions: pressed -> armed, released -> queued for Idle
     private bool _armed;
@@ -127,12 +127,12 @@ public class Script_Instance : GH_ScriptInstance
     private void SetPinTips()
     {
         if (Component == null || !PinsChanged()) return;
-        TipPin(Component.Params.Input, "Geometries", "Geometry and annotations (curves, Breps, meshes, hatches, text, dimensions...). Tree: each branch becomes one .ai file.");
-        TipPin(Component.Params.Input, "Colors", "Optional colors per object inside a branch (item i -> color i, the last color repeats). Overrides the Rhino object/layer colors.");
-        TipPin(Component.Params.Input, "FilePath", "Output folder. A file path is accepted and its folder used. Empty = folder of the saved Rhino file.");
-        TipPin(Component.Params.Input, "FileNames", "One file name per branch, in branch order. '.ai' is added. Missing names = first name (or Export) + branch path, e.g. Plan_0_1.ai.");
-        TipPin(Component.Params.Input, "Export", "Button: the export runs once when the button is RELEASED.");
-        TipPin(Component.Params.Input, "MoveToOrigin", "True = each file's bounding-box lower-left corner is moved to world 0,0. False = world coordinates kept.");
+        TipPin(Component.Params.Input, "Geometries", "Geometry and annotations (curves, Breps, meshes, hatches, text, dimensions...). Tree: each branch becomes one .ai file. Tree access.");
+        TipPin(Component.Params.Input, "Colors", "Optional colors per object inside a branch (item i -> color i, the last color repeats). Overrides the Rhino object/layer colors. List access.");
+        TipPin(Component.Params.Input, "FilePath", "Output folder. A file path is accepted and its folder used. Empty = folder of the saved Rhino file. Item access.");
+        TipPin(Component.Params.Input, "FileNames", "One file name per branch, in branch order. '.ai' is added. Missing names = first name (or Export) + branch path, e.g. Plan_0_1.ai. List access.");
+        TipPin(Component.Params.Input, "Export", "Button: the export runs once when the button is RELEASED. Item access.");
+        TipPin(Component.Params.Input, "MoveToOrigin", "True = each file's bounding-box lower-left corner is moved to world 0,0. False = world coordinates kept. Item access.");
         TipPin(Component.Params.Output, "Success", "One true/false per branch: was its .ai file written?");
         TipPin(Component.Params.Output, "Log", "Summary plus one line per branch (objects, color source, units, file name) or the reason it failed.");
     }
