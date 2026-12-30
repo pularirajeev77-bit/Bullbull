@@ -58,30 +58,31 @@ public class Script_Instance : GH_ScriptInstance
         ref object VCount,
         ref object Report)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Brep Advanced Blender")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Brep Advanced Blender";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "Brep Advanced Blender";
-            Component.NickName = "BlendAnalyze";
+            if (newComponent) Component.NickName = "BlendAnalyze";
             Component.Message = "Brep Edge Blend v2.2";
             Component.Description = "Blend surface between two brep edges (G0-G2) plus its control points, weights and Greville parameters.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "BrepA", "First brep.");
+            SetTip(pi, "BrepA", "Brep that holds the first edge of the blend.");
             SetTip(pi, "EdgeIndexA", "Edge of BrepA to blend from.");
             SetTip(pi, "FlipA", "Flip the blend direction on side A.");
             SetTip(pi, "ContinuityA", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature.");
-            SetTip(pi, "BrepB", "Second brep.");
-            SetTip(pi, "EdgeIndexB", "Edge of BrepB to blend to.");
+            SetTip(pi, "BrepB", "Brep that holds the second edge of the blend.");
+            SetTip(pi, "EdgeIndexB", "Index of the edge on BrepB to blend to.");
             SetTip(pi, "FlipB", "Flip the blend direction on side B.");
             SetTip(pi, "ContinuityB", "0 = G0 position, 1 = G1 tangency, 2 = G2 curvature.");
             var po = Component.Params.Output;
-            SetTip(po, "BlendBrep", "The blend surface(s).");
+            SetTip(po, "BlendBrep", "The blend surface(s) between the two edges.");
             SetTip(po, "ControlPoints", "Control points of the blend, U outer / V inner (like Surface CP).");
             SetTip(po, "Weights", "Control point weights, same order.");
             SetTip(po, "Greville", "Greville parameters as points {u, v, 0}, same order.");
-            SetTip(po, "UCount", "Control point count in U.");
-            SetTip(po, "VCount", "Control point count in V.");
+            SetTip(po, "UCount", "Number of control points in the U direction.");
+            SetTip(po, "VCount", "Number of control points in the V direction.");
             SetTip(po, "Report", "Degrees, CV grid and continuity used.");
         }
 
@@ -222,4 +223,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

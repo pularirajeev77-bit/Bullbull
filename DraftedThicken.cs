@@ -59,10 +59,11 @@ public class Script_Instance : GH_ScriptInstance
         // Metadata + pin tooltips (name/tooltips once, message every solve)
         if (Component != null)
         {
-            if (Component.Name != "Drafted Thicken")
+            bool newComponent = Component.Name != "Drafted Thicken";
+            if (PinsChanged() | newComponent)
             {
                 Component.Name = "Drafted Thicken";
-                Component.NickName = "DraftThick";
+                if (newComponent) Component.NickName = "DraftThick";
                 Component.Description = "Thickens a surface, polysurface or closed brep along local normals, " +
                                         "with a draft angle on the open edges (inward / outward via FlipSide).";
                 var pi = Component.Params.Input;
@@ -849,5 +850,31 @@ public class Script_Instance : GH_ScriptInstance
             Vector3d s = sum / wSum;
             return s - (s * n) * n; // keep the shift tangent to the surface
         }
+    }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
     }
 }

@@ -41,11 +41,12 @@ public class Script_Instance : GH_ScriptInstance
 		ref object InteriorIdx,
 		ref object NonManifoldIdx)
   {
-    // --- Metadata + pin tooltips (once) ---
-    if (this.Component != null && this.Component.Name != "Brep Edge Analyzer")
+    // --- Metadata + pin tooltips (kept up to date) ---
+    bool newComponent = this.Component != null && this.Component.Name != "Brep Edge Analyzer";
+    if (this.Component != null && (PinsChanged() | newComponent))
     {
       this.Component.Name = "Brep Edge Analyzer";
-      this.Component.NickName = "EdgeAn";
+      if (newComponent) this.Component.NickName = "EdgeAn";
       this.Component.Message = "Brep Edge Analyzer v2.1";
       this.Component.Description = "Sorts a Brep's edges into outer/inner naked, interior and non-manifold, with matching edge indices. Set the Breps input to Tree access.";
 
@@ -276,5 +277,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

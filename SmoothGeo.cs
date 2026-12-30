@@ -57,11 +57,12 @@ public class Script_Instance : GH_ScriptInstance
     ref object Result,
     ref object Info)
   {
-    // Metadata + pin tooltips (once)
-    if (Component != null && Component.Name != "Universal Smoother")
+    // Metadata + pin tooltips (kept up to date)
+    bool newComponent = Component != null && Component.Name != "Universal Smoother";
+    if (Component != null && (PinsChanged() | newComponent))
     {
       Component.Name = "Universal Smoother";
-      Component.NickName = "SmoothGeo";
+      if (newComponent) Component.NickName = "SmoothGeo";
       Component.Message = "Smooth v2.1";
       Component.Description = "Smooths Meshes, Curves, Surfaces and single-face Breps (Rhino Smooth), with direction and coordinate-system control.";
 
@@ -76,8 +77,8 @@ public class Script_Instance : GH_ScriptInstance
       SetTip(pi, "CoordSystem", "0 = World, 1 = CPlane (uses SmoothPlane), 2 = Object.");
       SetTip(pi, "SmoothPlane", "Plane used when CoordSystem = 1. Missing = World XY.");
       SetTip(pi, "VertexIndices", "Mesh only: smooth just these vertex indices. Empty = all. List access.");
-      SetTip(Component.Params.Output, "Result", "Smoothed geometry.");
-      SetTip(Component.Params.Output, "Info", "What was done.");
+      SetTip(Component.Params.Output, "Result", "The smoothed geometry, same type as the input.");
+      SetTip(Component.Params.Output, "Info", "Message about what was smoothed, or why nothing changed.");
     }
 
     // 1. Settings
@@ -234,4 +235,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.Description = tip;
   }
   // </Custom additional code>
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
+  }
 }
