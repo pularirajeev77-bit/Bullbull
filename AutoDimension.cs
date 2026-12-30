@@ -60,7 +60,7 @@ public class Script_Instance : GH_ScriptInstance
     // the nicknames of the parameters are the variable names in the code, so only the tooltips are set here
     void P(List<IGH_Param> list, string nick, string desc)
     {
-      var p = list.FirstOrDefault(q => q.NickName == nick);
+      var p = list.FirstOrDefault(q => q.Name == nick || q.NickName == nick);
       if (p != null) p.Description = desc;
     }
     P(Component.Params.Input, "Curves",

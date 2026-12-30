@@ -61,7 +61,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Label,
 		ref object ClipPlane)
   {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     Component.Message  = "Section Mark 2.2";
 
@@ -163,12 +163,9 @@ public class Script_Instance : GH_ScriptInstance
   #endregion
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     Component.Name        = "SectionMark";
     Component.NickName    = "SecMark";
     Component.Description = "Plan section mark: section line, two arrow flags and a label flat on a plane, " +
@@ -176,7 +173,7 @@ public class Script_Instance : GH_ScriptInstance
     TipPin(Component.Params.Input, "SectionPlane", "Where the section mark goes (required). The line runs along the plane Y axis, arrows face its X axis.");
     TipPin(Component.Params.Input, "MarkScale", "2D scale of the mark. Default 1 (line length 10).");
     TipPin(Component.Params.Input, "TextHeight", "Label text height. Default 1.");
-    TipPin(Component.Params.Input, "LabelText", "Label text. Default SEC-A.");
+    TipPin(Component.Params.Input, "LabelText", "Text written on the section mark. Empty = SEC-A.");
     TipPin(Component.Params.Input, "FlipMark", "True = put the label at the other end of the line.");
     TipPin(Component.Params.Output, "Mark", "Section line + 2 arrow flags (curves).");
     TipPin(Component.Params.Output, "Label", "The label as a text entity (bakeable).");
@@ -197,5 +194,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

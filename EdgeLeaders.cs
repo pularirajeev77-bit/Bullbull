@@ -92,7 +92,7 @@ public class Script_Instance : GH_ScriptInstance
         { "FilledPanels",     "The panels with their holes filled." },
         { "Pieces",           "The edges cut at every measurement (and, with KeepLeaders, every kept curve), corner and joint." },
         { "PieceLeaders",     "Leaders of the edge pieces (preview copy)." },
-        { "PieceLengths",     "Length of each edge piece." },
+        { "PieceLengths",     "Length of each edge piece, in the same order as Pieces." },
     };
     #endregion
 
