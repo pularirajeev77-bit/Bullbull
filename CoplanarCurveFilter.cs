@@ -45,11 +45,12 @@ public class Script_Instance : GH_ScriptInstance
         ref object CoplanarIndices,
         ref object NonCoplanarIndices)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Coplanar Curve Filter")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Coplanar Curve Filter";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name        = "Coplanar Curve Filter";
-            Component.NickName    = "CoplanarFilter";
+            if (newComponent) Component.NickName    = "CoplanarFilter";
             Component.Message     = "Coplanar Filter v2.1";
             Component.Description = "Filters a list of curves against a reference plane. "
                                   + "Outputs coplanar and non-coplanar curves with their original indices.";
@@ -60,7 +61,7 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(pi, "Tolerance", "Max distance from the plane. 0 = model tolerance.");
             var po = Component.Params.Output;
             SetTip(po, "CoplanarCurves", "Curves lying entirely in the plane.");
-            SetTip(po, "NonCoplanarCurves", "All other curves.");
+            SetTip(po, "NonCoplanarCurves", "Curves that do not lie in the reference plane.");
             SetTip(po, "CoplanarIndices", "Indices of the coplanar curves in Curves.");
             SetTip(po, "NonCoplanarIndices", "Indices of the non-coplanar curves in Curves.");
         }
@@ -130,4 +131,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

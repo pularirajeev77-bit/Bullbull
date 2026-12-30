@@ -48,11 +48,12 @@ public class Script_Instance : GH_ScriptInstance
         ref object SelectedIndices,
         ref object RejectedIndices)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Curve Direction Filter")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Curve Direction Filter";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name        = "Curve Direction Filter";
-            Component.NickName    = "DirFilter";
+            if (newComponent) Component.NickName    = "DirFilter";
             Component.Message     = "Direction Filter v2.1";
             Component.Description = "Filters curves by alignment to a target vector within an angular tolerance. "
                                   + "Supports bidirectional matching for anti-parallel curves. "
@@ -60,7 +61,7 @@ public class Script_Instance : GH_ScriptInstance
 
             var pi = Component.Params.Input;
             SetTip(pi, "Curves", "Curves to test (direction = start point -> end point). List access.");
-            SetTip(pi, "TargetVector", "Direction to match.");
+            SetTip(pi, "TargetVector", "Direction the curves must match.");
             SetTip(pi, "AngleTolerance", "Max deviation in DEGREES. 0 = model angle tolerance.");
             SetTip(pi, "Bidirectional", "True = curves pointing the opposite way also match.");
             var po = Component.Params.Output;
@@ -152,4 +153,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
