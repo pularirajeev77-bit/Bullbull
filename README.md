@@ -19,7 +19,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | [`Model`](https://github.com/pularirajeev77-bit/Bullbull/tree/Model) | Bake and export (DWG, DXF, AI) | 5 |
 | [`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) | Planes | 1 |
 | [`Point`](https://github.com/pularirajeev77-bit/Bullbull/tree/Point) | Sort and filter points | 8 |
-| [`Shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/Shape) | Interlocking notches, recesses and GRP moulds | 3 |
+| [`Mould`](https://github.com/pularirajeev77-bit/Bullbull/tree/Mould) | Interlocking notches, recesses and GRP moulds | 3 |
 | [`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) | Space-frame nodes and hardware | 3 |
 | [`SubD`](https://github.com/pularirajeev77-bit/Bullbull/tree/SubD) | SubD edges | 1 |
 | [`Surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/Surface) | Edit and analyse surfaces | 7 |
@@ -124,13 +124,13 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | [SurfaceUVSort](https://github.com/pularirajeev77-bit/Bullbull/blob/Point/SurfaceUVSort.cs) | 0.0.1 | Sorts points row by row by their UV on a surface |
 | [WeightedSort](https://github.com/pularirajeev77-bit/Bullbull/blob/Point/WeightedSort.cs) | 0.0.1 | Sorts points by a weighted key of X, Y, Z |
 
-### Shape
+### Mould
 
 | Code | Version | What it does |
 |---|---|---|
-| [HybridInterlockNotcher](https://github.com/pularirajeev77-bit/Bullbull/blob/Shape/HybridInterlockNotcher.cs) | 0.0.1 | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
-| [SplitRecess](https://github.com/pularirajeev77-bit/Bullbull/blob/Shape/SplitRecess.cs) | 0.0.1 | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
-| [GrpMould](https://github.com/pularirajeev77-bit/Bullbull/blob/Shape/GrpMould.cs) | 0.0.1 | GRP (fibreglass) female mould for hand lay-up from a product shape: foam plug, split dams, mould pieces with bolted flanges, GRP part and pull directions |
+| [HybridInterlockNotcher](https://github.com/pularirajeev77-bit/Bullbull/blob/Mould/HybridInterlockNotcher.cs) | 0.0.1 | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
+| [SplitRecess](https://github.com/pularirajeev77-bit/Bullbull/blob/Mould/SplitRecess.cs) | 0.0.1 | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
+| [GrpMould](https://github.com/pularirajeev77-bit/Bullbull/blob/Mould/GrpMould.cs) | 0.0.1 | GRP (fibreglass) female mould for hand lay-up from a product shape: foam plug, split dams, mould pieces with bolted flanges, GRP part and pull directions |
 
 ### SpaceFrame
 
