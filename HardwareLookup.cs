@@ -5,7 +5,7 @@
 /*
   Author: Rajeev Pulari
   Rhino 8 | Grasshopper C#
-  Component: Parametric Hardware Lookup v1.1
+  Component: HardwareLookup v0.0.1
   Description: Looks up node hardware (bolt, sleeve, cone, thread) for a pipe
                diameter from an Excel table (.xlsx) via OLEDB - no Excel process.
   Needs: Microsoft Access Database Engine (ACE.OLEDB.12.0), 64-bit, installed.
@@ -33,17 +33,17 @@ public class Script_Instance : GH_ScriptInstance
         ref object ThreadLength)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Parametric Hardware Lookup";
+        bool newComponent = Component != null && Component.Name != "HardwareLookup";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Parametric Hardware Lookup";
-            if (newComponent) Component.NickName = "HardLook";
-            Component.Message = "HardLook v1.1";
+            Component.Name = "HardwareLookup";
+            if (newComponent) Component.NickName = "HardwareLookup";
+            Component.Message = "HardwareLookup v0.0.1";
             Component.Description = "Looks up bolt / sleeve / cone / thread sizes for a pipe diameter from an Excel table.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "ExcelPath", "Full path to the .xlsx table, e.g. HardLook.xlsx from the SpaceFrame branch (first row = column headers).");
-            SetTip(pi, "PipeDiameter", "Pipe diameter to look up. Rounded to a whole number before matching.");
+            SetTip(pi, "ExcelPath", "Full path to the .xlsx table, e.g. HardLook.xlsx from the SpaceFrame branch (first row = column headers). Item access.");
+            SetTip(pi, "PipeDiameter", "Pipe diameter to look up. Rounded to a whole number before matching. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "BoltDiameter", "Bolt diameter from the table (10 if not found).");
             SetTip(po, "SleeveDiameter", "Sleeve diameter from the table (10 if not found).");
@@ -100,7 +100,7 @@ public class Script_Instance : GH_ScriptInstance
                 using (var adapter = new OleDbDataAdapter(command))
                     adapter.Fill(table);
 
-                string[] needed = { "PipeDiameter", "BoltDiameter", "SleeveDiameter", "SleeveLength", "ConeDepth", "ThreadLength" };
+                string[] needed = { "PipeDiameter", "BoltDiameter. Item access.", "SleeveDiameter", "SleeveLength", "ConeDepth", "ThreadLength" };
                 var missing = new List<string>();
                 foreach (string col in needed)
                     if (!table.Columns.Contains(col)) missing.Add(col);

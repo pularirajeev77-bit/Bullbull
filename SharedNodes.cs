@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.06
-  Component: SharedNodes v2.0
+  Version: 0.0.1  (2026-04-06)
+  Component: SharedNodes v0.0.1
   Description: Groups curves based on shared nodes/points with 6-decimal tolerance.
 */
 
@@ -22,13 +22,13 @@ using Grasshopper.Kernel.Types;
 public class Script_Instance : GH_ScriptInstance
 {
     private void RunScript(
-		List<Curve> curves,
-		List<Point3d> points,
-		ref object lines,
-		ref object lin_index,
-		ref object pts,
-		ref object pt_index,
-		ref object unique_pts)
+		List<Curve> Curves,
+		List<Point3d> Points,
+		ref object Lines,
+		ref object LineIndex,
+		ref object Pts,
+		ref object PtIndex,
+		ref object UniquePts)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -37,9 +37,10 @@ public class Script_Instance : GH_ScriptInstance
         // --------------------------------------------------------------
         if (this.Component != null)
         {
-            this.Component.Name = "Group Curves Shared Nodes";
-            this.Component.NickName = "sharedNodes";
-            this.Component.Message = "Shared Nodes v2.0";
+            this.Component.Name = "SharedNodes";
+            this.Component.NickName = "SharedNodes";
+            this.Component.Description = "Groups the curves that start or end at the same node point, one branch per node.";
+            this.Component.Message = "SharedNodes v0.0.1";
         }
 
         // 1. Initialize Outputs as DataTrees
@@ -51,11 +52,11 @@ public class Script_Instance : GH_ScriptInstance
 
         // 2. Setup Point Mapping (Tolerance-based key using a Tuple)
         var point_map = new Dictionary<Tuple<double, double, double>, int>();
-        if (points != null)
+        if (Points != null)
         {
-            for (int i = 0; i < points.Count; i++)
+            for (int i = 0; i < Points.Count; i++)
             {
-                var key = PointKey(points[i]);
+                var key = PointKey(Points[i]);
                 if (!point_map.ContainsKey(key))
                 {
                     point_map[key] = i;
@@ -64,7 +65,7 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 3. Prepare list of lists for processing
-        int count = points != null ? points.Count : 0;
+        int count = Points != null ? Points.Count : 0;
         if (count == 0) return;
 
         List<Curve>[] groupedLines = new List<Curve>[count];
@@ -81,11 +82,11 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 4. Process Curves
-        if (curves != null)
+        if (Curves != null)
         {
-            for (int i = 0; i < curves.Count; i++)
+            for (int i = 0; i < Curves.Count; i++)
             {
-                Curve crv = curves[i];
+                Curve crv = Curves[i];
                 if (crv == null) continue;
 
                 Point3d[] ends = new Point3d[] { crv.PointAtStart, crv.PointAtEnd };
@@ -129,11 +130,11 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 6. Assign to Outputs
-        lines = treeLines;
-        lin_index = treeLinIndex;
-        pts = treePts;
-        pt_index = treePtIndex;
-        unique_pts = treeUniquePts;
+        Lines = treeLines;
+        LineIndex = treeLinIndex;
+        Pts = treePts;
+        PtIndex = treePtIndex;
+        UniquePts = treeUniquePts;
     }
 
     // Helper method for point key (Rounding to 6 decimals)
@@ -150,13 +151,13 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "curves", "Curves (frame members) to group.");
-    TipPin(Component.Params.Input, "points", "Node points to test the curve ends against.");
-    TipPin(Component.Params.Output, "lines", "Curves that start or end at each node, one branch per node.");
-    TipPin(Component.Params.Output, "lin_index", "Index in curves of each of those curves.");
-    TipPin(Component.Params.Output, "pts", "The matching curve end point, once per touching curve.");
-    TipPin(Component.Params.Output, "pt_index", "Index in points of the node, once per touching curve.");
-    TipPin(Component.Params.Output, "unique_pts", "The node point once per branch (duplicates removed)");
+    TipPin(Component.Params.Input, "Curves", "Curves (frame members) to group. List access.");
+    TipPin(Component.Params.Input, "Points", "Node points to test the curve ends against. List access.");
+    TipPin(Component.Params.Output, "Lines", "Curves that start or end at each node, one branch per node.");
+    TipPin(Component.Params.Output, "LineIndex", "Index in Curves of each of those curves.");
+    TipPin(Component.Params.Output, "Pts", "The matching curve end point, once per touching curve.");
+    TipPin(Component.Params.Output, "PtIndex", "Index in Points of the node, once per touching curve.");
+    TipPin(Component.Params.Output, "UniquePts", "The node point once per branch (duplicates removed)");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
