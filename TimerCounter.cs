@@ -43,7 +43,7 @@ public class Script_Instance : GH_ScriptInstance
 		bool Loop,
 		bool Run,
 		bool Reset,
-		ref object I,
+		ref object Value,
 		ref object Percent)
   {
     // 0) Metadata (names/tooltips once) + live status message every solve
@@ -63,7 +63,7 @@ public class Script_Instance : GH_ScriptInstance
         SetTip(this.Component.Params.Input, 3, "Loop",  "True = jump back to Start after reaching End instead of stopping. Item access.");
         SetTip(this.Component.Params.Input, 4, "Run",   "True = count. False = pause (keeps the current value). Item access.");
         SetTip(this.Component.Params.Input, 5, "Reset", "True = set the count back to Start and stop. Item access.");
-        SetTip(this.Component.Params.Output, 0, "I",   "Current value of the count.");
+        SetTip(this.Component.Params.Output, 0, "Value",   "Current value of the count.");
         SetTip(this.Component.Params.Output, 1, "Percent", "Progress from Start to End, 0-100 %.");
       }
       this.Component.Message = Run ? "Counting..." : "Paused";
@@ -88,7 +88,7 @@ public class Script_Instance : GH_ScriptInstance
     {
       st.isRunning = false;
       st.watch.Reset();
-      I = (double)Start;
+      Value = (double)Start;
       Percent = 100.0;
       return;
     }
@@ -145,7 +145,7 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // 4) Outputs
-    I = st.counter;
+    Value = st.counter;
 
     double totalRange = (double)End - Start;
     double pctVal = ((st.counter - Start) / totalRange) * 100.0;

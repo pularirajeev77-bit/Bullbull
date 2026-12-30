@@ -22,7 +22,7 @@ public class Script_Instance : GH_ScriptInstance
 		List<Brep> Breps,
 		double Density,
 		string ModelUnits,
-		ref object Wt,
+		ref object Weight,
 		ref object Area,
 		ref object Vol,
 		ref object VolRaw)
@@ -42,7 +42,7 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(this.Component.Params.Input,  0, "Breps",      "Closed solids (Breps) to measure (list). List access.");
             SetTip(this.Component.Params.Input,  1, "Density",    "Material density in kg/m3 (steel ~ 7850, concrete ~ 2400). Item access.");
             SetTip(this.Component.Params.Input,  2, "ModelUnits", "Rhino file units: mm, cm or m. Anything else gives 0. Item access.");
-            SetTip(this.Component.Params.Output, 0, "Wt",         "Weight in kilograms (volume in m3 x Density).");
+            SetTip(this.Component.Params.Output, 0, "Weight",         "Weight in kilograms (volume in m3 x Density).");
             SetTip(this.Component.Params.Output, 1, "Area",       "Surface area in square metres (m2).");
             SetTip(this.Component.Params.Output, 2, "Vol",        "Volume in cubic metres (m3).");
             SetTip(this.Component.Params.Output, 3, "VolRaw",     "Volume in the model's own units, before conversion.");
@@ -59,7 +59,7 @@ public class Script_Instance : GH_ScriptInstance
             // 3. Early exit if no geometry
             if (Breps == null || Breps.Count == 0)
             {
-                Wt = weights; Area = areas; Vol = volumes; VolRaw = raws;
+                Weight = weights; Area = areas; Vol = volumes; VolRaw = raws;
                 return;
             }
 
@@ -130,12 +130,12 @@ public class Script_Instance : GH_ScriptInstance
         {
             // Professional error reporting to the component "out" window
             Print("Error in Bullbull_Calculation: " + ex.Message);
-            Wt = Area = Vol = VolRaw = null;
+            Weight = Area = Vol = VolRaw = null;
             return;
         }
 
         // 6. Final Assignment to Output Pins
-        Wt = weights;
+        Weight = weights;
         Area = areas;
         Vol = volumes;
         VolRaw = raws;

@@ -45,12 +45,12 @@ metric units. Useful for quick material take-offs and mass estimates.
 
 | Output | Meaning |
 |---|---|
-| `Wt` | Weight in kilograms (volume in m³ × `Density`) |
+| `Weight` | Weight in kilograms (volume in m³ × `Density`) |
 | `Area` | Surface area in square metres (m²) |
 | `Vol` | Volume in cubic metres (m³) |
 | `VolRaw` | Volume in the model's own units, before conversion |
 
-**Example:** a steel block, `Density = 7850`, `ModelUnits = mm` → `Wt` in kg,
+**Example:** a steel block, `Density = 7850`, `ModelUnits = mm` → `Weight` in kg,
 `Area` in m², `Vol` in m³.
 
 **Good to know**
@@ -231,7 +231,7 @@ milliseconds. Good for driving animations, step-throughs or slideshows.
 
 | Output | Meaning |
 |---|---|
-| `I` | Current count value |
+| `Value` | Current count value |
 | `Percent` | Progress from `Start` to `End`, 0-100 % |
 
 **Good to know**
