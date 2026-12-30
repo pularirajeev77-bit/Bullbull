@@ -22,9 +22,9 @@ public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
 		List<Point3d> Points,
-		double XMult,
-		double YMult,
-		double ZMult,
+		double XMultiplier,
+		double YMultiplier,
+		double ZMultiplier,
 		ref object SortedPoints,
 		ref object Indices,
 		ref object Keys)
@@ -36,16 +36,16 @@ public class Script_Instance : GH_ScriptInstance
       this.Component.Name = "WeightedSort";
       if (newComponent) this.Component.NickName = "WeightedSort";
       this.Component.Message = "WeightedSort v0.0.1";
-      this.Component.Description = "Sorts points by a weighted key: XMult*X^2 + YMult*Y^2 + ZMult*Z^2.";
+      this.Component.Description = "Sorts points by a weighted key: XMultiplier*X^2 + YMultiplier*Y^2 + ZMultiplier*Z^2.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
         "Points to sort by the weighted X, Y, Z key. List access.");
-      SetTip(this.Component.Params.Input, 1, "XMult",
-        "Weight on X. The key uses XMult * X squared (X's sign is lost). Item access.");
-      SetTip(this.Component.Params.Input, 2, "YMult",
-        "Weight on Y. The key uses YMult * Y squared. Item access.");
-      SetTip(this.Component.Params.Input, 3, "ZMult",
-        "Weight on Z. The key uses ZMult * Z squared. Item access.");
+      SetTip(this.Component.Params.Input, 1, "XMultiplier",
+        "Weight on X. The key uses XMultiplier * X squared (X's sign is lost). Item access.");
+      SetTip(this.Component.Params.Input, 2, "YMultiplier",
+        "Weight on Y. The key uses YMultiplier * Y squared. Item access.");
+      SetTip(this.Component.Params.Input, 3, "ZMultiplier",
+        "Weight on Z. The key uses ZMultiplier * Z squared. Item access.");
       SetTip(this.Component.Params.Output, 0, "SortedPoints",
         "The points ordered by their key, smallest first.");
       SetTip(this.Component.Params.Output, 1, "Indices",
@@ -71,11 +71,11 @@ public class Script_Instance : GH_ScriptInstance
     {
       Point3d pt = Points[i];
 
-      double u = pt.X * XMult;
-      double v = pt.Y * YMult;
-      double w = pt.Z * ZMult;
+      double u = pt.X * XMultiplier;
+      double v = pt.Y * YMultiplier;
+      double w = pt.Z * ZMultiplier;
 
-      // Sort key: XMult*X^2 + YMult*Y^2 + ZMult*Z^2. Note each term is
+      // Sort key: XMultiplier*X^2 + YMultiplier*Y^2 + ZMultiplier*Z^2. Note each term is
       // squared, so a coordinate's SIGN does not affect the key (x = -5 and
       // x = 5 weigh the same). For a plain signed sort along an axis, this is
       // not what you want - use a Sort with a value from a dot product instead.

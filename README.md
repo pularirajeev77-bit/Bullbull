@@ -193,14 +193,14 @@ for ordering scattered points into a clean loop or fan.
 Sorts points by a single **weighted key** built from their coordinates, so you
 can bias the order toward one axis.
 
-Key = `XMult * X^2 + YMult * Y^2 + ZMult * Z^2`
+Key = `XMultiplier * X^2 + YMultiplier * Y^2 + ZMultiplier * Z^2`
 
 | Input | Access | Meaning |
 |---|---|---|
 | `Points` | list | The points to sort |
-| `XMult` | item | Weight on X (used as `XMult * X^2`) |
-| `YMult` | item | Weight on Y (used as `YMult * Y^2`) |
-| `ZMult` | item | Weight on Z (used as `ZMult * Z^2`) |
+| `XMultiplier` | item | Weight on X (used as `XMultiplier * X^2`) |
+| `YMultiplier` | item | Weight on Y (used as `YMultiplier * Y^2`) |
+| `ZMultiplier` | item | Weight on Z (used as `ZMultiplier * Z^2`) |
 
 | Output | Meaning |
 |---|---|
