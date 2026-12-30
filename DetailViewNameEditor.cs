@@ -2,10 +2,10 @@
 /*
   Author      : rajeev pulari / Gemini
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : DViewNameEditor
-  NickName    : DVNE
-  Message     : Detail View Name Editor v2.1
+  Version     : 0.0.1  (2026-10-02)
+  Component   : DetailViewNameEditor
+  NickName    : DetailViewNameEditor
+  Message     : DetailViewNameEditor v0.0.1
   Description : Lists the detail views on each layout in reading order
                 (rows top -> bottom, left -> right inside a row) and renames them
                 with DetailNames in that order. The same DetailNames are used for
@@ -53,16 +53,16 @@ public class Script_Instance : GH_ScriptInstance
         ref object Names)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "DViewNameEditor";
+        bool newComponent = Component != null && Component.Name != "DetailViewNameEditor";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "DViewNameEditor";
-            if (newComponent) Component.NickName = "DVNE";
-            Component.Message = "Detail View Name Editor v2.1";
+            Component.Name = "DetailViewNameEditor";
+            if (newComponent) Component.NickName = "DetailViewNameEditor";
+            Component.Message = "DetailViewNameEditor v0.0.1";
             Component.Description = "Lists detail views per layout in reading order (top->bottom, left->right) and renames them.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "Run", "True = read the details and apply DetailNames.");
+            SetTip(pi, "Run", "True = read the details and apply DetailNames. Item access.");
             SetTip(pi, "Layouts", "Layout page names. List access.");
             SetTip(pi, "DetailNames", "New detail names in reading order (top->bottom, left->right). Used for every layout. Empty = keep names. List access.");
             var po = Component.Params.Output;
@@ -178,7 +178,7 @@ public class Script_Instance : GH_ScriptInstance
 
         if (missing.Count > 0)
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Layout(s) not found: " + string.Join(", ", missing));
-        Component.Message = "Detail View Name Editor v2.1 | " + renamed + " renamed";
+        Component.Message = "DetailViewNameEditor v0.0.1 | " + renamed + " renamed";
 
         Details = treeViews;
         DetailIds = treeIds;

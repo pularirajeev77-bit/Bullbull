@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.08.12
-  Component: Current Layer Setter
+  Version: 0.0.1  (2025-08-12)
+  Component: CurrentLayer
   Purpose: Sets the current Rhino layer by name, creating it if it doesn't exist.
            Supports nested layers via "Parent::Child".
 */
@@ -26,18 +26,18 @@ public class Script_Instance : GH_ScriptInstance
   private void RunScript(string LayerName, bool Run, ref object Msg)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Current Layer Setter";
+    bool newComponent = this.Component != null && this.Component.Name != "CurrentLayer";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Current Layer Setter";
-      if (newComponent) this.Component.NickName = "CurrLyr";
-      this.Component.Message = "Current Layer v1.0";
+      this.Component.Name = "CurrentLayer";
+      if (newComponent) this.Component.NickName = "CurrentLayer";
+      this.Component.Message = "CurrentLayer v0.0.1";
       this.Component.Description = "Sets the current Rhino layer by name, creating it (and any parents) if needed. Runs only when Run is True.";
 
       SetTip(this.Component.Params.Input, 0, "LayerName",
-        "Name of the layer to make current. Use 'Parent::Child' for a sub-layer; missing layers are created.");
+        "Name of the layer to make current. Use 'Parent::Child' for a sub-layer; missing layers are created. Item access.");
       SetTip(this.Component.Params.Input, 1, "Run",
-        "Set True to apply. False = do nothing.");
+        "Set True to apply. False = do nothing. Item access.");
       SetTip(this.Component.Params.Output, 0, "Msg",
         "What happened: which layer was set, whether it was created, or an error.");
     }

@@ -1,15 +1,8 @@
-# Bullbull - `Layers` branch
+# Bullbull - Layers
 
 C# script components for **Rhino 8 Grasshopper**: layer tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve tools) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (general utilities) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) (point tools) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) (surface tools) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) (plane tools) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -24,19 +17,19 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [CurrLyr](#currlyr) | `CurrentLayer.cs` | Sets the current layer, creating it if needed |
-| [LBS](#lbs) | `LayerBranchStyle.cs` | Creates and styles layer trees (colour + linetype) |
-| [CHL](#chl) | `ChangeLayer.cs` | Moves objects from one layer to another |
-| [DLM](#dlm) | `DetailLayerManager.cs` | Shows/hides layers inside layout details (v2.1) |
-| [DVNE](#dvne) | `DetailViewNameEditor.cs` | Lists layout details in reading order and renames them |
-| [TDL](#tdl) | `ToggleDetailLocks.cs` | Locks / unlocks all detail views on layouts with one button |
-| [ViewGen](#viewgen) | `NamedViewsCreator.cs` | Zooms to objects and saves a Named View (or clears all) |
+| [CurrentLayer](#currentlayer) | `CurrentLayer.cs` | Sets the current layer, creating it if needed |
+| [LayerBranchStyle](#layerbranchstyle) | `LayerBranchStyle.cs` | Creates and styles layer trees (colour + linetype) |
+| [ChangeLayer](#changelayer) | `ChangeLayer.cs` | Moves objects from one layer to another |
+| [DetailLayerManager](#detaillayermanager) | `DetailLayerManager.cs` | Shows/hides layers inside layout details (v0.0.1) |
+| [DetailViewNameEditor](#detailviewnameeditor) | `DetailViewNameEditor.cs` | Lists layout details in reading order and renames them |
+| [ToggleDetailLocks](#toggledetaillocks) | `ToggleDetailLocks.cs` | Locks / unlocks all detail views on layouts with one button |
+| [NamedViewsCreator](#namedviewscreator) | `NamedViewsCreator.cs` | Zooms to objects and saves a Named View (or clears all) |
 
 ---
 
-## CurrLyr
+## CurrentLayer
 
-**File:** `CurrentLayer.cs`
+**File:** `CurrentLayer.cs` &middot; v0.0.1
 
 Sets the **current (active) Rhino layer** by name. If the layer does not exist
 it is created first, so new geometry lands on the layer you want.
@@ -61,9 +54,9 @@ it is created first, so new geometry lands on the layer you want.
 
 ---
 
-## LBS
+## LayerBranchStyle
 
-**File:** `LayerBranchStyle.cs`
+**File:** `LayerBranchStyle.cs` &middot; v0.0.1
 
 Creates a **tree of layers** (nested with `::`) and sets each one's **colour**
 and **linetype** in one go. A style given for a parent path cascades down to its
@@ -96,9 +89,9 @@ child layers, and a more specific path wins over a more general one.
 
 ---
 
-## CHL
+## ChangeLayer
 
-**File:** `ChangeLayer.cs`
+**File:** `ChangeLayer.cs` &middot; v0.0.1
 
 Moves **every object from a base layer onto a target layer**, creating the
 target layer (and any parents) if it does not exist. Good for re-organising a
@@ -112,7 +105,7 @@ model by layer in one step.
 
 | Output | Meaning |
 |---|---|
-| `status` | What happened: working, done (with a count), idle, or an error |
+| `Status` | What happened: working, done (with a count), idle, or an error |
 
 **Good to know**
 - **Fires once on the rising edge of `Run`.** After it runs, toggle `Run` off
@@ -127,9 +120,9 @@ model by layer in one step.
 
 ---
 
-## DLM
+## DetailLayerManager
 
-**File:** `DetailLayerManager.cs`
+**File:** `DetailLayerManager.cs` &middot; v0.0.1
 
 Controls **which layers are visible inside layout detail views** - isolate,
 hide, or show layers per detail, without touching their overall visibility.
@@ -145,7 +138,7 @@ hide, or show layers per detail, without touching their overall visibility.
 
 | Output | Meaning |
 |---|---|
-| `status` | What happened, with a count of changes, or an error |
+| `Status` | What happened, with a count of changes, or an error |
 
 **Good to know**
 - This sets **per-detail** visibility only - it does not change whether a layer
@@ -159,7 +152,7 @@ hide, or show layers per detail, without touching their overall visibility.
 - Missing layouts or details are noted and skipped, not fatal; if no detail
   matched at all you get a warning. Each run is one Undo step.
 
-**Fixes (v2.1)**
+**Fixes**
 - **It changed nothing:** visibility was set with the detail *object's* id, but
   Rhino keys per-detail layer visibility by the detail's **viewport** id
   (`detail.Viewport.Id`). Now uses the viewport id and commits the change.
@@ -174,14 +167,14 @@ hide, or show layers per detail, without touching their overall visibility.
 
 ---
 
-## DVNE
+## DetailViewNameEditor
 
-**File:** `DetailViewNameEditor.cs` &middot; Component name: *DViewNameEditor*
+**File:** `DetailViewNameEditor.cs` &middot; v0.0.1
 
 Lists the **detail views on each layout in reading order** - rows from top to
 bottom, left to right inside a row - and **renames** them with `DetailNames` in
 that order. Handy to give every sheet the same detail names (`PLAN`, `ELEV`,
-`SECTION`...) so [DLM](#dlm) can target them by name.
+`SECTION`...) so [DetailLayerManager](#detaillayermanager) can target them by name.
 
 | Input | Access | Meaning |
 |---|---|---|
@@ -217,9 +210,9 @@ that order. Handy to give every sheet the same detail names (`PLAN`, `ELEV`,
 
 ---
 
-## TDL
+## ToggleDetailLocks
 
-**File:** `ToggleDetailLocks.cs` &middot; Component name: *ToggleDetailLocks*
+**File:** `ToggleDetailLocks.cs` &middot; v0.0.1
 
 **Locks or unlocks the projection of every detail view** on the given layouts
 with one button - lock them all before plotting, unlock to adjust.
@@ -250,9 +243,9 @@ already locked, all are **unlocked**. The component message shows the state.
 
 ---
 
-## ViewGen
+## NamedViewsCreator
 
-**File:** `NamedViewsCreator.cs` &middot; Component name: *Named Views Creator*
+**File:** `NamedViewsCreator.cs` &middot; v0.0.1
 
 **Zooms the active viewport to fit the given objects and saves it as a Named
 View** (an existing view with the same name is replaced). `Clear` deletes **all**

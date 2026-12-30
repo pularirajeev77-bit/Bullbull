@@ -13,7 +13,7 @@ using Grasshopper.Kernel.Types;
 
 /// <summary>
 /// Component: LayerBranchStyle
-/// Version: 2025.09.25 (C# Port)
+/// Version: 0.0.1  (2025-09-25)  (C# Port)
 /// Author: rajeev pulari / Gemini
 /// Creates layers (nested via "::") and applies colour + linetype, with
 /// most-specific-path-wins cascading to child layers.
@@ -29,22 +29,22 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Info)
     {
         // --- Metadata + pin tooltips (kept up to date) ---
-        bool newComponent = this.Component != null && this.Component.Name != "Layer Branch Style";
+        bool newComponent = this.Component != null && this.Component.Name != "LayerBranchStyle";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Name = "Layer Branch Style";
-            if (newComponent) this.Component.NickName = "LBS";
-            this.Component.Message = "Layer Branch Style v2.0";
+            this.Component.Name = "LayerBranchStyle";
+            if (newComponent) this.Component.NickName = "LayerBranchStyle";
+            this.Component.Message = "LayerBranchStyle v0.0.1";
             this.Component.Description = "Creates layers (nested via '::') and sets colour + linetype. A style on a parent path cascades to its children; a more specific path wins.";
 
             SetTip(this.Component.Params.Input, 0, "Run",
-                "Set True to apply the changes. False = do nothing.");
+                "Set True to apply the changes. False = do nothing. Item access.");
             SetTip(this.Component.Params.Input, 1, "RootNames",
-                "Layer paths to create/style (tree). Use 'Parent::Child' for nested layers.");
+                "Layer paths to create/style (tree). Use 'Parent::Child' for nested layers. Tree access.");
             SetTip(this.Component.Params.Input, 2, "Colors",
-                "Layer colours, matched to the names in each branch and cycled if shorter. Default black.");
+                "Layer colours, matched to the names in each branch and cycled if shorter. Default black. Tree access.");
             SetTip(this.Component.Params.Input, 3, "LineTypes",
-                "Linetype names (Continuous/Hidden/Dashed/Dot/Center, or any in the document), cycled if shorter.");
+                "Linetype names (Continuous/Hidden/Dashed/Dot/Center, or any in the document), cycled if shorter. Tree access.");
             SetTip(this.Component.Params.Output, 0, "Result",
                 "True for each layer that was created or modified.");
             SetTip(this.Component.Params.Output, 1, "Info",

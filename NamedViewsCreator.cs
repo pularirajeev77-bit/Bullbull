@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + Gemini
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : Named Views Creator
-  NickName    : ViewGen
-  Message     : View v2.1
+  Version     : 0.0.1  (2026-10-02)
+  Component   : NamedViewsCreator
+  NickName    : NamedViewsCreator
+  Message     : NamedViewsCreator v0.0.1
   Description : Zooms the active viewport to fit the given objects and saves that
                 as a Rhino Named View (replacing a view of the same name). Clear
                 deletes ALL named views in the document.
@@ -47,19 +47,19 @@ public class Script_Instance : GH_ScriptInstance
     ref object NameOut)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Named Views Creator";
+    bool newComponent = Component != null && Component.Name != "NamedViewsCreator";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Named Views Creator";
-      if (newComponent) Component.NickName = "ViewGen";
-      Component.Message = "View v2.1";
+      Component.Name = "NamedViewsCreator";
+      if (newComponent) Component.NickName = "NamedViewsCreator";
+      Component.Message = "NamedViewsCreator v0.0.1";
       Component.Description = "Zooms the active viewport to the objects and saves it as a Named View. Clear deletes ALL named views.";
 
       var pi = Component.Params.Input;
       SetTip(pi, "Objects", "Geometry, Rhino object ids or referenced objects to frame. List access.");
-      SetTip(pi, "Name", "Named view to create (an existing view with this name is replaced).");
-      SetTip(pi, "Run", "True = zoom the active viewport to the objects and save the named view.");
-      SetTip(pi, "Clear", "True = delete ALL named views in the document. Takes priority over Run.");
+      SetTip(pi, "Name", "Named view to create (an existing view with this name is replaced). Item access.");
+      SetTip(pi, "Run", "True = zoom the active viewport to the objects and save the named view. Item access.");
+      SetTip(pi, "Clear", "True = delete ALL named views in the document. Takes priority over Run. Item access.");
       SetTip(Component.Params.Output, "Result", "Message about the last action: view saved, views cleared, or why nothing was done.");
       SetTip(Component.Params.Output, "NameOut", "Name of the named view that was saved.");
     }

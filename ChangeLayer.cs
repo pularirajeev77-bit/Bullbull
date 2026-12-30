@@ -12,7 +12,7 @@ using Grasshopper.Kernel.Types;
 
 /// <summary>
 /// Component: ChangeLayer
-/// Version: 2025.08.12 (C# Port)
+/// Version: 0.0.1  (2025-08-12)  (C# Port)
 /// Author: rajeev pulari / Gemini
 /// Moves all objects from a base layer onto a target layer, creating the
 /// target (and any parents) if needed. Runs once on the rising edge of Run.
@@ -27,37 +27,37 @@ public class Script_Instance : GH_ScriptInstance
 		bool Run,
 		DataTree<string> BaseLayer,
 		DataTree<string> TargetLayer,
-		ref object status)
+		ref object Status)
     {
         // --- Metadata + pin tooltips (kept up to date) ---
-        bool newComponent = this.Component != null && this.Component.Name != "Change Layer";
+        bool newComponent = this.Component != null && this.Component.Name != "ChangeLayer";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Name = "Change Layer";
-            if (newComponent) this.Component.NickName = "CHL";
-            this.Component.Message = "Change Layer v2.0";
+            this.Component.Name = "ChangeLayer";
+            if (newComponent) this.Component.NickName = "ChangeLayer";
+            this.Component.Message = "ChangeLayer v0.0.1";
             this.Component.Description = "Moves every object from a base layer onto a target layer, creating the target if needed. Fires once when Run turns True.";
 
             SetTip(this.Component.Params.Input, 0, "Run",
-                "Toggle True to move objects. It fires once on the True edge; toggle back to False to arm it again.");
+                "Toggle True to move objects. It fires once on the True edge; toggle back to False to arm it again. Item access.");
             SetTip(this.Component.Params.Input, 1, "BaseLayer",
-                "Full path(s) of the layer(s) to move objects FROM (tree). Use 'Parent::Child' for sub-layers.");
+                "Full path(s) of the layer(s) to move objects FROM (tree). Use 'Parent::Child' for sub-layers. Tree access.");
             SetTip(this.Component.Params.Input, 2, "TargetLayer",
-                "Full path(s) to move objects TO, matched to BaseLayer per branch. One target reuses it for the whole branch. Created if missing.");
-            SetTip(this.Component.Params.Output, 0, "status",
+                "Full path(s) to move objects TO, matched to BaseLayer per branch. One target reuses it for the whole branch. Created if missing. Tree access.");
+            SetTip(this.Component.Params.Output, 0, "Status",
                 "What happened: working, done, idle, or an error/mismatch.");
         }
 
         // Only run on the rising edge of Run
         if (Run && !_lastRun)
         {
-            status = "Working...";
+            Status = "Working...";
             RhinoDoc doc = RhinoDoc.ActiveDoc;
 
             // Guard: the original used doc without a null check.
             if (doc == null)
             {
-                status = "Error: no active Rhino document.";
+                Status = "Error: no active Rhino document.";
                 this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No active Rhino document.");
                 _lastRun = Run;
                 return;
@@ -67,8 +67,8 @@ public class Script_Instance : GH_ScriptInstance
             {
                 if (BaseLayer.BranchCount != TargetLayer.BranchCount)
                 {
-                    status = "Mismatched branch count.";
-                    this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
+                    Status = "Mismatched branch count.";
+                    this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Status);
                     _lastRun = Run;
                     return;
                 }
@@ -82,8 +82,8 @@ public class Script_Instance : GH_ScriptInstance
 
                     if (!TargetLayer.PathExists(path))
                     {
-                        status = "Path " + path + " missing in TargetLayer.";
-                        this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
+                        Status = "Path " + path + " missing in TargetLayer.";
+                        this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Status);
                         _lastRun = Run;
                         return;
                     }
@@ -100,8 +100,8 @@ public class Script_Instance : GH_ScriptInstance
 
                         if (string.IsNullOrWhiteSpace(bLayerName) || tLayerName == null)
                         {
-                            status = "Mismatched or empty item in branch " + path;
-                            this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
+                            Status = "Mismatched or empty item in branch " + path;
+                            this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Status);
                             _lastRun = Run;
                             return;
                         }
@@ -134,22 +134,22 @@ public class Script_Instance : GH_ScriptInstance
                 }
 
                 doc.Views.Redraw();
-                status = "Done! Moved " + moved + " object(s).";
+                Status = "Done! Moved " + moved + " object(s).";
             }
             catch (Exception ex)
             {
-                status = "Error: " + ex.Message;
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, (string)status);
+                Status = "Error: " + ex.Message;
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, (string)Status);
             }
         }
         else if (!Run)
         {
-            status = "Idle. Toggle 'Run' to start.";
+            Status = "Idle. Toggle 'Run' to start.";
         }
         else
         {
             // Run is still True from a previous fire - already done
-            status = "Already run. Toggle 'Run' off then on to repeat.";
+            Status = "Already run. Toggle 'Run' off then on to repeat.";
         }
 
         // Update state

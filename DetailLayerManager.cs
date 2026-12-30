@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Detail Layer Manager
-  NickName    : DLM
-  Message     : Detail Visibility v2.1
+  Component   : DetailLayerManager
+  NickName    : DetailLayerManager
+  Message     : DetailLayerManager v0.0.1
   Description : Shows / hides layers inside layout DETAIL views (per-detail layer
                 visibility, like "Hide in Detail" in Rhino).
                   Run + Mode 0  -> show ONLY the listed layers in the details
@@ -19,7 +19,7 @@
     LayerNames : List<string> (List) - layer names or full paths (Parent::Child)
 
   Output:
-    status     : string - what happened, with the number of layers changed
+    Status     : string - what happened, with the number of layers changed
 */
 #endregion
 
@@ -46,43 +46,43 @@ public class Script_Instance : GH_ScriptInstance
         List<string> Layouts,
         List<string> Details,
         List<string> LayerNames,
-        ref object status)
+        ref object Status)
     {
         // --- Metadata + pin tooltips (kept up to date) ---
-        bool newComponent = Component != null && Component.Name != "Detail Layer Manager";
+        bool newComponent = Component != null && Component.Name != "DetailLayerManager";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Detail Layer Manager";
-            if (newComponent) Component.NickName = "DLM";
-            Component.Message = "Detail Visibility v2.1";
+            Component.Name = "DetailLayerManager";
+            if (newComponent) Component.NickName = "DetailLayerManager";
+            Component.Message = "DetailLayerManager v0.0.1";
             Component.Description = "Shows/hides layers inside layout detail views. Mode 0 isolates the listed layers; Mode 1 hides them; Reset shows them.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "Run", "True to apply the visibility change (use with Mode). Cannot be True at the same time as Reset.");
-            SetTip(pi, "Reset", "True to SHOW the listed layers in the details (undo an isolate/hide).");
-            SetTip(pi, "Mode", "0 = Show Only (show listed layers, hide all others). Any other value = Hide the listed layers.");
+            SetTip(pi, "Run", "True to apply the visibility change (use with Mode). Cannot be True at the same time as Reset. Item access.");
+            SetTip(pi, "Reset", "True to SHOW the listed layers in the details (undo an isolate/hide). Item access.");
+            SetTip(pi, "Mode", "0 = Show Only (show listed layers, hide all others). Any other value = Hide the listed layers. Item access.");
             SetTip(pi, "Layouts", "Layout page names to act on. List access.");
             SetTip(pi, "Details", "Detail view names within those layouts. List access.");
             SetTip(pi, "LayerNames", "Layer names or full paths (Parent::Child) to show/hide. List access.");
-            SetTip(Component.Params.Output, "status", "What happened, with a count of changes, or an error.");
+            SetTip(Component.Params.Output, "Status", "What happened, with a count of changes, or an error.");
         }
 
         if (!Run && !Reset)
         {
-            status = "Waiting for action... (Toggle 'Run' or 'Reset')";
+            Status = "Waiting for action... (Toggle 'Run' or 'Reset')";
             return;
         }
         if (Run && Reset)
         {
             string msg = "Error: 'Run' and 'Reset' cannot both be true.";
-            status = msg;
+            Status = msg;
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, msg);
             return;
         }
         if (Layouts == null || Details == null || LayerNames == null || Layouts.Count == 0 || Details.Count == 0 || LayerNames.Count == 0)
         {
             string msg = "Error: Layouts, Details and LayerNames must all be provided.";
-            status = msg;
+            Status = msg;
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, msg);
             return;
         }
@@ -91,7 +91,7 @@ public class Script_Instance : GH_ScriptInstance
         if (doc == null)
         {
             string msg = "Error: no active Rhino document.";
-            status = msg;
+            Status = msg;
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, msg);
             return;
         }
@@ -103,7 +103,7 @@ public class Script_Instance : GH_ScriptInstance
         if (targetLayers.Count == 0)
         {
             string msg = "Error: none of the LayerNames exist in this document.";
-            status = msg;
+            Status = msg;
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, msg);
             return;
         }
@@ -173,7 +173,7 @@ public class Script_Instance : GH_ScriptInstance
         catch (Exception ex)
         {
             string msg = "Error: " + ex.Message;
-            status = msg;
+            Status = msg;
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, msg);
             return;
         }
@@ -183,7 +183,7 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         doc.Views.Redraw();
-        status = (Reset ? "Reset: " : "Success: ") + totalChanges + " layer change(s) in " + detailsDone + " detail(s).";
+        Status = (Reset ? "Reset: " : "Success: ") + totalChanges + " layer change(s) in " + detailsDone + " detail(s).";
         if (detailsDone == 0)
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No matching detail found - nothing changed.");
     }

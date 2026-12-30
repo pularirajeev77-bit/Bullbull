@@ -2,10 +2,10 @@
 /*
   Author      : rajeev pulari / Gemini
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
+  Version     : 0.0.1  (2026-10-02)
   Component   : ToggleDetailLocks
-  NickName    : TDL
-  Message     : Detail View Lock v2.1
+  NickName    : ToggleDetailLocks
+  Message     : ToggleDetailLocks v0.0.1
   Description : Locks / unlocks the projection of every detail view on the named
                 layouts with one button. Each press toggles: if any listed detail
                 is unlocked, all get LOCKED; if all are locked, all get UNLOCKED.
@@ -44,11 +44,11 @@ public class Script_Instance : GH_ScriptInstance
         if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "ToggleDetailLocks";
-            if (newComponent) Component.NickName = "TDL";
-            Component.Message = "Detail View Lock v2.1";
+            if (newComponent) Component.NickName = "ToggleDetailLocks";
+            Component.Message = "ToggleDetailLocks v0.0.1";
             Component.Description = "Locks/unlocks the projection of all detail views on the given layouts, one press at a time.";
 
-            SetTip(Component.Params.Input, "Toggle", "Connect a Button. Each press: lock all (if any is unlocked) or unlock all.");
+            SetTip(Component.Params.Input, "Toggle", "Connect a Button. Each press: lock all (if any is unlocked) or unlock all. Item access.");
             SetTip(Component.Params.Input, "Layouts", "Layout page names. List access.");
             SetTip(Component.Params.Output, "Report", "Per-layout counts and the new lock state.");
         }
@@ -137,7 +137,7 @@ public class Script_Instance : GH_ScriptInstance
         report.AppendLine("Details changed : " + changed);
         report.AppendLine("State now       : " + (lockIt ? "LOCKED" : "UNLOCKED"));
 
-        Component.Message = "Detail View Lock v2.1 | " + (lockIt ? "LOCKED" : "UNLOCKED");
+        Component.Message = "ToggleDetailLocks v0.0.1 | " + (lockIt ? "LOCKED" : "UNLOCKED");
         _lastReport = report.ToString();
         Report = _lastReport;
     }
