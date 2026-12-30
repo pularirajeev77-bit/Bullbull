@@ -16,6 +16,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 | Component | File | What it does |
 |---|---|---|
 | [HybridInterlockNotcher](#hybridinterlocknotcher) | `HybridInterlockNotcher.cs` | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
+| [SplitRecess](#splitrecess) | `SplitRecess.cs` | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
 
 ---
 
@@ -99,3 +100,50 @@ measured on the **uncut** input, so earlier cuts never shift later joints.
 - Tolerance 0 warning corrected (slots still get 10 x model tolerance, not flush).
 - Metadata set once; description and tooltips on every input/output; joint count in the message.
 - Not compiled here (no Rhino) - test in Grasshopper.
+
+---
+
+## SplitRecess
+
+**File:** `SplitRecess.cs` &middot; v0.0.1
+
+Cuts a **recess** along every line where a split surface crosses the product: `Width` wide
+(half on each side of the split surface) and `Depth` deep, against the product's surface
+normal. Works on **surfaces, polysurfaces, closed solids and extrusions**.
+
+> **Caution:** `Bake` **replaces the Rhino object** that `Product` references and stores the
+> shape before the recess and the split surfaces on it. One Ctrl+Z in Rhino undoes it.
+> Feed **one product at a time**: the Rhino object is always looked up from the first item of
+> `Product`, so with several products Bake would write every result onto the first object.
+
+| Input | Type | Access | Meaning |
+|---|---|---|---|
+| `Product` | object | item | Surface, open or closed polysurface, or extrusion to recess |
+| `SplitSrf` | object | list | Split surfaces: surfaces, polysurfaces, breps, extrusions, SubDs or meshes, open or closed |
+| `Width` | object | item | Recess width at the floor, mm. Default 50 |
+| `Depth` | object | item | Recess depth, mm. Default 3 |
+| `WallAngle` | object | item | Wall angle from the surface normal, 0 to 80 degrees. 0 = straight walls. Default 0 |
+| `Bake` | object | item | Connect a **Button** - replaces the referenced Rhino object with the result |
+
+| Output | Type | Meaning |
+|---|---|---|
+| `Recessed` | object | The product with the recesses |
+| `RecessParts` | object | The material cut away (solid), or the recess floor and wall pieces (surface), to check |
+
+### Good to know
+
+- With sloped walls the opening at the surface is `Width + 2 x Depth x tan(WallAngle)`.
+- **Closed solid:** the recess is cut inward and a flat base stays whole. Sloped walls need flat
+  product faces and flat, open split surfaces; otherwise the walls come out straight, with a warning.
+- **Open surface:** the recess is pressed in against the normal. Use `Dir` in Rhino to flip the side.
+- **Baking again** rebuilds from the shape before any recess, using the stored split surfaces plus
+  the new ones, so recesses never stack.
+- Problems show as a warning on the component; results show as a remark.
+
+### Changelog
+
+**v0.0.1** (2026-12-30)
+- First numbered version. The work noted earlier as 0.0.2 and 0.0.3 (sloped walls on solids, any
+  type of split surface, faces shrunk to their own outline) is included here.
+- `Print()` messages now show as component warnings and remarks; name, description and tooltips added.
+- Compiled against the Rhino 8 libraries; not yet run in Rhino - test in Grasshopper.
