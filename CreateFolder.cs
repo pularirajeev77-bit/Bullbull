@@ -1,7 +1,7 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.05
+  Version: 0.0.1  (2026-04-05)
   Component: CreateFolder
   Description:
     Creates a folder at the specified path + name.
@@ -22,21 +22,21 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Msg)
     {
         // 1. Set Component Metadata + pin tooltips (kept up to date)
-        bool newComponent = this.Component != null && this.Component.Message != "Create Folder";
+        bool newComponent = this.Component != null && this.Component.Message != "CreateFolder v0.0.1";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Message = "Create Folder";
-            if (newComponent) this.Component.NickName = "CrtFold";
-            this.Component.Name = "Create Folder";
+            this.Component.Message = "CreateFolder v0.0.1";
+            if (newComponent) this.Component.NickName = "CreateFolder";
+            this.Component.Name = "CreateFolder";
             this.Component.Description =
                 "Creates a folder at Path\\Name. Runs only when Create is True.";
 
             SetTip(this.Component.Params.Input, 0, "Path",
-                "Base folder that will contain the new folder (an absolute path like C:\\Jobs).");
+                "Base folder that will contain the new folder (an absolute path like C:\\Jobs). Item access.");
             SetTip(this.Component.Params.Input, 1, "Name",
-                "Name of the folder to create inside Path. May include sub-folders (a\\b makes both).");
+                "Name of the folder to create inside Path. May include sub-folders (a\\b makes both). Item access.");
             SetTip(this.Component.Params.Input, 2, "Create",
-                "Set True to actually create the folder. False = preview the path only, nothing is written.");
+                "Set True to actually create the folder. False = preview the path only, nothing is written. Item access.");
             SetTip(this.Component.Params.Output, 0, "FolderPath",
                 "The full path (Path + Name), whether or not it was created.");
             SetTip(this.Component.Params.Output, 1, "Msg",

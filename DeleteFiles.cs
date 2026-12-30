@@ -1,7 +1,7 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.05
+  Version: 0.0.1  (2026-04-05)
   Component: DeleteFiles
   Description:
     Deletes all files in a specified folder matching a given extension.
@@ -23,21 +23,21 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Msg)
     {
         // 1. Set Component Metadata + pin tooltips (kept up to date)
-        bool newComponent = this.Component != null && this.Component.Message != "Delete Files";
+        bool newComponent = this.Component != null && this.Component.Message != "DeleteFiles v0.0.1";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Message = "Delete Files";
-            if (newComponent) this.Component.NickName = "DelFiles";
-            this.Component.Name = "Delete Files";
+            this.Component.Message = "DeleteFiles v0.0.1";
+            if (newComponent) this.Component.NickName = "DeleteFiles";
+            this.Component.Name = "DeleteFiles";
             this.Component.Description =
                 "Deletes all files with a given extension from a folder. PERMANENT - files do not go to the Recycle Bin. Runs only when Button is True.";
 
             SetTip(this.Component.Params.Input, 0, "FolderPath",
-                "Folder to delete files from (absolute path). Only this folder, not sub-folders.");
+                "Folder to delete files from (absolute path). Only this folder, not sub-folders. Item access.");
             SetTip(this.Component.Params.Input, 1, "FileExtension",
-                "Extension to match, e.g. .bak or txt. Only files with exactly this extension are deleted.");
+                "Extension to match, e.g. .bak or txt. Only files with exactly this extension are deleted. Item access.");
             SetTip(this.Component.Params.Input, 2, "Button",
-                "Set True (a button) to delete NOW. Deletion is PERMANENT - no Recycle Bin.");
+                "Set True (a button) to delete NOW. Deletion is PERMANENT - no Recycle Bin. Item access.");
             SetTip(this.Component.Params.Output, 0, "Deleted",
                 "Names of the files that were deleted (and any that failed, marked with their error).");
             SetTip(this.Component.Params.Output, 1, "Msg",

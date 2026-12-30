@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.05
-  Component: Bullbull_Calculation
+  Version: 0.0.1  (2026-04-05)
+  Component: BullbullCalculation
   Description:
     Calculates weight (kg), area (m²), and volume (m³) from Breps.
     Auto-adaptive (item/list/tree via GH access modes).
@@ -29,19 +29,19 @@ public class Script_Instance : GH_ScriptInstance
     {
         // 1. Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data streams
-        bool newComponent = this.Component != null && this.Component.Message != "Calculator 2.0";
+        bool newComponent = this.Component != null && this.Component.Message != "BullbullCalculation v0.0.1";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Message = "Calculator 2.0";
-            if (newComponent) this.Component.NickName = "Calci";
-            this.Component.Name = "Calci";
+            this.Component.Message = "BullbullCalculation v0.0.1";
+            if (newComponent) this.Component.NickName = "BullbullCalculation";
+            this.Component.Name = "BullbullCalculation";
             this.Component.Description = "Weight, area and volume of solids (Breps).";
 
             // Tooltips: hover text shown on each input/output pin. Set once,
             // inside the same guard, so it isn't rewritten every solution.
-            SetTip(this.Component.Params.Input,  0, "Breps",      "Closed solids (Breps) to measure (list).");
-            SetTip(this.Component.Params.Input,  1, "Density",    "Material density in kg/m3 (steel ~ 7850, concrete ~ 2400).");
-            SetTip(this.Component.Params.Input,  2, "ModelUnits", "Rhino file units: mm, cm or m. Anything else gives 0.");
+            SetTip(this.Component.Params.Input,  0, "Breps",      "Closed solids (Breps) to measure (list). List access.");
+            SetTip(this.Component.Params.Input,  1, "Density",    "Material density in kg/m3 (steel ~ 7850, concrete ~ 2400). Item access.");
+            SetTip(this.Component.Params.Input,  2, "ModelUnits", "Rhino file units: mm, cm or m. Anything else gives 0. Item access.");
             SetTip(this.Component.Params.Output, 0, "Wt",         "Weight in kilograms (volume in m3 x Density).");
             SetTip(this.Component.Params.Output, 1, "Area",       "Surface area in square metres (m2).");
             SetTip(this.Component.Params.Output, 2, "Vol",        "Volume in cubic metres (m3).");

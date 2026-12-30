@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Claude
   Rhino 8 | Grasshopper C#
-  Version: 2026.11.25
-  Component: partSize
+  Version: 0.0.1  (2026-11-25)
+  Component: PartSize
   Description:
     Calculates length, width, and height of a Box (in millimeters).
     Sizes are measured along the box's own axes, so oriented boxes work.
@@ -33,11 +33,11 @@ public class Script_Instance : GH_ScriptInstance
 
         // Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data tree flows
-        string msg = mode == "None" ? "Part Size v2.2" : "Part Size v2.2 | " + mode;
+        string msg = mode == "None" ? "PartSize v0.0.1" : "PartSize v0.0.1 | " + mode;
         if (this.Component != null && this.Component.Message != msg)
         {
             this.Component.Message = msg;
-            this.Component.NickName = "PSize";
+            this.Component.NickName = "PartSize";
             this.Component.Name = "PartSize";
         }
 
@@ -45,8 +45,8 @@ public class Script_Instance : GH_ScriptInstance
         if (this.Component != null && PinsChanged())
         {
             this.Component.Description = "Measures the length, width and height of a box, with optional rounding.";
-            SetTip(this.Component.Params.Input,  "Box",    "The box or boxes to measure (item, list or tree).");
-            SetTip(this.Component.Params.Input,  "Round",  "Rounding of the sizes: None (default, 2 decimals), Nearest, Floor or Ceiling. 0 to 3 also works.");
+            SetTip(this.Component.Params.Input,  "Box",    "The box or boxes to measure (item, list or tree). Use Box data: a solid (Brep) gives no result.");
+            SetTip(this.Component.Params.Input,  "Round",  "Rounding of the sizes: None (default, 2 decimals), Nearest, Floor or Ceiling. 0 to 3 also works. Item access.");
             SetTip(this.Component.Params.Output, "Length", "The larger of the two base edges.");
             SetTip(this.Component.Params.Output, "Width",  "The smaller of the two base edges.");
             SetTip(this.Component.Params.Output, "Height", "The box height, measured along the box's own Z axis.");

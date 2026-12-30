@@ -1,11 +1,8 @@
-# Bullbull — `utility` branch
+# Bullbull - Utility
 
 C# script components for **Rhino 8 Grasshopper**: general utilities.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) ·
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) ·
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve division, lines from points) ·
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -21,20 +18,20 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [Calci](#calci) | `BullbullCalculation.cs` | Weight, area and volume of solids (Breps) |
-| [RemThruHole](#remthruhole) | `RemoveThroughHoles.cs` | Removes through holes from Brep faces by size or index |
-| [PSize](#psize) | `PartSize.cs` | Length, width and height of a box |
-| [CrtFold](#crtfold) | `CreateFolder.cs` | Creates a folder on disk when toggled on |
-| [DelFiles](#delfiles) | `DeleteFiles.cs` | Deletes files of one extension from a folder |
-| [ModFold](#modfold) | `RhinoModelFolder.cs` | Folder of the saved Rhino model and Grasshopper file path |
-| [TimerCnt](#timercnt) | `TimerCounter.cs` | Counts up over time; loops, pauses and resets |
-| [Cleanse](#cleanse) | `ReferenceCleanser.cs` | Clears all Rhino-referenced geometry from the Grasshopper file in one click |
+| [BullbullCalculation](#bullbullcalculation) | `BullbullCalculation.cs` | Weight, area and volume of solids (Breps) |
+| [RemoveThroughHoles](#removethroughholes) | `RemoveThroughHoles.cs` | Removes through holes from Brep faces by size or index |
+| [PartSize](#partsize) | `PartSize.cs` | Length, width and height of a box |
+| [CreateFolder](#createfolder) | `CreateFolder.cs` | Creates a folder on disk when toggled on |
+| [DeleteFiles](#deletefiles) | `DeleteFiles.cs` | Deletes files of one extension from a folder |
+| [RhinoModelFolder](#rhinomodelfolder) | `RhinoModelFolder.cs` | Folder of the saved Rhino model and Grasshopper file path |
+| [TimerCounter](#timercounter) | `TimerCounter.cs` | Counts up over time; loops, pauses and resets |
+| [ReferenceCleanser](#referencecleanser) | `ReferenceCleanser.cs` | Clears all Rhino-referenced geometry from the Grasshopper file in one click |
 
 ---
 
-## Calci
+## BullbullCalculation
 
-**File:** `BullbullCalculation.cs`
+**File:** `BullbullCalculation.cs` &middot; v0.0.1
 
 For each solid (Brep), works out its **weight, surface area and volume** in
 metric units. Useful for quick material take-offs and mass estimates.
@@ -67,9 +64,9 @@ metric units. Useful for quick material take-offs and mass estimates.
 
 ---
 
-## RemThruHole
+## RemoveThroughHoles
 
-**File:** `RemoveThroughHoles.cs`
+**File:** `RemoveThroughHoles.cs` &middot; v0.0.1
 
 Removes **through holes** (holes bored all the way through) from Brep faces.
 Pick which holes to remove: all of them, or only ones of a certain diameter,
@@ -92,9 +89,9 @@ perimeter length or index.
 (with the file in mm). To remove all through holes, set `AllHoles = true`.
 
 **Good to know**
-- **Through holes only.** Blind holes and pockets (that do not pass all the
-  way through) are detected and matched, but cannot be filled, so those Breps
-  come back unchanged with no error.
+- **Pockets count too.** A hole or pocket that opens on only one face is also
+  removed when it matches, so check the result if the part has pockets.
+- `HoleIndices`: each through hole has two numbers, one for each side.
 - Diameter is worked out as perimeter / pi, so it is exact for round holes and
   only approximate for other shapes - match those by `TargetLengths` instead.
 - The criteria add up: a hole is removed if it matches **any** of index,
@@ -104,9 +101,9 @@ perimeter length or index.
 
 ---
 
-## PSize
+## PartSize
 
-**File:** `PartSize.cs`
+**File:** `PartSize.cs` &middot; v0.0.1
 
 Measures the **length, width and height** of each box, in the model's units.
 Handy for part lists and cut sheets.
@@ -114,6 +111,7 @@ Handy for part lists and cut sheets.
 | Input | Access | Meaning |
 |---|---|---|
 | `Box` | item | The box(es) to measure (item, list or tree) |
+| `Round` | item | Rounding of the sizes: None (default, 2 decimals), Nearest, Floor or Ceiling. 0 to 3 also works |
 
 | Output | Meaning |
 |---|---|
@@ -123,15 +121,15 @@ Handy for part lists and cut sheets.
 
 **Good to know**
 - Length is always the longer base edge and Width the shorter, so the two never swap around between parts.
-- All three values are rounded to 2 decimals.
+- All three values are rounded to 2 decimals, or to whole numbers when `Round` is Nearest, Floor or Ceiling.
 - An invalid box gives `NaN` for that item, keeping the outputs lined up with the input.
 - Height follows the box's own orientation, not world Z, so a tilted box still measures correctly.
 
 ---
 
-## CrtFold
+## CreateFolder
 
-**File:** `CreateFolder.cs`
+**File:** `CreateFolder.cs` &middot; v0.0.1
 
 Creates a **folder on disk** at `Path\Name`. It only writes when `Create` is
 True, so you can wire it up and preview the path safely first.
@@ -158,9 +156,9 @@ True, so you can wire it up and preview the path safely first.
 
 ---
 
-## DelFiles
+## DeleteFiles
 
-**File:** `DeleteFiles.cs`
+**File:** `DeleteFiles.cs` &middot; v0.0.1
 
 Deletes every file with a chosen extension from a folder. **Permanent - the
 files do not go to the Recycle Bin.** It only runs when `Button` is True, so
@@ -188,9 +186,9 @@ wire it up first and check the folder before triggering.
 
 ---
 
-## ModFold
+## RhinoModelFolder
 
-**File:** `RhinoModelFolder.cs`
+**File:** `RhinoModelFolder.cs` &middot; v0.0.1
 
 Gets the **folder of the saved Rhino model** and the **full path of the saved
 Grasshopper file** - handy for saving exports next to the current file.
@@ -201,54 +199,54 @@ Grasshopper file** - handy for saving exports next to the current file.
 
 | Output | Meaning |
 |---|---|
-| `Rh_path` | Folder that contains the saved `.3dm` file |
-| `Gh_path` | Full path of the saved Grasshopper file (`.gh` / `.ghx`) |
+| `RhinoPath` | Folder that contains the saved `.3dm` file |
+| `GrasshopperPath` | Full path of the saved Grasshopper file (`.gh` / `.ghx`) |
 
 **Good to know**
 - Both work only **after the files are saved**. If the Rhino model or the
   Grasshopper file has never been saved, that output says so and the component
   shows a warning.
-- `Rh_path` is the folder; `Gh_path` is the full file path (including the file name).
-- `Gh_path` reads this component's own document, so it is correct even if
+- `RhinoPath` is the folder; `GrasshopperPath` is the full file path (including the file name).
+- `GrasshopperPath` reads this component's own document, so it is correct even if
   another Grasshopper window is in focus.
 
 ---
 
-## TimerCnt
+## TimerCounter
 
-**File:** `TimerCounter.cs`
+**File:** `TimerCounter.cs` &middot; v0.0.1
 
-A **timed counter**: counts up from `start` to `end`, one step every `delay`
+A **timed counter**: counts up from `Start` to `End`, one step every `Delay`
 milliseconds. Good for driving animations, step-throughs or slideshows.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `start` | item | First count value |
-| `end` | item | Last count value (must be greater than `start`) |
-| `delay` | item | Milliseconds per step. 0 or less uses 100 |
-| `loop` | item | True = jump back to `start` after `end` instead of stopping |
+| `Start` | item | First count value |
+| `End` | item | Last count value (must be greater than `Start`) |
+| `Delay` | item | Milliseconds per step. 0 or less uses 100 |
+| `Loop` | item | True = jump back to `Start` after `End` instead of stopping |
 | `Run` | item | True = count; False = pause (keeps the current value) |
-| `reset` | item | True = set the count back to `start` and stop |
+| `Reset` | item | True = set the count back to `Start` and stop |
 
 | Output | Meaning |
 |---|---|
 | `I` | Current count value |
-| `pct` | Progress from `start` to `end`, 0-100 % |
+| `Percent` | Progress from `Start` to `End`, 0-100 % |
 
 **Good to know**
 - **Each component keeps its own state**, so you can run several timers at once
   without them interfering (the original shared one counter across all of them).
-- Counts **up only**: `end` must be greater than `start`. If not, it just
-  returns `start` at 100 %.
+- Counts **up only**: `End` must be greater than `Start`. If not, it just
+  returns `Start` at 100 %.
 - While `Run` is True the component re-runs itself continuously, which uses some
   CPU - switch `Run` off when you don't need it.
-- Pausing keeps the current value; `reset` returns it to `start`.
+- Pausing keeps the current value; `Reset` returns it to `Start`.
 
 ---
 
-## Cleanse
+## ReferenceCleanser
 
-**File:** `ReferenceCleanser.cs` &middot; Component name: *Global Reference Cleanser* &middot; v2.1
+**File:** `ReferenceCleanser.cs` &middot; v0.0.1
 
 Clears every **Rhino-referenced geometry** ("Set one / Set multiple ...") from the parameters
 of the current Grasshopper file in one click - e.g. before sending the file to someone, or to
@@ -275,7 +273,7 @@ re-reference everything on a new Rhino model.
 - Searches standalone parameters and component inputs on the canvas; parameters **inside
   clusters** are not searched.
 
-**v2.1 fixes**
+**Fixes**
 - **Cleared inputs did not refresh:** parameters were expired while this component was still
   solving, which Grasshopper does not allow. The clean now runs just before the next solution,
   where expiring is allowed, and the component refreshes itself after.

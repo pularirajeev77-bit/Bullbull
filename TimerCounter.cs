@@ -1,11 +1,11 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.10
-  Component: Timer Counter v3.5 (Stable)
+  Version: 0.0.1  (2025-11-10)
+  Component: TimerCounter v0.0.1
   Description:
     A counter driven by System.Diagnostics.Stopwatch. Counts up from start to
-    end, one step per 'delay' milliseconds, and can loop or reset. State is
+    end, one step per 'Delay' milliseconds, and can loop or reset. State is
     kept PER COMPONENT across solutions, so several timers can run at once.
 */
 
@@ -37,34 +37,34 @@ public class Script_Instance : GH_ScriptInstance
   private static readonly Dictionary<Guid, TState> _states = new Dictionary<Guid, TState>();
 
   private void RunScript(
-		int start,
-		int end,
-		double delay,
-		bool loop,
+		int Start,
+		int End,
+		double Delay,
+		bool Loop,
 		bool Run,
-		bool reset,
+		bool Reset,
 		ref object I,
-		ref object pct)
+		ref object Percent)
   {
     // 0) Metadata (names/tooltips once) + live status message every solve
     if (this.Component != null)
     {
-      bool newComponent = this.Component.Name != "Timer Counter";
+      bool newComponent = this.Component.Name != "TimerCounter";
       if (PinsChanged() | newComponent)
       {
-        this.Component.Name = "Timer Counter";
-        if (newComponent) this.Component.NickName = "TimerCnt";
+        this.Component.Name = "TimerCounter";
+        if (newComponent) this.Component.NickName = "TimerCounter";
         this.Component.Description =
-            "Counts up from start to end, one step per 'delay' ms. Can loop or reset. Each component keeps its own state.";
+            "Counts up from Start to End, one step per 'Delay' ms. Can loop or reset. Each component keeps its own state.";
 
-        SetTip(this.Component.Params.Input, 0, "start", "First value of the count.");
-        SetTip(this.Component.Params.Input, 1, "end",   "Last count value (must be greater than start).");
-        SetTip(this.Component.Params.Input, 2, "delay", "Milliseconds per step. 0 or less uses 100.");
-        SetTip(this.Component.Params.Input, 3, "loop",  "True = jump back to start after reaching end instead of stopping.");
-        SetTip(this.Component.Params.Input, 4, "Run",   "True = count. False = pause (keeps the current value).");
-        SetTip(this.Component.Params.Input, 5, "reset", "True = set the count back to start and stop.");
+        SetTip(this.Component.Params.Input, 0, "Start", "First value of the count. Item access.");
+        SetTip(this.Component.Params.Input, 1, "End",   "Last count value (must be greater than Start). Item access.");
+        SetTip(this.Component.Params.Input, 2, "Delay", "Milliseconds per step. 0 or less uses 100. Item access.");
+        SetTip(this.Component.Params.Input, 3, "Loop",  "True = jump back to Start after reaching End instead of stopping. Item access.");
+        SetTip(this.Component.Params.Input, 4, "Run",   "True = count. False = pause (keeps the current value). Item access.");
+        SetTip(this.Component.Params.Input, 5, "Reset", "True = set the count back to Start and stop. Item access.");
         SetTip(this.Component.Params.Output, 0, "I",   "Current value of the count.");
-        SetTip(this.Component.Params.Output, 1, "pct", "Progress from start to end, 0-100 %.");
+        SetTip(this.Component.Params.Output, 1, "Percent", "Progress from Start to End, 0-100 %.");
       }
       this.Component.Message = Run ? "Counting..." : "Paused";
     }
@@ -74,29 +74,29 @@ public class Script_Instance : GH_ScriptInstance
     TState st;
     if (!_states.TryGetValue(key, out st))
     {
-      st = new TState { counter = start };
+      st = new TState { counter = Start };
       _states[key] = st;
     }
 
     // 1) Safety defaults
-    if (delay <= 0) delay = 100;
+    if (Delay <= 0) Delay = 100;
 
-    // end must be strictly greater than start (this counter only counts up).
+    // end must be strictly greater than Start (this counter only counts up).
     // Original only handled end == start; end < start would snap straight to
     // end. Both degenerate cases now return cleanly.
-    if (end <= start)
+    if (End <= Start)
     {
       st.isRunning = false;
       st.watch.Reset();
-      I = (double)start;
-      pct = 100.0;
+      I = (double)Start;
+      Percent = 100.0;
       return;
     }
 
     // 2) Reset
-    if (reset)
+    if (Reset)
     {
-      st.counter = start;
+      st.counter = Start;
       st.isRunning = false;
       st.watch.Reset();
     }
@@ -112,19 +112,19 @@ public class Script_Instance : GH_ScriptInstance
       else
       {
         double elapsed = st.watch.Elapsed.TotalMilliseconds;
-        if (elapsed >= delay)
+        if (elapsed >= Delay)
         {
-          int steps = (int)(elapsed / delay);
+          int steps = (int)(elapsed / Delay);
           st.counter += steps;
           st.watch.Restart();
 
-          if (st.counter >= end)
+          if (st.counter >= End)
           {
-            if (loop)
-              st.counter = start;
+            if (Loop)
+              st.counter = Start;
             else
             {
-              st.counter = end;
+              st.counter = End;
               st.isRunning = false;
               st.watch.Reset();
             }
@@ -147,9 +147,9 @@ public class Script_Instance : GH_ScriptInstance
     // 4) Outputs
     I = st.counter;
 
-    double totalRange = (double)end - start;
-    double pctVal = ((st.counter - start) / totalRange) * 100.0;
-    pct = Math.Max(0.0, Math.Min(100.0, pctVal));
+    double totalRange = (double)End - Start;
+    double pctVal = ((st.counter - Start) / totalRange) * 100.0;
+    Percent = Math.Max(0.0, Math.Min(100.0, pctVal));
   }
 
   private void SetTip(System.Collections.Generic.IList<IGH_Param> ps, int i, string name, string tip)

@@ -1,7 +1,7 @@
 /*
-  Component : Global Reference Cleanser  (nickname: Cleanse)
+  Component : ReferenceCleanser
   Author    : Rajeev Pulari
-  Version   : 2.1  (2026-10-05)
+  Version   : 0.0.1  (2026-10-05)
   Platform  : Rhino 8 | Grasshopper C# Script
 
   Purpose
@@ -22,8 +22,8 @@
   SkippedMixed      Parameters holding BOTH referenced and internalised data -
                     left untouched so internalised data is never lost.
 
-  v2.1 changes
-  ------------
+  Changes
+  -------
   - Parameters were expired DURING this component's solve, which Grasshopper
     does not allow (solution already running) - the cleared inputs often did not
     update. The clean now runs in a ScheduleSolution callback, where expiring is
@@ -156,14 +156,14 @@ public class Script_Instance : GH_ScriptInstance
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "Global Reference Cleanser";
-        Component.NickName = "Cleanse";
+        Component.Name = "ReferenceCleanser";
+        Component.NickName = "ReferenceCleanser";
         Component.Description =
             "Clears all Rhino-referenced geometry from unwired parameters in this Grasshopper file " +
-            "(wired and internalised data are kept). Ctrl+Z restores. Rajeev Pulari, v2.1.";
+            "(wired and internalised data are kept). Ctrl+Z restores. Rajeev Pulari, v0.0.1.";
 
         SetTip(Component.Params.Input, "Run",
-            "Connect a Button. Clears referenced geometry once per press.");
+            "Connect a Button. Clears referenced geometry once per press. Item access.");
         SetTip(Component.Params.Output, "Status",
             "Message about the last clean: what was cleared and what was kept.");
         SetTip(Component.Params.Output, "ClearedParameters",
