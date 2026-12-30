@@ -1,6 +1,6 @@
 # Bullbull
 
-83 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
+82 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
 
 **Where is the code?** This page (`main`) is only the index. Each topic has its own
 branch with its codes and a full guide. Click a branch or a code below to open it.
@@ -10,7 +10,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | Branch | Topic | Codes |
 |---|---|---|
 | [`Annotation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Annotation) | Dimensions, marks and leaders | 4 |
-| [`Curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/Curves) | Divide, sort, chamfer and blend curves | 9 |
+| [`Curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/Curves) | Divide, sort, chamfer and blend curves | 8 |
 | [`Display`](https://github.com/pularirajeev77-bit/Bullbull/tree/Display) | Surface analysis and live sections | 4 |
 | [`Grid`](https://github.com/pularirajeev77-bit/Bullbull/tree/Grid) | Grids inside a boundary | 2 |
 | [`Intersect`](https://github.com/pularirajeev77-bit/Bullbull/tree/Intersect) | Filter curves by plane and direction | 3 |
@@ -49,7 +49,6 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | [CurveBlendG4](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/CurveBlendG4.cs) | Blend curve between two curve ends, G0-G4 per side with bulge control |
 | [CurveClassifier](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/CurveClassifier.cs) | Sorts curves by type: line, polyline, arc, circle, ellipse … |
 | [InternalAngleDomain](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/InternalAngleDomain.cs) | Finds polyline corners whose angle is within a range |
-| [InternalAngleFilter](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/InternalAngleFilter.cs) | Finds the sharp corners of a polyline |
 | [PointVectorLength](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/PointVectorLength.cs) | Lines from a point, a direction and a length |
 | [PolylinePlus](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/PolylinePlus.cs) | Polyline through points, with chosen stretches as arcs |
 | [VariableChamfer](https://github.com/pularirajeev77-bit/Bullbull/blob/Curves/VariableChamfer.cs) | Chamfers chosen polyline corners, each with its own distance |
