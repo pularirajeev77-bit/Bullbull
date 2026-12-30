@@ -1,16 +1,8 @@
-# Bullbull - `display` branch
+# Bullbull - Display
 
 C# script components for **Rhino 8 Grasshopper**: viewport display tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve tools) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (general utilities) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) (point tools) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) (surface tools) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) (plane tools) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) (layer tools) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -25,16 +17,16 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [Zebra](#zebra) | `ZebraAnalysis.cs` | Zebra-stripe surface analysis in the viewport |
-| [GoldEmap](#goldemap) | `BrushedGoldEmap.cs` | Brushed-gold reflection map on geometry |
-| [CrvProp](#crvprop) | `CurveDetails.cs` | Reports a curve's length, domain, type and more |
-| [DynSplit](#dynsplit) | `DynamicSectionSplit.cs` | Live section: slide/rotate a cutting plane, get section curves and the kept side |
+| [ZebraAnalysis](#zebraanalysis) | `ZebraAnalysis.cs` | Zebra-stripe surface analysis in the viewport |
+| [BrushedGoldEmap](#brushedgoldemap) | `BrushedGoldEmap.cs` | Brushed-gold reflection map on geometry |
+| [CurveDetails](#curvedetails) | `CurveDetails.cs` | Reports a curve's length, domain, type and more |
+| [DynamicSectionSplit](#dynamicsectionsplit) | `DynamicSectionSplit.cs` | Live section: slide/rotate a cutting plane, get section curves and the kept side |
 
 ---
 
-## Zebra
+## ZebraAnalysis
 
-**File:** `ZebraAnalysis.cs`
+**File:** `ZebraAnalysis.cs` &middot; v0.0.1
 
 Shades geometry with a striped **zebra environment map** in the viewport, so you
 can read surface curvature and check continuity (G0/G1/G2) between faces - the
@@ -60,9 +52,9 @@ Grasshopper outputs, and it deliberately draws no wires or mesh edges.
 
 ---
 
-## GoldEmap
+## BrushedGoldEmap
 
-**File:** `BrushedGoldEmap.cs`
+**File:** `BrushedGoldEmap.cs` &middot; v0.0.1
 
 Shades geometry with Rhino's native **brushed-gold environment map**, so
 reflections streak across the surface and reveal curvature and continuity - a
@@ -86,9 +78,9 @@ quick "is this smooth?" check, and it just looks good for presentation. It is
 
 ---
 
-## CrvProp
+## CurveDetails
 
-**File:** `CurveDetails.cs`
+**File:** `CurveDetails.cs` &middot; v0.0.1
 
 Reads out the **properties of a curve** - length, domain, key points, NURBS
 structure and type - as text/values you can panel out or use downstream.
@@ -115,9 +107,9 @@ structure and type - as text/values you can panel out or use downstream.
 
 ---
 
-## DynSplit
+## DynamicSectionSplit
 
-**File:** `DynamicSectionSplit.cs` &middot; Component name: *Dynamic Section Split*
+**File:** `DynamicSectionSplit.cs` &middot; v0.0.1
 
 A **live section tool**. A cutting plane slides over the geometry's bounding box
 and rotates about that point; you get the **section curves** and the geometry

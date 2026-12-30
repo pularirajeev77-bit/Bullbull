@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.10.02
-  Component   : Dynamic Section Split
-  NickName    : DynSplit
-  Message     : Section & Split v2.1
+  Version     : 0.0.1  (2026-10-02)
+  Component   : DynamicSectionSplit
+  NickName    : DynamicSectionSplit
+  Message     : DynamicSectionSplit v0.0.1
   Description : Live section tool. A cutting plane slides over the geometry's
                 bounding box (Location X/Y as 0-1 sliders, e.g. an MD Slider) and
                 rotates about that point (Rotation X/Y/Z in multiples of pi). It
@@ -52,19 +52,19 @@ public class Script_Instance : GH_ScriptInstance
         ref object CutPlane)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Dynamic Section Split";
+        bool newComponent = Component != null && Component.Name != "DynamicSectionSplit";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Dynamic Section Split";
-            if (newComponent) Component.NickName = "DynSplit";
-            Component.Message = "Section & Split v2.1";
+            Component.Name = "DynamicSectionSplit";
+            if (newComponent) Component.NickName = "DynamicSectionSplit";
+            Component.Message = "DynamicSectionSplit v0.0.1";
             Component.Description = "Slides and rotates a cutting plane over the geometry; outputs section curves and the kept side.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Geometry", "Breps, Extrusions, Surfaces or Meshes. List access.");
-            SetTip(pi, "Location", "X, Y from 0 to 1 across the bounding box (MD Slider). Z is ignored - the plane sits at the box centre height.");
-            SetTip(pi, "Rotation", "Rotation about world X, Y, Z in multiples of pi (0.5 = 90 deg). 0,0,0 = horizontal plane.");
-            SetTip(pi, "KeepSide", "0 = keep the side behind the plane normal, 1 = in front (any even / odd number works).");
+            SetTip(pi, "Location", "X, Y from 0 to 1 across the bounding box (MD Slider). Z is ignored - the plane sits at the box centre height. Item access.");
+            SetTip(pi, "Rotation", "Rotation about world X, Y, Z in multiples of pi (0.5 = 90 deg). 0,0,0 = horizontal plane. Item access.");
+            SetTip(pi, "KeepSide", "0 = keep the side behind the plane normal, 1 = in front (any even / odd number works). Item access.");
             var po = Component.Params.Output;
             SetTip(po, "Sections", "Curves where the cutting plane meets the geometry.");
             SetTip(po, "SplitGeometry", "Kept part of each object (capped where possible); the whole object if the plane misses it.");
@@ -161,7 +161,7 @@ public class Script_Instance : GH_ScriptInstance
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
                 unsupported + " object(s) of an unsupported type were skipped (use Breps, Extrusions, Surfaces or Meshes).");
 
-        Component.Message = "Section & Split v2.1 | keep " + (keepFront ? "front" : "back");
+        Component.Message = "DynamicSectionSplit v0.0.1 | keep " + (keepFront ? "front" : "back");
 
         Sections = outSections;
         SplitGeometry = outKept;

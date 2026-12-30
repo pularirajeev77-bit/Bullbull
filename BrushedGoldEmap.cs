@@ -17,7 +17,7 @@ using Grasshopper.Kernel.Types;
   Brushed Gold Emap
   -----------------
   Author: Rajeev Pulari
-  Version: 2026.04.28
+  Version: 0.0.1  (2026-04-28)
   Display-only surface analysis: shades geometry with Rhino 8's native
   "brushed_gold.jpg" environment map to read reflections/curvature.
 */
@@ -31,16 +31,16 @@ public class Script_Instance : GH_ScriptInstance
     private void RunScript(List<GeometryBase> Geometry)
     {
         // 1. Metadata + pin tooltip (kept up to date)
-        bool newComponent = this.Component != null && this.Component.Name != "Brushed Gold Emap";
+        bool newComponent = this.Component != null && this.Component.Name != "BrushedGoldEmap";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Name = "Brushed Gold Emap";
-            if (newComponent) this.Component.NickName = "GoldEmap";
-            this.Component.Message = "Brushed Gold";
+            this.Component.Name = "BrushedGoldEmap";
+            if (newComponent) this.Component.NickName = "BrushedGoldEmap";
+            this.Component.Message = "BrushedGoldEmap v0.0.1";
             this.Component.Description = "Shades Breps/Meshes with Rhino's brushed-gold environment map to read reflections and curvature. Display only.";
 
             SetTip(this.Component.Params.Input, 0, "Geometry",
-                "Breps or Meshes to shade with the brushed-gold reflection map.");
+                "Breps or Meshes to shade with the brushed-gold reflection map. List access.");
         }
 
         // 2. State reset

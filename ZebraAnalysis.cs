@@ -17,7 +17,7 @@ using Grasshopper.Kernel.Types;
   Zebra Analysis
   --------------
   Author: Rajeev Pulari
-  Version: 2026.04.28
+  Version: 0.0.1  (2026-04-28)
   Native zebra surface-analysis display: shades the geometry with a striped
   environment map to reveal curvature and continuity. Display only - no
   Grasshopper outputs - and it suppresses all wires/edges for clarity.
@@ -35,20 +35,20 @@ public class Script_Instance : GH_ScriptInstance
 		int StripeCount)
     {
         // 1. Metadata + pin tooltips (kept up to date)
-        bool newComponent = this.Component != null && this.Component.Name != "Zebra Analysis";
+        bool newComponent = this.Component != null && this.Component.Name != "ZebraAnalysis";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Name = "Zebra Analysis";
-            if (newComponent) this.Component.NickName = "Zebra";
-            this.Component.Message = "Zebra Map";
+            this.Component.Name = "ZebraAnalysis";
+            if (newComponent) this.Component.NickName = "ZebraAnalysis";
+            this.Component.Message = "ZebraAnalysis v0.0.1";
             this.Component.Description = "Shades Breps/Meshes with a striped zebra environment map to check surface curvature and continuity. Display only.";
 
             SetTip(this.Component.Params.Input, 0, "Geometry",
-                "Breps or meshes to shade with zebra stripes (list).");
+                "Breps or meshes to shade with zebra stripes (list). List access.");
             SetTip(this.Component.Params.Input, 1, "Horizontal",
-                "True = horizontal stripes, False = vertical stripes.");
+                "True = horizontal stripes, False = vertical stripes. Item access.");
             SetTip(this.Component.Params.Input, 2, "StripeCount",
-                "Number of stripe pairs. More stripes = finer analysis. 0 or less uses 20.");
+                "Number of stripe pairs. More stripes = finer analysis. 0 or less uses 20. Item access.");
         }
 
         // 2. State reset (prevents viewport ghosting)

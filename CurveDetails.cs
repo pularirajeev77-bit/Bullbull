@@ -14,7 +14,7 @@ public class Script_Instance : GH_ScriptInstance
 {
     /*
     Author: Rajeev Pulari
-    Version: 2026.05.13
+    Version: 0.0.1  (2026-05-13)
     Description: Extracting Curve Geometric Properties
     */
 
@@ -29,15 +29,15 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Type)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = this.Component != null && this.Component.Name != "Curve Details";
+        bool newComponent = this.Component != null && this.Component.Name != "CurveDetails";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Name = "Curve Details";
-            if (newComponent) this.Component.NickName = "CrvProp";
+            this.Component.Name = "CurveDetails";
+            if (newComponent) this.Component.NickName = "CurveDetails";
             this.Component.Description = "Extracts geometric properties and details from a Rhino curve.";
-            this.Component.Message = "Curve Details v2.0";
+            this.Component.Message = "CurveDetails v0.0.1";
 
-            SetTip(this.Component.Params.Input, 0, "Curve", "The curve whose properties are read.");
+            SetTip(this.Component.Params.Input, 0, "Curve", "The curve whose properties are read. Item access.");
             SetTip(this.Component.Params.Output, 0, "Length", "Length of the curve in model units.");
             SetTip(this.Component.Params.Output, 1, "Domain", "Parameter domain (start..end).");
             SetTip(this.Component.Params.Output, 2, "KeyPoints", "Key points: start, middle, end.");
