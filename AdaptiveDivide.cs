@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,9 +34,9 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // --- VISUAL META DATA (GRASSHOPPER CANVAS UI) ---
-        Component.Name = "Adaptive Variable Divide";
-        Component.NickName = "AdaptDiv";
-        Component.Message = "AdaptDiv 2.0";
+        Component.Name = "AdaptiveDivide";
+        Component.NickName = "AdaptiveDivide";
+        Component.Message = "AdaptiveDivide v0.0.1";
         Component.Description = "Divides a curve adaptively based on maximum curvature deviation.";
 
         // 1. Safe Casting Curve
@@ -224,11 +225,11 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The curve to divide (NURBS, polycurve, line, arc, circle …)");
-    TipPin(Component.Params.Input, "ForcePts", "Optional points — the division always includes the closest point on the curve to each.");
-    TipPin(Component.Params.Input, "CullIdx", "Optional indices of points to remove from the result; negative counts from the end (-1 = last)");
-    TipPin(Component.Params.Input, "Tol", "Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01.");
-    TipPin(Component.Params.Input, "MaxSeg", "Max number of polyline segments. Unplugged or 0 → 100; at least 4.");
+    TipPin(Component.Params.Input, "Crv", "The curve to divide (NURBS, polycurve, line, arc, circle …). Item access.");
+    TipPin(Component.Params.Input, "ForcePts", "Optional points — the division always includes the closest point on the curve to each. List access.");
+    TipPin(Component.Params.Input, "CullIdx", "Optional indices of points to remove from the result; negative counts from the end (-1 = last). List access.");
+    TipPin(Component.Params.Input, "Tol", "Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01. Item access.");
+    TipPin(Component.Params.Input, "MaxSeg", "Max number of polyline segments. Unplugged or 0 → 100; at least 4. Item access.");
     TipPin(Component.Params.Output, "Pts", "The division points, in order along the curve.");
     TipPin(Component.Params.Output, "PLine", "The polyline through those points.");
   }

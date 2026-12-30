@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.08
-  Component: CurveClassifier_Smart
+  Version: 0.0.1  (2025-11-08)
+  Component: CurveClassifier
   Description:
     Classifies and groups curves by type (Line, Polyline, Arc, Circle,
     Ellipse, EllipticalArc, PolyCurve, Other).
@@ -38,8 +38,10 @@ public class Script_Instance : GH_ScriptInstance
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
-    this.Component.Message = "Curve Classifier v2.0";
-    this.Component.NickName = "CrvClass";
+    this.Component.Message = "CurveClassifier v0.0.1";
+    this.Component.NickName = "CurveClassifier";
+    this.Component.Name = "CurveClassifier";
+    this.Component.Description = "Sorts curves by type: lines, polylines, arcs, circles, ellipses, polycurves and others.";
 
     // --- Prepare grouped trees ---
     var lines     = new DataTree<object>();
@@ -135,7 +137,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The curves (a single curve or a list works too)");
+    TipPin(Component.Params.Input, "Crv", "The curves (a single curve or a list works too). Tree access.");
     TipPin(Component.Params.Output, "Type", "The type name of every curve, in input order.");
     TipPin(Component.Params.Output, "Lines", "Curves that are straight lines.");
     TipPin(Component.Params.Output, "Polylines", "Polylines with 3 or more points.");

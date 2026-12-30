@@ -1,12 +1,9 @@
-# Bullbull — `curves` branch
+# Bullbull - Curves
 
 C# script components for **Rhino 8 Grasshopper**: dividing, classifying and
 checking curves, and making lines from points.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) ·
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) ·
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (weight/area/volume) ·
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -24,21 +21,21 @@ and keeps your list/tree shape) · **list** = the whole list at once ·
 
 | Component | File | What it does |
 |---|---|---|
-| [CenterDiv](#centerdiv) | `CenterDivide.cs` | Divides curves symmetrically from their middle - works on lists, lists of lists and trees |
-| [PVL](#pvl) | `PVL.cs` | Lines from a point, a direction and a length |
-| [CrvClass](#crvclass) | `CurveClassifier.cs` | Sorts curves by type: line, polyline, arc, circle, ellipse … |
-| [IntAng](#intang) | `InternalAngleFilter.cs` | Finds the sharp corners of a polyline |
-| [IntAngDom](#intangdom) | `InternalAngleDomain.cs` | Finds polyline corners whose angle is within a range |
-| [AdaptDiv](#adaptdiv) | `AdaptiveDivide.cs` | Divides a curve with more points where it bends more |
-| [PolyPlus](#polyplus) | `PolylinePlus.cs` | Polyline through points, with chosen stretches as arcs |
-| [VarChamfer](#varchamfer) | `VariableChamfer.cs` | Chamfers chosen polyline corners, each with its own distance |
-| [BlendCrv](#blendcrv) | `CurveBlendG4.cs` | Blend curve between two curve ends, G0-G4 per side with bulge control |
+| [CenterDivide](#centerdivide) | `CenterDivide.cs` | Divides curves symmetrically from their middle - works on lists, lists of lists and trees |
+| [PointVectorLength](#pointvectorlength) | `PointVectorLength.cs` | Lines from a point, a direction and a length |
+| [CurveClassifier](#curveclassifier) | `CurveClassifier.cs` | Sorts curves by type: line, polyline, arc, circle, ellipse … |
+| [InternalAngleFilter](#internalanglefilter) | `InternalAngleFilter.cs` | Finds the sharp corners of a polyline |
+| [InternalAngleDomain](#internalangledomain) | `InternalAngleDomain.cs` | Finds polyline corners whose angle is within a range |
+| [AdaptiveDivide](#adaptivedivide) | `AdaptiveDivide.cs` | Divides a curve with more points where it bends more |
+| [PolylinePlus](#polylineplus) | `PolylinePlus.cs` | Polyline through points, with chosen stretches as arcs |
+| [VariableChamfer](#variablechamfer) | `VariableChamfer.cs` | Chamfers chosen polyline corners, each with its own distance |
+| [CurveBlendG4](#curveblendg4) | `CurveBlendG4.cs` | Blend curve between two curve ends, G0-G4 per side with bulge control |
 
 ---
 
-## CenterDiv
+## CenterDivide
 
-**File:** `CenterDivide.cs` &middot; Component name: *Center Divide* &middot; v2.1
+**File:** `CenterDivide.cs` &middot; v0.0.1
 
 Divides each curve into points spaced `Distance` apart, **symmetric about the
 middle of the curve**. The start and end points are always included.
@@ -82,7 +79,7 @@ if there is none, their first branch is used - so a single value or a flat list 
 - A flat list of curves now gives `{0;0}`, `{0;1}` … (one level deeper than before). Add
   *Simplify Tree* if a downstream component expects `{0}`, `{1}` ….
 
-**v2.1** (2026-10-20)
+**v0.0.1** (2026-10-20)
 - **Trees / lists of lists:** they came out as one mixed-up list. With list access Grasshopper ran
   the script once per branch, and every run wrote its points to `{0}`, `{1}`, … again, so branches
   from different inputs landed on top of each other. Inputs are now tree access and the output path
@@ -93,9 +90,9 @@ if there is none, their first branch is used - so a single value or a flat list 
   all three inputs show tree access.
 ---
 
-## PVL
+## PointVectorLength
 
-**File:** `PVL.cs`
+**File:** `PointVectorLength.cs` &middot; v0.0.1
 
 From a **point**, a **direction vector** and a **length**, makes three lines:
 
@@ -125,9 +122,9 @@ From a **point**, a **direction vector** and a **length**, makes three lines:
 
 ---
 
-## CrvClass
+## CurveClassifier
 
-**File:** `CurveClassifier.cs`
+**File:** `CurveClassifier.cs` &middot; v0.0.1
 
 Looks at each curve's **shape** and sorts it into a group: line, polyline,
 arc, circle, ellipse, elliptical arc, polycurve or other.
@@ -168,9 +165,9 @@ arc, circle, ellipse, elliptical arc, polycurve or other.
 
 ---
 
-## IntAng
+## InternalAngleFilter
 
-**File:** `InternalAngleFilter.cs`
+**File:** `InternalAngleFilter.cs` &middot; v0.0.1
 
 Finds the **sharp corners** of a polyline: every vertex whose inside angle is
 smaller than `Ang`. Useful for spotting corners that are too tight to
@@ -185,7 +182,7 @@ fabricate, weld or bend.
 |---|---|
 | `P` | The corner points with an angle smaller than `Ang` |
 | `N` | At each of those corners, the direction splitting the angle in half, pointing inside the shape |
-| `t` | Where each corner is on the curve (curve parameter) |
+| `T` | Where each corner is on the curve (curve parameter) |
 
 **Example:** a rectangle with `Ang = 1.6` (≈ 92°) → all 4 corners (90° each).
 
@@ -200,11 +197,11 @@ fabricate, weld or bend.
 
 ---
 
-## IntAngDom
+## InternalAngleDomain
 
-**File:** `InternalAngleDomain.cs`
+**File:** `InternalAngleDomain.cs` &middot; v0.0.1
 
-Same as [IntAng](#intang), but finds corners whose inside angle is **within a
+Same as [InternalAngleFilter](#internalanglefilter), but finds corners whose inside angle is **within a
 range** (min to max) instead of below one limit. For example, find every
 corner between 80° and 100° to check for right angles.
 
@@ -217,20 +214,20 @@ corner between 80° and 100° to check for right angles.
 |---|---|
 | `P` | The corner points whose angle is within `Dom` |
 | `N` | At each of those corners, the direction splitting the angle in half, pointing inside the shape |
-| `t` | Where each corner is on the curve (curve parameter) |
+| `T` | Where each corner is on the curve (curve parameter) |
 
 **Example:** an L-shape with `Dom = 4.6 To 4.8` (≈ 264°–275°) → only the concave inside corner (270°).
 
 **Good to know**
-- Everything in IntAng's *Good to know* applies here too (closed = true inside
+- Everything in InternalAngleFilter's *Good to know* applies here too (closed = true inside
   angle 0–360°, open = angle between edges 0–180°, radians).
 - The domain works either way round: `2.0 To 1.0` is the same as `1.0 To 2.0`.
 
 ---
 
-## AdaptDiv
+## AdaptiveDivide
 
-**File:** `AdaptiveDivide.cs`
+**File:** `AdaptiveDivide.cs` &middot; v0.0.1
 
 Divides a curve **adaptively**: more points where it bends a lot, fewer
 where it is nearly straight. The result is a polyline that stays within `Tol`
@@ -262,9 +259,9 @@ of the curve using as few points as possible.
 
 ---
 
-## PolyPlus
+## PolylinePlus
 
-**File:** `PolylinePlus.cs`
+**File:** `PolylinePlus.cs` &middot; v0.0.1
 
 Draws a **polyline through points**, but turns chosen stretches into **arcs**,
 and joins everything into one curve. Optionally closes it.
@@ -301,9 +298,9 @@ an arc from point 2 through point 3 to point 4, then straight 4→5→6.
 
 ---
 
-## VarChamfer
+## VariableChamfer
 
-**File:** `VariableChamfer.cs`
+**File:** `VariableChamfer.cs` &middot; v0.0.1
 
 **Chamfers** (cuts off) the corners of a polyline — all of them, or only the
 ones you pick — each with its own distance.
@@ -335,11 +332,11 @@ by 50, corner 2 cut by 100, corners 1 and 3 untouched.
 
 ---
 
-## BlendCrv
+## CurveBlendG4
 
-**File:** `CurveBlendG4.cs` &middot; Component name: *Curve Blend G0-G4*
+**File:** `CurveBlendG4.cs` &middot; v0.0.1
 
-**Blend curve between two curve ends** (like Rhino's *BlendCrv*) with **G0 to G4
+**Blend curve between two curve ends** (like Rhino's *CurveBlendG4*) with **G0 to G4
 continuity** chosen per side and a **bulge per order**. The result is one Bezier
 span of degree `ContinuityA + ContinuityB + 1`, built from the curves' exact
 derivatives.

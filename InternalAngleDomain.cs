@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.05
-  Component: InternalAngleFilter
+  Version: 0.0.1  (2026-04-05)
+  Component: InternalAngleDomain
   Description:
     Detects vertices where INTERNAL angle is BETWEEN min-max (domain).
     Inputs:
@@ -11,7 +11,7 @@
     Outputs:
       • P → Points where min <= internal angle <= max
       • N → Bisector vector at that corner (pointing inside the shape)
-      • t → Parameter values on Crv
+      • T → Parameter values on Crv
 */
 
 using System;
@@ -27,14 +27,16 @@ public class Script_Instance : GH_ScriptInstance
 		Interval Dom,
 		ref object P,
 		ref object N,
-		ref object t)
+		ref object T)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
-        this.Component.Message = "Internal Angle v2.1";
-        // "IntAngDom" so it can't be confused with the IntAng (< Ang)
+        this.Component.Message = "InternalAngleDomain v0.0.1";
+        // "InternalAngleDomain" so it can't be confused with InternalAngleFilter (< Ang)
         // component when both are on the canvas
-        this.Component.NickName = "IntAngDom";
+        this.Component.NickName = "InternalAngleDomain";
+        this.Component.Name = "InternalAngleDomain";
+        this.Component.Description = "Finds the polyline corners whose internal angle lies inside an angle range (radians).";
 
         // Min/Max instead of T0/T1: a domain typed the other way round
         // (e.g. 2.0 To 1.0) used to match nothing at all
@@ -53,7 +55,7 @@ public class Script_Instance : GH_ScriptInstance
         {
             if (Crv == null || !Crv.TryGetPolyline(out Polyline pline))
             {
-                P = outP; N = outN; t = outT;
+                P = outP; N = outN; T = outT;
                 return;
             }
 
@@ -68,7 +70,7 @@ public class Script_Instance : GH_ScriptInstance
                 pts.RemoveAt(pts.Count - 1);  // treat as n unique vertices
 
             int count = pts.Count;
-            if (count < 3) { P = outP; N = outN; t = outT; return; }
+            if (count < 3) { P = outP; N = outN; T = outT; return; }
 
             // For a closed polyline: the Newell normal. It always points so
             // the polyline runs counter-clockwise around it, which tells us
@@ -148,7 +150,7 @@ public class Script_Instance : GH_ScriptInstance
 
         P = outP;
         N = outN;
-        t = outT;
+        T = outT;
     }
 
     // Normal of a closed polygon (Newell's method), oriented so the
@@ -171,11 +173,11 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve)");
-    TipPin(Component.Params.Input, "Dom", "Angle range as a domain, in radians, min and max included.");
+    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve). Item access.");
+    TipPin(Component.Params.Input, "Dom", "Angle range as a domain, in radians, min and max included. Item access.");
     TipPin(Component.Params.Output, "P", "The corner points whose angle is within Dom.");
     TipPin(Component.Params.Output, "N", "At each of those corners, the direction splitting the angle in half, pointing inside the shape.");
-    TipPin(Component.Params.Output, "t", "Where each corner is on the curve (curve parameter)");
+    TipPin(Component.Params.Output, "T", "Where each corner is on the curve (curve parameter)");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

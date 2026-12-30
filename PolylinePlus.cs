@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Assistant
   Rhino 8 | Grasshopper C#
-  Version: 2026.04.11
-  Component: PolylinePlus – Multi-Mode Polyline 2.1
+  Version: 0.0.1  (2026-04-11)
+  Component: PolylinePlus
 
   Description:
     Creates joined curves (polyline + arc segments) branch-wise.
@@ -39,8 +39,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // 1. Set Component Metadata (Rhino 8 Native)
-        this.Component.Message = "Polyline Plus v2.1";
-        this.Component.NickName = "PolyPlus";
+        this.Component.Message = "PolylinePlus v0.0.1";
+        this.Component.NickName = "PolylinePlus";
+        this.Component.Name = "PolylinePlus";
+        this.Component.Description = "Draws one joined curve through points, with arcs between the point numbers you choose.";
 
         // 2. Setup & Output Initialization
         double tol = RhinoDoc.ActiveDoc?.ModelAbsoluteTolerance ?? 0.001;
@@ -200,10 +202,10 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Pts", "The points, in order. One curve per branch.");
-    TipPin(Component.Params.Input, "ArcStartIdx", "Point number where each arc starts (0 = first point)");
-    TipPin(Component.Params.Input, "ArcEndIdx", "Point number where each arc ends — paired with ArcStartIdx (1st start ↔ 1st end …)");
-    TipPin(Component.Params.Input, "Close", "True → adds a straight segment back to the first point.");
+    TipPin(Component.Params.Input, "Pts", "The points, in order. One curve per branch. Tree access.");
+    TipPin(Component.Params.Input, "ArcStartIdx", "Point number where each arc starts (0 = first point). List access.");
+    TipPin(Component.Params.Input, "ArcEndIdx", "Point number where each arc ends — paired with ArcStartIdx (1st start ↔ 1st end …). List access.");
+    TipPin(Component.Params.Input, "Close", "True → adds a straight segment back to the first point. Item access.");
     TipPin(Component.Params.Output, "Crv", "One joined curve per branch, same branch paths as Pts.");
   }
 

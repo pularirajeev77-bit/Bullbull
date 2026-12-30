@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Curve Blend G0-G4
-  NickName    : BlendCrv
-  Message     : Blend G0-G4 v1.1
+  Component   : CurveBlendG4
+  NickName    : CurveBlendG4
+  Message     : CurveBlendG4 v0.0.1
   Description : Blend curve between the end of CurveA and the start of CurveB
                 (like Rhino BlendCrv) with G0 to G4 continuity on each side and
                 per-order bulge control. The result is a single Bezier span of
@@ -42,23 +42,23 @@ public class Script_Instance : GH_ScriptInstance
         ref object BlendCurve)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Curve Blend G0-G4";
+        bool newComponent = Component != null && Component.Name != "CurveBlendG4";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Curve Blend G0-G4";
-            if (newComponent) Component.NickName = "BlendCrv";
-            Component.Message = "Blend G0-G4 v1.1";
+            Component.Name = "CurveBlendG4";
+            if (newComponent) Component.NickName = "CurveBlendG4";
+            Component.Message = "CurveBlendG4 v0.0.1";
             Component.Description = "Blend curve between two curve ends with G0-G4 continuity per side and bulge control.";
 
             var pi = Component.Params.Input;
-            SetTip(pi, "CurveA", "Blend starts at the END of this curve (START with FlipA).");
-            SetTip(pi, "CurveB", "Blend ends at the START of this curve (END with FlipB).");
-            SetTip(pi, "FlipA", "Use the start of CurveA instead of its end.");
-            SetTip(pi, "FlipB", "Use the end of CurveB instead of its start.");
+            SetTip(pi, "CurveA", "Blend starts at the END of this curve (START with FlipA). Item access.");
+            SetTip(pi, "CurveB", "Blend ends at the START of this curve (END with FlipB). Item access.");
+            SetTip(pi, "FlipA", "Use the start of CurveA instead of its end. Item access.");
+            SetTip(pi, "FlipB", "Use the end of CurveB instead of its start. Item access.");
             SetTip(pi, "BulgeA", "Bulge per order on side A: [G1, G2, G3, G4]. Shorter list repeats its last value. Empty = 1. List access.");
             SetTip(pi, "BulgeB", "Bulge per order on side B: [G1, G2, G3, G4]. Empty = 1. List access.");
-            SetTip(pi, "ContinuityA", "0 = G0 position, 1 = G1 tangent, 2 = G2 curvature, 3 = G3, 4 = G4.");
-            SetTip(pi, "ContinuityB", "0 = G0 position, 1 = G1 tangent, 2 = G2 curvature, 3 = G3, 4 = G4.");
+            SetTip(pi, "ContinuityA", "0 = G0 position, 1 = G1 tangent, 2 = G2 curvature, 3 = G3, 4 = G4. Item access.");
+            SetTip(pi, "ContinuityB", "0 = G0 position, 1 = G1 tangent, 2 = G2 curvature, 3 = G3, 4 = G4. Item access.");
             SetTip(Component.Params.Output, "BlendCurve", "The blend curve (one Bezier span).");
         }
 

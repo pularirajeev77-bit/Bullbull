@@ -1,13 +1,13 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2.1 (2026-10-20)
+  Version: 0.0.1  (2026-10-20)
   Component: CenterDivide
 
   Inputs  : Curves (tree), Distance (tree), PointAtMiddle (tree, optional)
   Output  : Points  - one branch per curve {input branch ; curve index}
 
-  v2.1: renamed Curve / Toggle / OUT -> Curves / PointAtMiddle / Points.
+  Changes: renamed Curve / Toggle / OUT -> Curves / PointAtMiddle / Points.
         Curves, Distance and PointAtMiddle are TREE access. Lists of lists / trees of curves
         used to come out as one flat-looking list: with list access Grasshopper ran
         the script once per branch and every run wrote to {0},{1},... again, so the
@@ -41,8 +41,8 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // 1. Set Component Metadata (Rhino 8 Native)
-        this.Component.Message = "Center Divide v2.1";
-        this.Component.NickName = "CenterDiv";
+        this.Component.Message = "CenterDivide v0.0.1";
+        this.Component.NickName = "CenterDivide";
 
         // 2. Output: one branch per input curve, {input branch ; curve index},
         //    so lists, lists of lists and trees keep their structure.
@@ -230,12 +230,12 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    Component.Name = "Center Divide";
+    Component.Name = "CenterDivide";
     Component.Description = "Divides curves into points spaced Distance apart, symmetric about each curve's middle. "
-                           + "Works on items, lists and trees; output {branch;curve}. Rajeev Pulari, v2.1.";
-    TipPin(Component.Params.Input, "Curves", "The curves to divide - one curve, a list, a list of lists or any tree.");
-    TipPin(Component.Params.Input, "Distance", "Spacing between points, per branch (same path, else the first branch). One per curve; a shorter list reuses its last value. Missing or ≤ 0 → 1.");
-    TipPin(Component.Params.Input, "PointAtMiddle", "Optional, per branch, one per curve (last value reused). True = a point AT the middle, then ±D, ±2D...; False = a gap at the middle (±D/2, ±3D/2...); unplugged = auto (no short end pieces). Also accepts 1/0, yes/no, on/off.");
+                           + "Works on items, lists and trees; output {branch;curve}. Rajeev Pulari, v0.0.1.";
+    TipPin(Component.Params.Input, "Curves", "The curves to divide - one curve, a list, a list of lists or any tree. Tree access.");
+    TipPin(Component.Params.Input, "Distance", "Spacing between points, per branch (same path, else the first branch). One per curve; a shorter list reuses its last value. Missing or ≤ 0 → 1. Tree access.");
+    TipPin(Component.Params.Input, "PointAtMiddle", "Optional, per branch, one per curve (last value reused). True = a point AT the middle, then ±D, ±2D...; False = a gap at the middle (±D/2, ±3D/2...); unplugged = auto (no short end pieces). Also accepts 1/0, yes/no, on/off. Tree access.");
     TipPin(Component.Params.Output, "Points", "Division points, one branch per curve {input branch ; curve index}, in order from start to end (start and end included).");
   }
 

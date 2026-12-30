@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,9 +23,9 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // --- VISUAL META DATA ---
-        Component.Name = "Variable Target Chamfer";
-        Component.NickName = "VarChamfer 2.0";
-        Component.Message = "Pro Mode";
+        Component.Name = "VariableChamfer";
+        Component.NickName = "VariableChamfer";
+        Component.Message = "VariableChamfer v0.0.1";
         Component.Description = "Chamfers specific polyline corners with variable distances and smart clamping.";
 
         double tol = RhinoDoc.ActiveDoc != null ? RhinoDoc.ActiveDoc.ModelAbsoluteTolerance : 0.001;
@@ -199,9 +200,9 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The polyline. Other curves are first converted to a polyline.");
-    TipPin(Component.Params.Input, "Dist", "Chamfer distance, measured from the corner along each edge.");
-    TipPin(Component.Params.Input, "Idx", "Which corners (vertex numbers, 0 = first; -1 = last). Empty → every corner.");
+    TipPin(Component.Params.Input, "Crv", "The polyline. Other curves are first converted to a polyline. Item access.");
+    TipPin(Component.Params.Input, "Dist", "Chamfer distance, measured from the corner along each edge. List access.");
+    TipPin(Component.Params.Input, "Idx", "Which corners (vertex numbers, 0 = first; -1 = last). Empty → every corner. List access.");
     TipPin(Component.Params.Output, "PLine", "The polyline with the chosen corners chamfered.");
   }
 

@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.09
-  Component: PVL (Point Vector Line Bi-directional)
+  Version: 0.0.1  (2025-11-09)
+  Component: PointVectorLength
 
   Description:
     Creates three types of lines from a point, vector, and length:
@@ -35,8 +35,10 @@ public class Script_Instance : GH_ScriptInstance
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
-    this.Component.Message = "PVL v2.0";
-    this.Component.NickName = "PVL";
+    this.Component.Message = "PointVectorLength v0.0.1";
+    this.Component.NickName = "PointVectorLength";
+    this.Component.Name = "PointVectorLength";
+    this.Component.Description = "Draws lines from a point, a direction and a length: centred, forward and backward.";
 
     var lineTree = new DataTree<object>();
     var posTree  = new DataTree<object>();
@@ -154,9 +156,9 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "P", "Points the lines start from (tree).");
-    TipPin(Component.Params.Input, "V", "Direction vectors — only the direction is used, not their length.");
-    TipPin(Component.Params.Input, "L", "Length of each line (tree).");
+    TipPin(Component.Params.Input, "P", "Points the lines start from (tree). Tree access.");
+    TipPin(Component.Params.Input, "V", "Direction vectors — only the direction is used, not their length. Tree access.");
+    TipPin(Component.Params.Input, "L", "Length of each line (tree). Tree access.");
     TipPin(Component.Params.Output, "Line", "Centered on the point: half the length each way (total length = L)");
     TipPin(Component.Params.Output, "PosLine", "From the point, length L in the vector direction.");
     TipPin(Component.Params.Output, "NegLine", "From the point, length L in the opposite direction.");
