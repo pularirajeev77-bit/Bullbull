@@ -1,6 +1,6 @@
 # Bullbull
 
-82 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
+83 C# script components for **Rhino 8 and 9 Grasshopper**, all at version 0.0.1.
 
 **Where is the code?** This page (`main`) is only the index. Each topic has its own
 branch with its codes and a full guide. Click a branch or a code below to open it.
@@ -26,7 +26,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | [`Text`](https://github.com/pularirajeev77-bit/Bullbull/tree/Text) | Text and naming | 11 |
 | [`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) | Title block text on layouts | 4 |
 | [`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) | Data trees | 3 |
-| [`Utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/Utility) | Files, timers, weights and part sizes | 8 |
+| [`Utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/Utility) | Files, timers, weights and part sizes | 9 |
 | [`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) | Vectors and frames | 1 |
 
 ## All codes
@@ -194,6 +194,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 | Code | Version | What it does |
 |---|---|---|
 | [BullbullCalculation](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/BullbullCalculation.cs) | 0.0.1 | Weight, area and volume of solids (Breps) |
+| [ClusterInspector](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/ClusterInspector.cs) | 0.0.1 | Reads (and optionally overwrites) a named cluster's internal field |
 | [CreateFolder](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/CreateFolder.cs) | 0.0.1 | Creates a folder on disk when toggled on |
 | [DeleteFiles](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/DeleteFiles.cs) | 0.0.1 | Deletes files of one extension from a folder |
 | [PartSize](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/PartSize.cs) | 0.0.1 | Length, width and height of a box |
