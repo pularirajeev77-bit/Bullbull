@@ -83,7 +83,7 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         var ids = new List<Guid>();
-        uint undo = doc.BeginUndoRecord("Bake_Pro");
+        uint undo = doc.BeginUndoRecord("BakePro");
         try
         {
             for (int i = 0; i < Geometry.Count; i++)

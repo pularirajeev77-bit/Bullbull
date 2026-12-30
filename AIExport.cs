@@ -20,7 +20,7 @@
 //   Log          Summary plus one line per branch.
 // Color priority : 1. 'Colors' input -> 2. Rhino object color -> 3. Rhino layer color -> 4. Black
 // Changelog:
-//   1.0.0  First release in Bullbull (model branch). Geometries tree -> one .ai file per branch with names
+//   0.0.1  First release in Bullbull (Model branch). Geometries tree -> one .ai file per branch with names
 //          from FileNames; 1:1 export with PreserveUnits=Yes (0,0 kept); colors from the Colors input,
 //          else Rhino object / layer color; export runs on button release via Rhino's Idle event (no
 //          freeze); sets its own name, nickname, description, message and pin tooltips; restores the
