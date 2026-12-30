@@ -71,7 +71,6 @@ public class Script_Instance : GH_ScriptInstance
     #endregion
 
     #region Fields
-    private bool _tooltipsApplied;
     private bool _operatorListBuilt;
 
     // Marks "this property does not exist on the object".
@@ -726,8 +725,7 @@ public class Script_Instance : GH_ScriptInstance
 
     private void ApplyTooltips()
     {
-        if (_tooltipsApplied) return;
-
+        if (Component == null || !PinsChanged()) return;
         // Matched by parameter name, so reordering parameters does not shift the tips.
         var tips = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -753,8 +751,33 @@ public class Script_Instance : GH_ScriptInstance
         foreach (IGH_Param param in Component.Params.Output)
             if (tips.TryGetValue(param.Name, out tip)) param.Description = tip;
 
-        _tooltipsApplied = true;
     }
 
     #endregion
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

@@ -11,7 +11,7 @@ public class Script_Instance : GH_ScriptInstance
 		List<object> Sf,
 		ref object T) // Output list
   {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
         Component.Message = "Name-Format v2.0";
@@ -73,18 +73,15 @@ public class Script_Instance : GH_ScriptInstance
   }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "Pr", "Prefix text. Name *i* uses prefix *i*; if the list is shorter, the last prefix is reused.");
-    TipPin(Component.Params.Input, "Sn", "Start number.");
-    TipPin(Component.Params.Input, "Ct", "How many names to make.");
+    TipPin(Component.Params.Input, "Sn", "Number of the first name, for example 1.");
+    TipPin(Component.Params.Input, "Ct", "How many names to make. 0 or less gives none.");
     TipPin(Component.Params.Input, "Pn", "Pad digits — total width of the number, filled with zeros.");
     TipPin(Component.Params.Input, "Sf", "Suffix text, matched to names like Pr.");
-    TipPin(Component.Params.Output, "T", "The list of names.");
+    TipPin(Component.Params.Output, "T", "The numbered names, for example B001, B002, B003.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
@@ -101,5 +98,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

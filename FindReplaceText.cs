@@ -15,7 +15,7 @@ public class Script_Instance : GH_ScriptInstance
 		List<object> R,
 		ref object Txt)
   {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
         Component.Message = "Find&Replace v1.0";
@@ -89,14 +89,11 @@ public class Script_Instance : GH_ScriptInstance
   // </Custom additional code>
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "T", "The text to change (a list works; output keeps the same shape)");
-    TipPin(Component.Params.Input, "F", "Words to find.");
+    TipPin(Component.Params.Input, "F", "Words to find (list). Each one is replaced by the item at the same position in R.");
     TipPin(Component.Params.Input, "R", "Replacement words — R[0] replaces F[0], R[1] replaces F[1], ….");
     TipPin(Component.Params.Output, "Txt", "The changed text, one per input text.");
   }
@@ -115,5 +112,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

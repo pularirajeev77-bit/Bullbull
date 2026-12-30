@@ -9,7 +9,7 @@ public class Script_Instance : GH_ScriptInstance
     // (lowercase "string" is a C# keyword and can't be a parameter name.)
     private void RunScript(string String, ref object TextOnly)
     {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // Set Component Metadata for Rhino 8
         Component.Message = "Get text only";
@@ -67,12 +67,9 @@ public class Script_Instance : GH_ScriptInstance
     }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "String", "The text (a list works; output keeps the same shape)");
     TipPin(Component.Params.Output, "TextOnly", "The letters, with single spaces between words.");
   }
@@ -92,4 +89,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

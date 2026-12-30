@@ -38,11 +38,12 @@ public class Script_Instance : GH_ScriptInstance
   // Number : item access
   private void RunScript(object Number, ref object Text)
   {
-    // Metadata + pin tooltips (once)
-    if (Component != null && Component.Name != "Format Real Numbers")
+    // Metadata + pin tooltips (kept up to date)
+    bool newComponent = Component != null && Component.Name != "Format Real Numbers";
+    if (Component != null && (PinsChanged() | newComponent))
     {
       Component.Name        = "Format Real Numbers";
-      Component.NickName    = "Format-RealNumbers";
+      if (newComponent) Component.NickName    = "Format-RealNumbers";
       Component.Message     = "Format Real Numbers v1.1";
       Component.Description = "Writes a number with exactly 14 decimals (exact stored value, no scientific notation). Text passes through.";
 
@@ -129,5 +130,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

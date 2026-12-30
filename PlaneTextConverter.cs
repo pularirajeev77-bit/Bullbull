@@ -15,7 +15,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Text,
 		ref object Plane)
   {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata for Rhino 8
         Component.Message = "Plane><Text";
@@ -102,16 +102,13 @@ public class Script_Instance : GH_ScriptInstance
   }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
-    TipPin(Component.Params.Input, "Pln", "Planes to turn into text.");
+    if (Component == null || !PinsChanged()) return;
+    TipPin(Component.Params.Input, "Pln", "Planes to turn into text, for storing in Excel or CSV.");
     TipPin(Component.Params.Input, "Txt", "Texts to turn back into planes.");
-    TipPin(Component.Params.Output, "Text", "One text per plane.");
-    TipPin(Component.Params.Output, "Plane", "One plane per valid text.");
+    TipPin(Component.Params.Output, "Text", "One text per plane in Pln.");
+    TipPin(Component.Params.Output, "Plane", "One plane per valid text in Txt.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
@@ -128,5 +125,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

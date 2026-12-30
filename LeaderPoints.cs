@@ -18,7 +18,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object pts)
 
     {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // Set Component Metadata (Rhino 8 feature)
         Component.Message = "Leader Points";
@@ -83,17 +83,14 @@ public class Script_Instance : GH_ScriptInstance
     }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "plane", "Where the leader starts, and its orientation.");
     TipPin(Component.Params.Input, "leader_length", "Distance from origin to the elbow.");
     TipPin(Component.Params.Input, "parameter", "Direction of the elbow, as a fraction of a full turn: 0 = plane X direction, 0.25 = plane Y, 0.5 = −X, 0.75 = −Y.");
-    TipPin(Component.Params.Input, "landing_leg", "Length of the landing leg.");
-    TipPin(Component.Params.Output, "plcrv", "The leader as one polyline.");
+    TipPin(Component.Params.Input, "landing_leg", "Length of the short landing leg at the end of the leader.");
+    TipPin(Component.Params.Output, "plcrv", "The leader and its landing leg as one polyline.");
     TipPin(Component.Params.Output, "pts", "Its 3 points: origin, elbow, end of landing leg.");
   }
 
@@ -112,4 +109,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
