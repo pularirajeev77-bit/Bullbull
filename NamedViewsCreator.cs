@@ -46,11 +46,12 @@ public class Script_Instance : GH_ScriptInstance
     ref object Result,
     ref object NameOut)
   {
-    // Metadata + pin tooltips (once)
-    if (Component != null && Component.Name != "Named Views Creator")
+    // Metadata + pin tooltips (kept up to date)
+    bool newComponent = Component != null && Component.Name != "Named Views Creator";
+    if (Component != null && (PinsChanged() | newComponent))
     {
       Component.Name = "Named Views Creator";
-      Component.NickName = "ViewGen";
+      if (newComponent) Component.NickName = "ViewGen";
       Component.Message = "View v2.1";
       Component.Description = "Zooms the active viewport to the objects and saves it as a Named View. Clear deletes ALL named views.";
 
@@ -59,8 +60,8 @@ public class Script_Instance : GH_ScriptInstance
       SetTip(pi, "Name", "Named view to create (an existing view with this name is replaced).");
       SetTip(pi, "Run", "True = zoom the active viewport to the objects and save the named view.");
       SetTip(pi, "Clear", "True = delete ALL named views in the document. Takes priority over Run.");
-      SetTip(Component.Params.Output, "Result", "What happened.");
-      SetTip(Component.Params.Output, "NameOut", "The saved named view name.");
+      SetTip(Component.Params.Output, "Result", "Message about the last action: view saved, views cleared, or why nothing was done.");
+      SetTip(Component.Params.Output, "NameOut", "Name of the named view that was saved.");
     }
 
     Result = "Ready.";
@@ -194,4 +195,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.Description = tip;
   }
   // </Custom additional code>
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
+  }
 }

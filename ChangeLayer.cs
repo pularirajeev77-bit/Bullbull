@@ -29,11 +29,12 @@ public class Script_Instance : GH_ScriptInstance
 		DataTree<string> TargetLayer,
 		ref object status)
     {
-        // --- Metadata + pin tooltips (once) ---
-        if (this.Component != null && this.Component.Name != "Change Layer")
+        // --- Metadata + pin tooltips (kept up to date) ---
+        bool newComponent = this.Component != null && this.Component.Name != "Change Layer";
+        if (this.Component != null && (PinsChanged() | newComponent))
         {
             this.Component.Name = "Change Layer";
-            this.Component.NickName = "CHL";
+            if (newComponent) this.Component.NickName = "CHL";
             this.Component.Message = "Change Layer v2.0";
             this.Component.Description = "Moves every object from a base layer onto a target layer, creating the target if needed. Fires once when Run turns True.";
 
@@ -67,7 +68,7 @@ public class Script_Instance : GH_ScriptInstance
                 if (BaseLayer.BranchCount != TargetLayer.BranchCount)
                 {
                     status = "Mismatched branch count.";
-                    this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, status);
+                    this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
                     _lastRun = Run;
                     return;
                 }
@@ -82,7 +83,7 @@ public class Script_Instance : GH_ScriptInstance
                     if (!TargetLayer.PathExists(path))
                     {
                         status = "Path " + path + " missing in TargetLayer.";
-                        this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, status);
+                        this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
                         _lastRun = Run;
                         return;
                     }
@@ -100,7 +101,7 @@ public class Script_Instance : GH_ScriptInstance
                         if (string.IsNullOrWhiteSpace(bLayerName) || tLayerName == null)
                         {
                             status = "Mismatched or empty item in branch " + path;
-                            this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, status);
+                            this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)status);
                             _lastRun = Run;
                             return;
                         }
@@ -138,7 +139,7 @@ public class Script_Instance : GH_ScriptInstance
             catch (Exception ex)
             {
                 status = "Error: " + ex.Message;
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, status);
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, (string)status);
             }
         }
         else if (!Run)
@@ -208,4 +209,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

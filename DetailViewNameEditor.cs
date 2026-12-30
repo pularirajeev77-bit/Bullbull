@@ -52,11 +52,12 @@ public class Script_Instance : GH_ScriptInstance
         ref object Centers,
         ref object Names)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "DViewNameEditor")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "DViewNameEditor";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "DViewNameEditor";
-            Component.NickName = "DVNE";
+            if (newComponent) Component.NickName = "DVNE";
             Component.Message = "Detail View Name Editor v2.1";
             Component.Description = "Lists detail views per layout in reading order (top->bottom, left->right) and renames them.";
 
@@ -66,7 +67,7 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(pi, "DetailNames", "New detail names in reading order (top->bottom, left->right). Used for every layout. Empty = keep names. List access.");
             var po = Component.Params.Output;
             SetTip(po, "Details", "Detail view objects, path {layout}, in reading order.");
-            SetTip(po, "DetailIds", "Detail object ids (text).");
+            SetTip(po, "DetailIds", "Rhino object id of each detail view, as text.");
             SetTip(po, "Rectangles", "Detail frame on the page (null if none).");
             SetTip(po, "Centers", "Frame centre on the page (null if none).");
             SetTip(po, "Names", "The name each detail has now.");
@@ -238,4 +239,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
