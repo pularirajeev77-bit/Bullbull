@@ -17,6 +17,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 |---|---|---|
 | [HybridInterlockNotcher](#hybridinterlocknotcher) | `HybridInterlockNotcher.cs` | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
 | [SplitRecess](#splitrecess) | `SplitRecess.cs` | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
+| [GrpMould](#grpmould) | `GrpMould.cs` | GRP (fibreglass) female mould for hand lay-up from a product shape: foam plug, split dams, mould pieces with bolted flanges, GRP part and pull directions |
 
 ---
 
@@ -145,5 +146,66 @@ normal. Works on **surfaces, polysurfaces, closed solids and extrusions**.
 **v0.0.1** (2026-12-30)
 - First numbered version. The work noted earlier as 0.0.2 and 0.0.3 (sloped walls on solids, any
   type of split surface, faces shrunk to their own outline) is included here.
+- `Print()` messages now show as component warnings and remarks; name, description and tooltips added.
+- Compiled against the Rhino 8 libraries; not yet run in Rhino - test in Grasshopper.
+
+---
+
+## GrpMould
+
+**File:** `GrpMould.cs` &middot; v0.0.1
+
+Makes a **GRP (fibreglass) female mould** for hand lay-up from the product shape, with an
+automatic number of pieces, plus the **foam plug** to machine. Sizes are in mm whatever the
+model units are.
+
+> **Caution:** `Bake` **deletes every object on the six `GRP Mould` sublayers** (`01 Foam Block`
+> to `06 Pull Directions`), including anything you drew or moved there yourself, then adds the
+> new results. One Ctrl+Z in Rhino undoes it. Use a **Button**, not a toggle, and feed **one
+> product at a time**: with several, each bake replaces the one before it.
+
+| Input | Type | Access | Meaning |
+|---|---|---|---|
+| `Product` | object | item | The product (plug shape): closed solid, surface, open polysurface, extrusion, mesh, SubD or block. Its flat base is the open side of the mould. One product at a time. |
+| `SplitBreps` | object | list | Optional: planes, surfaces, polysurfaces, breps, meshes or SubDs that cross the mould and reach past it. The mould is cut on all of them and MouldType is not used. |
+| `MouldType` | object | item | Number of mould pieces: 0 = Auto (the fewest that release), 1 to 4 = that many. Default 0. |
+| `PartThickness` | object | item | GRP part laminate thickness in mm. Must be above 0. Default 6. |
+| `MouldThickness` | object | item | Mould laminate thickness in mm. Must be above 0. Default 2 x PartThickness. |
+| `FlangeWidth` | object | item | Width of the rim and split flanges in mm. 0 = no flanges. Default 100. |
+| `BoltHoleDia` | object | item | Diameter of the split-flange bolt holes in mm. 0 = no holes. Default 11, for M10. |
+| `BoltSpacing` | object | item | Bolt pitch along a split in mm. Default 150. |
+| `FoamBaseThickness` | object | item | Thickness of the foam board under the plug in mm. 0 = no board and, for a product with a flat base, no plug or block either. Default 50. |
+| `MinDraftAngle` | object | item | Draft in degrees a mould face needs to release. Default 2. |
+| `Bake` | object | item | Connect a Button. On press: DELETES everything on the six GRP Mould sublayers in Rhino and adds the new results there (one Ctrl+Z in Rhino undoes it). |
+
+| Output | Type | Meaning |
+|---|---|---|
+| `FoamBlock` | object | The foam stock to machine the plug from, 10 mm larger than the plug. Brep. |
+| `FoamPlug` | object | The foam plug to machine, on its base board. Brep. |
+| `SplitDams` | object | The boards the split flanges are laid up against, or the parting board of a 2-piece closed mould. List of breps. |
+| `MouldPieces` | object | All mould pieces with their flanges and bolt holes. List of breps. |
+| `MouldPieceA` | object | Mould piece 1. Brep. |
+| `MouldPieceB` | object | Mould piece 2. Empty for a 1-piece mould. Brep. |
+| `GrpPart` | object | The finished GRP part; two or more shells when the product is closed all round. List of breps. |
+| `PieceCount` | object | Number of mould pieces. Integer. |
+| `PullDirections` | object | The direction each mould piece is pulled off, 300 mm long. List of lines. |
+
+### Good to know
+
+- **Auto pieces:** the draft is measured for 1 to 4 pieces and the fewest that reach
+  `MinDraftAngle` are used. If none does, the best one is made and a warning is shown.
+- **Closed all round** (sphere, egg, torus): one mould in 2 pieces with a bolted joint flange.
+- **SplitBreps** cut the mould on all given surfaces at once; each must reach past the mould.
+- **After SplitRecess:** the mould face follows the recess, while the back and flanges follow
+  the shape stored by SplitRecess when it was baked.
+- The product may be **turned** onto another flat face to release better. The mould then stays
+  in the turned position; a remark says so.
+- Problems show as a warning on the component; results show as a remark.
+
+### Changelog
+
+**v0.0.1** (2026-12-30)
+- First numbered version.
+- Output `GRPPart` is named `GrpPart` (PascalCase).
 - `Print()` messages now show as component warnings and remarks; name, description and tooltips added.
 - Compiled against the Rhino 8 libraries; not yet run in Rhino - test in Grasshopper.
