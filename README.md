@@ -32,7 +32,7 @@ members crossing a floor level or a section plane. The plane is infinite.
 | Input | Access | Meaning |
 |---|---|---|
 | `Curves` | list | Curves to test |
-| `RefPlane` | item | Reference plane (missing = World XY) |
+| `ReferencePlane` | item | Reference plane (missing = World XY) |
 | `Tolerance` | item | Intersection tolerance (0 = model tolerance) |
 
 | Output | Meaning |
@@ -106,7 +106,7 @@ curves that just **cross** the plane.
 | Input | Access | Meaning |
 |---|---|---|
 | `Curves` | list | Curves to test |
-| `RefPlane` | item | Reference plane (missing = World XY) |
+| `ReferencePlane` | item | Reference plane (missing = World XY) |
 | `Tolerance` | item | Max distance from the plane (0 = model tolerance) |
 
 | Output | Meaning |

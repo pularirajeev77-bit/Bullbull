@@ -9,7 +9,7 @@
 
   Inputs:
     Curves    : List<Curve> (List) - curves to test
-    RefPlane  : Plane       (Item) - reference plane (infinite). Missing = World XY
+    ReferencePlane  : Plane       (Item) - reference plane (infinite). Missing = World XY
     Tolerance : double      (Item) - intersection tolerance. 0 = model tolerance
 
   Outputs:
@@ -36,10 +36,10 @@ using Grasshopper.Kernel.Types;
 
 public class Script_Instance : GH_ScriptInstance
 {
-    // Curves : list access | RefPlane, Tolerance : item access
+    // Curves : list access | ReferencePlane, Tolerance : item access
     private void RunScript(
         List<Curve> Curves,
-        Plane RefPlane,
+        Plane ReferencePlane,
         double Tolerance,
         ref object IntersectingCurves,
         ref object NonIntersectingCurves,
@@ -58,7 +58,7 @@ public class Script_Instance : GH_ScriptInstance
 
             var pi = Component.Params.Input;
             SetTip(pi, "Curves", "Curves to test. List access.");
-            SetTip(pi, "RefPlane", "Reference plane (infinite). Missing = World XY. Item access.");
+            SetTip(pi, "ReferencePlane", "Reference plane (infinite). Missing = World XY. Item access.");
             SetTip(pi, "Tolerance", "Intersection tolerance. 0 = model tolerance. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "IntersectingCurves", "Curves that cross, touch or lie in the plane.");
@@ -74,7 +74,7 @@ public class Script_Instance : GH_ScriptInstance
             return;
         }
 
-        Plane plane = RefPlane;
+        Plane plane = ReferencePlane;
         if (!plane.IsValid)
         {
             plane = Plane.WorldXY;
