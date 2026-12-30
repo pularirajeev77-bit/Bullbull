@@ -2,7 +2,7 @@
 // ✅ Find & Replace Text – Rhino 8 Grasshopper C#
 // Author: Rajeev Pulari + ChatGPT
 // Inputs: T (item access, one string per run), F (list of find strings), R (list of replace strings)
-// Output: Txt (one processed string per run — Grasshopper matches it to T's list shape automatically)
+// Output: Result (one processed string per run — Grasshopper matches it to T's list shape automatically)
 
 using System;
 using System.Collections;
@@ -11,10 +11,10 @@ using System.Collections.Generic;
 public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
-		object T,
-		List<object> F,
-		List<object> R,
-		ref object Txt)
+		object Text,
+		List<object> Find,
+		List<object> Replace,
+		ref object Result)
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -26,17 +26,17 @@ public class Script_Instance : GH_ScriptInstance
 
     // T is item access: Grasshopper calls RunScript once per entry in the
     // input list and reassembles the outputs into a matching list on its
-    // own, as long as Txt stays a single value per call (not a list) --
+    // own, as long as Result stays a single value per call (not a list) --
     // that's what keeps the output list shaped like the input instead of
     // nesting each result into its own one-item branch.
-    string text = T == null ? "" : T.ToString();
+    string text = Text == null ? "" : Text.ToString();
 
-    List<string> findList = ToStringList(F);
-    List<string> replList = ToStringList(R);
+    List<string> findList = ToStringList(Find);
+    List<string> replList = ToStringList(Replace);
 
     if (findList.Count == 0)
     {
-      Txt = text; // nothing to find/replace: pass the text through unchanged
+      Result = text; // nothing to find/replace: pass the text through unchanged
       return;
     }
 
@@ -56,7 +56,7 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // --- Output ---
-    Txt = modified;
+    Result = modified;
   }
 
   // <Custom additional code>
@@ -95,10 +95,10 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "T", "The text to change (a list works; output keeps the same shape)");
-    TipPin(Component.Params.Input, "F", "Words to find (list). Each one is replaced by the item at the same position in R. List access.");
-    TipPin(Component.Params.Input, "R", "Replacement words — R[0] replaces F[0], R[1] replaces F[1], …. List access.");
-    TipPin(Component.Params.Output, "Txt", "The changed text, one per input text.");
+    TipPin(Component.Params.Input, "Text", "The text to change (a list works; output keeps the same shape)");
+    TipPin(Component.Params.Input, "Find", "Words to find (list). Each one is replaced by the item at the same position in R. List access.");
+    TipPin(Component.Params.Input, "Replace", "Replacement words — Replace[0] replaces Find[0], Replace[1] replaces Find[1], …. List access.");
+    TipPin(Component.Params.Output, "Result", "The changed text, one per input text.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

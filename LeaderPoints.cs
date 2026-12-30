@@ -9,14 +9,14 @@ public class Script_Instance : GH_ScriptInstance
 {
     // Professional Rhino 8 Signature
     // Inputs: Plane (Plane), LeaderLength (double), Parameter (double), LandingLeg (double)
-    // Outputs: LeaderCurve (object), Pts (object)
+    // Outputs: LeaderCurve (object), Points (object)
     private void RunScript(
 		Plane Plane,
 		double LeaderLength,
 		double Parameter,
 		double LandingLeg,
 		ref object LeaderCurve,
-		ref object Pts)
+		ref object Points)
 
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
@@ -29,7 +29,7 @@ public class Script_Instance : GH_ScriptInstance
 
         // Initialize outputs to prevent "unassigned" errors
         LeaderCurve = null;
-        Pts = null;
+        Points = null;
 
         try
         {
@@ -60,7 +60,7 @@ public class Script_Instance : GH_ScriptInstance
 
             // 5. Generate the List Output
             var pointList = new List<Point3d> { pt0, pt1, pt2 };
-            Pts = pointList;
+            Points = pointList;
 
             // 6. Generate the Polyline Output
             // A zero LeaderLength or LandingLeg makes two points coincide,
@@ -94,7 +94,7 @@ public class Script_Instance : GH_ScriptInstance
     TipPin(Component.Params.Input, "Parameter", "Direction of the elbow, as a fraction of a full turn: 0 = plane X direction, 0.25 = plane Y, 0.5 = −X, 0.75 = −Y. Item access.");
     TipPin(Component.Params.Input, "LandingLeg", "Length of the short landing leg at the end of the leader. Item access.");
     TipPin(Component.Params.Output, "LeaderCurve", "The leader and its landing leg as one polyline.");
-    TipPin(Component.Params.Output, "Pts", "Its 3 points: origin, elbow, end of landing leg.");
+    TipPin(Component.Params.Output, "Points", "Its 3 points: origin, elbow, end of landing leg.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

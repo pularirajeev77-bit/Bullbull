@@ -44,22 +44,22 @@ Makes a list of numbered names: **prefix + zero-padded number + suffix**.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Pr` | list | Prefix text. Name *i* uses prefix *i*; if the list is shorter, the last prefix is reused |
-| `Sn` | item | Start number |
-| `Ct` | item | How many names to make |
-| `Pn` | item | Pad digits — total width of the number, filled with zeros |
-| `Sf` | list | Suffix text, matched to names like `Pr` |
+| `Prefix` | list | Prefix text. Name *i* uses prefix *i*; if the list is shorter, the last prefix is reused |
+| `StartNumber` | item | Start number |
+| `Count` | item | How many names to make |
+| `PadDigits` | item | Pad digits — total width of the number, filled with zeros |
+| `Suffix` | list | Suffix text, matched to names like `Prefix` |
 
 | Output | Meaning |
 |---|---|
-| `T` | The list of names |
+| `Names` | The list of names |
 
-**Example:** `Pr = B`, `Sn = 1`, `Ct = 3`, `Pn = 3`, `Sf = -A` → `B001-A, B002-A, B003-A`
+**Example:** `Prefix = B`, `StartNumber = 1`, `Count = 3`, `PadDigits = 3`, `Suffix = -A` → `B001-A, B002-A, B003-A`
 
 **Good to know**
 - Numbers can also be typed as text (`"5"`); decimals are cut, not rounded (`2.9` → `2`).
-- Empty or unplugged `Pr`/`Sf` means no prefix/suffix.
-- Negative `Ct` or `Pn` is treated as 0.
+- Empty or unplugged `Prefix`/`Suffix` means no prefix/suffix.
+- Negative `Count` or `PadDigits` is treated as 0.
 
 ---
 
@@ -71,19 +71,19 @@ Replaces every find word with its matching replace word, in each text.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `T` | item | The text to change (a list works; output keeps the same shape) |
-| `F` | list | Words to find |
-| `R` | list | Replacement words — `R[0]` replaces `F[0]`, `R[1]` replaces `F[1]`, … |
+| `Text` | item | The text to change (a list works; output keeps the same shape) |
+| `Find` | list | Words to find |
+| `Replace` | list | Replacement words — `Replace[0]` replaces `Find[0]`, `Replace[1]` replaces `Find[1]`, … |
 
 | Output | Meaning |
 |---|---|
-| `Txt` | The changed text, one per input text |
+| `Result` | The changed text, one per input text |
 
-**Example:** `T = Beam B1 Level 2`, `F = [Beam, Level]`, `R = [Column, L]` → `Column B1 L 2`
+**Example:** `Text = Beam B1 Level 2`, `Find = [Beam, Level]`, `Replace = [Column, L]` → `Column B1 L 2`
 
 **Good to know**
-- If `R` is shorter than `F`, the last `R` is reused. If `R` is empty, found words are deleted.
-- No `F` → the text passes through unchanged.
+- If `Replace` is shorter than `Find`, the last `Replace` is reused. If `Replace` is empty, found words are deleted.
+- No `Find` → the text passes through unchanged.
 - Case-sensitive: `beam` does not match `Beam`.
 - Replacements run in order, so a later pair also sees earlier results
   (`A→B` then `B→C` turns `A` into `C`).
@@ -230,8 +230,8 @@ or object attributes. The two directions work independently.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Pln` | list | Planes to turn into text |
-| `Txt` | list | Texts to turn back into planes |
+| `Planes` | list | Planes to turn into text |
+| `Texts` | list | Texts to turn back into planes |
 
 | Output | Meaning |
 |---|---|
@@ -244,7 +244,7 @@ O{10.000000,0.000000,0.000000}&X{1.000000,0.000000,0.000000}&Y{0.000000,1.000000
 ```
 
 **Good to know**
-- Invalid texts are skipped silently, so `Plane` can be shorter than `Txt`.
+- Invalid texts are skipped silently, so `Plane` can be shorter than `Texts`.
 - Extra spaces or line breaks around the text are ignored.
 
 ---
@@ -266,13 +266,13 @@ short horizontal **landing leg** (like a dimension or tag leader).
 | Output | Meaning |
 |---|---|
 | `LeaderCurve` | The leader as one polyline |
-| `Pts` | Its 3 points: origin, elbow, end of landing leg |
+| `Points` | Its 3 points: origin, elbow, end of landing leg |
 
 **Good to know**
 - The landing leg runs along the plane's X axis, toward the side the leader
   leans (left leader → leg goes left).
 - `Parameter` can be outside 0–1 (`1.25` is the same as `0.25`).
-- A length of 0 gives no curve, but `Pts` still has all 3 points.
+- A length of 0 gives no curve, but `Points` still has all 3 points.
 
 ---
 

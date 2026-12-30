@@ -10,8 +10,8 @@ using Grasshopper.Kernel;
 public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
-		List<Plane> Pln,
-		List<string> Txt,
+		List<Plane> Planes,
+		List<string> Texts,
 		ref object Text,
 		ref object Plane)
   {
@@ -38,9 +38,9 @@ public class Script_Instance : GH_ScriptInstance
     var planeOut = new List<Plane>();
 
     // --- 1. Plane → Text ---
-    if (Pln != null && Pln.Count > 0)
+    if (Planes != null && Planes.Count > 0)
     {
-      foreach (Plane pl in Pln)
+      foreach (Plane pl in Planes)
       {
         try
         {
@@ -58,9 +58,9 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // --- 2. Text → Plane ---
-    if (Txt != null && Txt.Count > 0)
+    if (Texts != null && Texts.Count > 0)
     {
-      foreach (string tx in Txt)
+      foreach (string tx in Texts)
       {
         try
         {
@@ -107,10 +107,10 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Pln", "Planes to turn into text, for storing in Excel or CSV. List access.");
-    TipPin(Component.Params.Input, "Txt", "Texts to turn back into planes. List access.");
-    TipPin(Component.Params.Output, "Text", "One text per plane in Pln.");
-    TipPin(Component.Params.Output, "Plane", "One plane per valid text in Txt.");
+    TipPin(Component.Params.Input, "Planes", "Planes to turn into text, for storing in Excel or CSV. List access.");
+    TipPin(Component.Params.Input, "Texts", "Texts to turn back into planes. List access.");
+    TipPin(Component.Params.Output, "Text", "One text per plane in Planes.");
+    TipPin(Component.Params.Output, "Plane", "One plane per valid text in Texts.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
