@@ -112,7 +112,7 @@ public class Script_Instance : GH_ScriptInstance
     return Vector3d.ZAxis;
   }
 
-  bool GetPolylineVertices(Curve crv, out List<Point3d> vertices, out bool isClosed)
+  bool GetPolylineVertices(Rhino.Geometry.Curve crv, out List<Point3d> vertices, out bool isClosed)
   {
     vertices = new List<Point3d>();
     isClosed = false;
@@ -133,7 +133,7 @@ public class Script_Instance : GH_ScriptInstance
     return false;
   }
 
-  void ProcessPolyline(Curve crv, out List<Point3d> points, out List<Vector3d> bisectors, out List<Plane> planes)
+  void ProcessPolyline(Rhino.Geometry.Curve crv, out List<Point3d> points, out List<Vector3d> bisectors, out List<Plane> planes)
   {
     points = new List<Point3d>();
     bisectors = new List<Vector3d>();
@@ -206,10 +206,10 @@ public class Script_Instance : GH_ScriptInstance
   }
 
   // --- Main Grasshopper Entry ---
-  // Crv is item access: Grasshopper runs this once per curve and outputs
-  // one branch per curve. (The old "Crv is IList" branch could never run,
-  // since Crv is typed Curve.)
-  private void RunScript(Curve Crv, ref object Pt, ref object Vec, ref object Pln)
+  // Curve is item access: Grasshopper runs this once per curve and outputs
+  // one branch per curve. (The old "Curve is IList" branch could never run,
+  // since Curve is typed Curve.)
+  private void RunScript(Rhino.Geometry.Curve Curve, ref object Points, ref object Vectors, ref object Planes)
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -218,21 +218,21 @@ public class Script_Instance : GH_ScriptInstance
     List<Plane> plns;
 
     // Null or non-polyline curve gives empty lists
-    ProcessPolyline(Crv, out pts, out vecs, out plns);
+    ProcessPolyline(Curve, out pts, out vecs, out plns);
 
-    Pt = pts;
-    Vec = vecs;
-    Pln = plns;
+    Points = pts;
+    Vectors = vecs;
+    Planes = plns;
   }
 
   // ---------------------------------------------------------------- pin tooltips
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve). Item access.");
-    TipPin(Component.Params.Output, "Pt", "The vertex points of the polyline, in order.");
-    TipPin(Component.Params.Output, "Vec", "The bisector vector at each vertex (length 1)");
-    TipPin(Component.Params.Output, "Pln", "One plane at each vertex, in the same order as Pt.");
+    TipPin(Component.Params.Input, "Curve", "A polyline (a list works; you get one branch per curve). Item access.");
+    TipPin(Component.Params.Output, "Points", "The vertex points of the polyline, in order.");
+    TipPin(Component.Params.Output, "Vectors", "The bisector vector at each vertex (length 1)");
+    TipPin(Component.Params.Output, "Planes", "One plane at each vertex, in the same order as Points.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

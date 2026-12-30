@@ -34,13 +34,13 @@ Useful for mitred joints, placing profiles or orienting objects at corners.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | item | A polyline (a list works; you get one branch per curve) |
+| `Curve` | item | A polyline (a list works; you get one branch per curve) |
 
 | Output | Meaning |
 |---|---|
-| `Pt` | The vertex points |
-| `Vec` | The bisector vector at each vertex (length 1) |
-| `Pln` | A plane at each vertex |
+| `Points` | The vertex points |
+| `Vectors` | The bisector vector at each vertex (length 1) |
+| `Planes` | A plane at each vertex |
 
 **How the directions are chosen**
 - **Corner:** the bisector points into the inside of the turn.
