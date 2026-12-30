@@ -43,9 +43,9 @@ node**, so branch `{i}` belongs to `Points[i]`.
 |---|---|
 | `Lines` | Curves touching each node |
 | `LineIndex` | Index in `Curves` of each of those curves |
-| `Pts` | The matching curve end point, once per touching curve |
-| `PtIndex` | Index in `Points` of the node, once per touching curve |
-| `UniquePts` | The node point once per branch (duplicates removed) |
+| `EndPoints` | The matching curve end point, once per touching curve |
+| `NodeIndex` | Index in `Points` of the node, once per touching curve |
+| `UniquePoints` | The node point once per branch (duplicates removed) |
 
 **Good to know**
 - Matching is exact to 6 decimals: a curve end that differs from the node by more
@@ -68,13 +68,13 @@ clear each other:
 `Length = Diameter / sin(Angle / 2) + Thickness`, then `Radius` = `Length` rounded **up** to a
 multiple of `RoundTo`.
 
-Feed it from SharedNodes: `Lines` -> `Lines` and `UniquePts` -> `UniquePts`.
-`Lines` is list access and `UniquePts` item access, so it runs once per node.
+Feed it from SharedNodes: `Lines` -> `Lines` and `UniquePoint` -> `UniquePoint`.
+`Lines` is list access and `UniquePoint` item access, so it runs once per node.
 
 | Input | Access | Meaning |
 |---|---|---|
 | `Lines` | list | Members touching this node |
-| `UniquePts` | item | The node point |
+| `UniquePoint` | item | The node point |
 | `Thickness` | item | Added wall thickness (0 or less uses 10) |
 | `Diameter` | item | Member diameter to clear (0 or less uses 12) |
 | `RoundTo` | item | Radius rounds up to a multiple of this (0 or less uses 1) |
@@ -84,7 +84,7 @@ Feed it from SharedNodes: `Lines` -> `Lines` and `UniquePts` -> `UniquePts`.
 | `Angle` | Smallest angle between two members, degrees |
 | `Length` | Node length from the formula above |
 | `Radius` | `Length` rounded up to `RoundTo` |
-| `RefPoint` | The node point |
+| `ReferencePoint` | The node point |
 
 **Good to know**
 - With fewer than two usable members the size outputs stay empty.

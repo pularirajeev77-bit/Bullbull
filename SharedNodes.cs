@@ -26,9 +26,9 @@ public class Script_Instance : GH_ScriptInstance
 		List<Point3d> Points,
 		ref object Lines,
 		ref object LineIndex,
-		ref object Pts,
-		ref object PtIndex,
-		ref object UniquePts)
+		ref object EndPoints,
+		ref object NodeIndex,
+		ref object UniquePoints)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -132,9 +132,9 @@ public class Script_Instance : GH_ScriptInstance
         // 6. Assign to Outputs
         Lines = treeLines;
         LineIndex = treeLinIndex;
-        Pts = treePts;
-        PtIndex = treePtIndex;
-        UniquePts = treeUniquePts;
+        EndPoints = treePts;
+        NodeIndex = treePtIndex;
+        UniquePoints = treeUniquePts;
     }
 
     // Helper method for point key (Rounding to 6 decimals)
@@ -155,9 +155,9 @@ public class Script_Instance : GH_ScriptInstance
     TipPin(Component.Params.Input, "Points", "Node points to test the curve ends against. List access.");
     TipPin(Component.Params.Output, "Lines", "Curves that start or end at each node, one branch per node.");
     TipPin(Component.Params.Output, "LineIndex", "Index in Curves of each of those curves.");
-    TipPin(Component.Params.Output, "Pts", "The matching curve end point, once per touching curve.");
-    TipPin(Component.Params.Output, "PtIndex", "Index in Points of the node, once per touching curve.");
-    TipPin(Component.Params.Output, "UniquePts", "The node point once per branch (duplicates removed)");
+    TipPin(Component.Params.Output, "EndPoints", "The matching curve end point, once per touching curve.");
+    TipPin(Component.Params.Output, "NodeIndex", "Index in Points of the node, once per touching curve.");
+    TipPin(Component.Params.Output, "UniquePoints", "The node point once per branch (duplicates removed)");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
