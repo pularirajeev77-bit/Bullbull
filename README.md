@@ -1,20 +1,8 @@
-# Bullbull - `TitleBlock` branch
+# Bullbull - TitleBlock
 
 C# script components for **Rhino 8 Grasshopper**: layout / title-block tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -28,15 +16,15 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 | Component | File | What it does |
 |---|---|---|
 | [BlockAttExtract](#blockattextract) | `BlockAttExtract.cs` | Reads a title block's attribute text (key/value) from each layout |
-| [KeySearch](#keysearch) | `TitleBlockKeySearch.cs` | Flags which title-block keys contain any of the search keys |
+| [TitleBlockKeySearch](#titleblockkeysearch) | `TitleBlockKeySearch.cs` | Flags which title-block keys contain any of the search keys |
 | [BlockAttEditor](#blockatteditor) | `BlockAttEditor.cs` | Writes attribute text (key/value) back onto the title block on each layout |
-| [SrchBlk](#srchblk) | `SearchBlock.cs` | Finds block names containing a search text |
+| [SearchBlock](#searchblock) | `SearchBlock.cs` | Finds block names containing a search text |
 
 ---
 
 ## BlockAttExtract
 
-**File:** `BlockAttExtract.cs`
+**File:** `BlockAttExtract.cs` &middot; v0.0.1
 
 For each **layout** you name, finds the **title block** (a block instance with
 the given name placed on that layout) and returns its **attribute user text** as
@@ -75,9 +63,9 @@ Branch `{k}` of `Keys` and `Values` belongs to `FoundLayouts[k]`.
 
 ---
 
-## KeySearch
+## TitleBlockKeySearch
 
-**File:** `TitleBlockKeySearch.cs`
+**File:** `TitleBlockKeySearch.cs` &middot; v0.0.1
 
 Finds which **title-block keys** (from [BlockAttExtract](#blockattextract))
 contain any of your **search keys** - e.g. find the `DRAWING NO` or `REVISION`
@@ -97,14 +85,14 @@ key on every layout, then pick the matching value.
 **Typical wiring**
 
 ```
-BlockAttExtract.Keys   -> KeySearch.Keys
-"drawing no"           -> KeySearch.SearchKeys
-KeySearch.MatchIndex   -> List Item (index)
+BlockAttExtract.Keys   -> TitleBlockKeySearch.Keys
+"drawing no"           -> TitleBlockKeySearch.SearchKeys
+TitleBlockKeySearch.MatchIndex   -> List Item (index)
 BlockAttExtract.Values -> List Item (list)    => the drawing number of every layout
 ```
 
 Because `Keys` is list access and BlockAttExtract gives one branch per layout,
-KeySearch runs once per layout and its outputs keep the same `{k}` branches.
+TitleBlockKeySearch runs once per layout and its outputs keep the same `{k}` branches.
 
 **Good to know**
 - Whole-word, case-insensitive: `no` matches `Drawing No` but not `Note`.
@@ -120,7 +108,7 @@ KeySearch runs once per layout and its outputs keep the same `{k}` branches.
 
 ## BlockAttEditor
 
-**File:** `BlockAttEditor.cs`
+**File:** `BlockAttEditor.cs` &middot; v0.0.1
 
 The **write-back partner of BlockAttExtract**: sets attribute user text
 (key / value) on the title block of each named layout - update revision, date,
@@ -171,9 +159,9 @@ same issue date on all sheets).
 
 ---
 
-## SrchBlk
+## SearchBlock
 
-**File:** `SearchBlock.cs`
+**File:** `SearchBlock.cs` &middot; v0.0.1
 
 Finds the **block names** that contain a search text (case-insensitive) - e.g.
 type `title` to find the exact title-block name to feed into

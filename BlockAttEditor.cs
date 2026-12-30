@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + ChatGPT
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.09.30
-  Component   : Block Attribute Editor
+  Version     : 0.0.1  (2026-09-30)
+  Component   : BlockAttEditor
   NickName    : BlockAttEditor
-  Message     : BlockAttEditor v2.1  (after a run: "changed values | layouts")
+  Message     : BlockAttEditor v0.0.1  (after a run: "changed values | layouts")
   Description : Writes attribute user text (key / value) onto the title-block
                 instances on each named layout. The write-back partner of
                 BlockAttExtract: branch {k} of Values goes to LayoutNames[k].
@@ -51,17 +51,17 @@ public class Script_Instance : GH_ScriptInstance
     ref object ChangedCount)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Block Attribute Editor";
+    bool newComponent = Component != null && Component.Name != "BlockAttEditor";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Block Attribute Editor";
+      Component.Name = "BlockAttEditor";
       if (newComponent) Component.NickName = "BlockAttEditor";
-      Component.Message = "BlockAttEditor v2.1";
+      Component.Message = "BlockAttEditor v0.0.1";
       Component.Description = "Writes attribute user text onto the title block on each layout (partner of BlockAttExtract).";
 
       var pi = Component.Params.Input;
-      SetTip(pi, "Run", "True = write the values to the title blocks. False = do nothing.");
-      SetTip(pi, "BlockName", "Title-block definition name (not case-sensitive).");
+      SetTip(pi, "Run", "True = write the values to the title blocks. False = do nothing. Item access.");
+      SetTip(pi, "BlockName", "Title-block definition name (not case-sensitive). Item access.");
       SetTip(pi, "Keys", "Attribute keys to set. List access.");
       SetTip(pi, "Values", "Tree access: branch {k} = values for LayoutNames[k], in Keys order. One branch = same values on all layouts. Null = leave that key unchanged.");
       SetTip(pi, "LayoutNames", "Layouts to edit, e.g. FoundLayouts from BlockAttExtract. List access.");
@@ -172,7 +172,7 @@ public class Script_Instance : GH_ScriptInstance
 
     Success = edited.Count > 0;
     ChangedCount = total;
-    Component.Message = "BlockAttEditor v2.1 | " + total + " changed | " + edited.Count + " layouts";
+    Component.Message = "BlockAttEditor v0.0.1 | " + total + " changed | " + edited.Count + " layouts";
 
     if (edited.Count == 0)
       Summary = (missingLayouts.Count == LayoutNames.Count)

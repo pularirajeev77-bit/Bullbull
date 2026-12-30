@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + Gemini   (original: Jestomaguio)
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.09.30
-  Component   : Search Block
-  NickName    : SrchBlk
-  Message     : Search Block v2.1  (after a run: "matches / names")
+  Version     : 0.0.1  (2026-09-30)
+  Component   : SearchBlock
+  NickName    : SearchBlock
+  Message     : SearchBlock v0.0.1  (after a run: "matches / names")
   Description : Finds the block names that contain a search text (case-insensitive
                 substring), e.g. to pick the title-block name to feed into
                 BlockAttExtract / BlockAttEditor. Trees are handled per branch
@@ -42,12 +42,12 @@ public class Script_Instance : GH_ScriptInstance
     ref object MatchIndex)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Search Block";
+    bool newComponent = Component != null && Component.Name != "SearchBlock";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Search Block";
-      if (newComponent) Component.NickName = "SrchBlk";
-      Component.Message = "Search Block v2.1";
+      Component.Name = "SearchBlock";
+      if (newComponent) Component.NickName = "SearchBlock";
+      Component.Message = "SearchBlock v0.0.1";
       Component.Description = "Finds block names containing a search text (case-insensitive).";
 
       SetTip(Component.Params.Input, "BlockNames", "Block names (or any text) to search. List access.");
@@ -84,7 +84,7 @@ public class Script_Instance : GH_ScriptInstance
       }
     }
 
-    Component.Message = "Search Block v2.1 | " + results.Count + "/" + BlockNames.Count;
+    Component.Message = "SearchBlock v0.0.1 | " + results.Count + "/" + BlockNames.Count;
     if (results.Count == 0)
       Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, "No name contains '" + term + "'.");
   }

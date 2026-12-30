@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + ChatGPT
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.09.30
-  Component   : Title Block Key Search
-  NickName    : KeySearch
-  Message     : KeySearch v2.1  (after a run: "matches / keys")
+  Version     : 0.0.1  (2026-09-30)
+  Component   : TitleBlockKeySearch
+  NickName    : TitleBlockKeySearch
+  Message     : TitleBlockKeySearch v0.0.1  (after a run: "matches / keys")
   Description : Flags which title-block attribute keys (from BlockAttExtract)
                 contain any of the search keys. Whole-word, case-insensitive.
                 Feed Keys straight from BlockAttExtract: it runs once per layout
@@ -40,12 +40,12 @@ public class Script_Instance : GH_ScriptInstance
     ref object Summary)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Title Block Key Search";
+    bool newComponent = Component != null && Component.Name != "TitleBlockKeySearch";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Title Block Key Search";
-      if (newComponent) Component.NickName = "KeySearch";
-      Component.Message = "KeySearch v2.1";
+      Component.Name = "TitleBlockKeySearch";
+      if (newComponent) Component.NickName = "TitleBlockKeySearch";
+      Component.Message = "TitleBlockKeySearch v0.0.1";
       Component.Description = "Flags title-block keys (from BlockAttExtract) that contain any search key. Whole-word, case-insensitive.";
 
       var pi = Component.Params.Input;
@@ -93,7 +93,7 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     Summary = matchedIndices.Count + " match(es) out of " + Keys.Count + " keys.";
-    Component.Message = "KeySearch v2.1 | " + matchedIndices.Count + "/" + Keys.Count;
+    Component.Message = "TitleBlockKeySearch v0.0.1 | " + matchedIndices.Count + "/" + Keys.Count;
   }
 
   // Lower case, any whitespace (space, tab, newline) collapsed to single spaces

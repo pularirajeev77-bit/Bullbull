@@ -2,10 +2,10 @@
 /*
   Author      : Rajeev Pulari + ChatGPT
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2026.09.30
-  Component   : Block Attribute Extract
+  Version     : 0.0.1  (2026-09-30)
+  Component   : BlockAttExtract
   NickName    : BlockAttExtract
-  Message     : BlockAttExtract v2.1  (after a run: "found / requested layouts")
+  Message     : BlockAttExtract v0.0.1  (after a run: "found / requested layouts")
   Description : Reads the attribute user text (key / value pairs) of a title-block
                 instance placed on each named layout (page view).
                 Branch {k} of Keys / Values belongs to FoundLayouts[k].
@@ -47,17 +47,17 @@ public class Script_Instance : GH_ScriptInstance
     ref object FoundLayouts)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Block Attribute Extract";
+    bool newComponent = Component != null && Component.Name != "BlockAttExtract";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name = "Block Attribute Extract";
+      Component.Name = "BlockAttExtract";
       if (newComponent) Component.NickName = "BlockAttExtract";
-      Component.Message = "BlockAttExtract v2.1";
+      Component.Message = "BlockAttExtract v0.0.1";
       Component.Description = "Reads the attribute user text of a title block on each layout.";
 
       var pi = Component.Params.Input;
-      SetTip(pi, "Run", "True = read the title blocks on the layouts. False = do nothing.");
-      SetTip(pi, "BlockName", "Name of the title-block definition (not case-sensitive).");
+      SetTip(pi, "Run", "True = read the title blocks on the layouts. False = do nothing. Item access.");
+      SetTip(pi, "BlockName", "Name of the title-block definition (not case-sensitive). Item access.");
       SetTip(pi, "LayoutNames", "Layout (page) names to read. List access.");
       var po = Component.Params.Output;
       SetTip(po, "Keys", "Attribute keys, sorted; branch {k} = FoundLayouts[k].");
@@ -130,7 +130,7 @@ public class Script_Instance : GH_ScriptInstance
       valTree.AddRange(vs, path);
     }
 
-    Component.Message = "BlockAttExtract v2.1 | " + found.Count + "/" + LayoutNames.Count(n => !string.IsNullOrWhiteSpace(n)) + " layouts";
+    Component.Message = "BlockAttExtract v0.0.1 | " + found.Count + "/" + LayoutNames.Count(n => !string.IsNullOrWhiteSpace(n)) + " layouts";
 
     if (missingLayouts.Count > 0)
       Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Layout(s) not found: " + string.Join(", ", missingLayouts));
