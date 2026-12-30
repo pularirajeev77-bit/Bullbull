@@ -36,7 +36,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object PolyCurves,
 		ref object Others)
   {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     this.Component.Message = "Curve Classifier v2.0";
     this.Component.NickName = "CrvClass";
@@ -132,20 +132,17 @@ public class Script_Instance : GH_ScriptInstance
   }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "Crv", "The curves (a single curve or a list works too)");
     TipPin(Component.Params.Output, "Type", "The type name of every curve, in input order.");
-    TipPin(Component.Params.Output, "Lines", "Straight curves.");
+    TipPin(Component.Params.Output, "Lines", "Curves that are straight lines.");
     TipPin(Component.Params.Output, "Polylines", "Polylines with 3 or more points.");
-    TipPin(Component.Params.Output, "Arcs", "Open arcs.");
-    TipPin(Component.Params.Output, "Circles", "Full circles.");
-    TipPin(Component.Params.Output, "Ellipses", "Closed ellipses.");
-    TipPin(Component.Params.Output, "EllipticalArcs", "Open parts of an ellipse.");
+    TipPin(Component.Params.Output, "Arcs", "Curves that are open circular arcs.");
+    TipPin(Component.Params.Output, "Circles", "Curves that are full circles.");
+    TipPin(Component.Params.Output, "Ellipses", "Curves that are full, closed ellipses.");
+    TipPin(Component.Params.Output, "EllipticalArcs", "Curves that are open parts of an ellipse.");
     TipPin(Component.Params.Output, "PolyCurves", "Joined curves that are none of the other types.");
     TipPin(Component.Params.Output, "Others", "Everything else (e.g. free-form NURBS)");
   }
@@ -164,5 +161,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

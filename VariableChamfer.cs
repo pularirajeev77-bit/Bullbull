@@ -19,7 +19,7 @@ public class Script_Instance : GH_ScriptInstance
     //   PLine - the chamfered polyline
     private void RunScript(object Crv, List<double> Dist, List<int> Idx, ref object PLine)
     {
-    SetPinTips();   // pin tooltips (set once, matched by name)
+    SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // --- VISUAL META DATA ---
         Component.Name = "Variable Target Chamfer";
@@ -196,16 +196,13 @@ public class Script_Instance : GH_ScriptInstance
     }
 
   // ---------------------------------------------------------------- pin tooltips
-  private bool _pinTipsSet = false;
-
   private void SetPinTips()
   {
-    if (_pinTipsSet || Component == null) return;
-    _pinTipsSet = true;
+    if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "Crv", "The polyline. Other curves are first converted to a polyline.");
     TipPin(Component.Params.Input, "Dist", "Chamfer distance, measured from the corner along each edge.");
     TipPin(Component.Params.Input, "Idx", "Which corners (vertex numbers, 0 = first; -1 = last). Empty → every corner.");
-    TipPin(Component.Params.Output, "PLine", "The chamfered polyline.");
+    TipPin(Component.Params.Output, "PLine", "The polyline with the chosen corners chamfered.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
@@ -223,4 +220,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

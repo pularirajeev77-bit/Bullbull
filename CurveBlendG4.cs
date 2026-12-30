@@ -41,11 +41,12 @@ public class Script_Instance : GH_ScriptInstance
         int ContinuityB,
         ref object BlendCurve)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Curve Blend G0-G4")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Curve Blend G0-G4";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "Curve Blend G0-G4";
-            Component.NickName = "BlendCrv";
+            if (newComponent) Component.NickName = "BlendCrv";
             Component.Message = "Blend G0-G4 v1.1";
             Component.Description = "Blend curve between two curve ends with G0-G4 continuity per side and bulge control.";
 
@@ -246,4 +247,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
