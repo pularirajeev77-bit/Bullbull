@@ -24,7 +24,6 @@ and keeps your list/tree shape) · **list** = the whole list at once ·
 | [CenterDivide](#centerdivide) | `CenterDivide.cs` | Divides curves symmetrically from their middle - works on lists, lists of lists and trees |
 | [PointVectorLength](#pointvectorlength) | `PointVectorLength.cs` | Lines from a point, a direction and a length |
 | [CurveClassifier](#curveclassifier) | `CurveClassifier.cs` | Sorts curves by type: line, polyline, arc, circle, ellipse … |
-| [InternalAngleFilter](#internalanglefilter) | `InternalAngleFilter.cs` | Finds the sharp corners of a polyline |
 | [InternalAngleDomain](#internalangledomain) | `InternalAngleDomain.cs` | Finds polyline corners whose angle is within a range |
 | [AdaptiveDivide](#adaptivedivide) | `AdaptiveDivide.cs` | Divides a curve with more points where it bends more |
 | [PolylinePlus](#polylineplus) | `PolylinePlus.cs` | Polyline through points, with chosen stretches as arcs |
@@ -165,45 +164,14 @@ arc, circle, ellipse, elliptical arc, polycurve or other.
 
 ---
 
-## InternalAngleFilter
-
-**File:** `InternalAngleFilter.cs` &middot; v0.0.1
-
-Finds the **sharp corners** of a polyline: every vertex whose inside angle is
-smaller than `Ang`. Useful for spotting corners that are too tight to
-fabricate, weld or bend.
-
-| Input | Access | Meaning |
-|---|---|---|
-| `Crv` | item | A polyline (a list works; you get one branch per curve) |
-| `Ang` | item | Angle limit, **in radians** (90° = π/2 ≈ 1.5708) |
-
-| Output | Meaning |
-|---|---|
-| `P` | The corner points with an angle smaller than `Ang` |
-| `N` | At each of those corners, the direction splitting the angle in half, pointing inside the shape |
-| `T` | Where each corner is on the curve (curve parameter) |
-
-**Example:** a rectangle with `Ang = 1.6` (≈ 92°) → all 4 corners (90° each).
-
-**Good to know**
-- **Closed polylines:** the real inside angle is used, 0–360°. The concave
-  corner of an L-shape is 270°, so it is not flagged as sharp.
-- **Open polylines:** there is no inside, so the angle between the two edges
-  (0–180°) is used; the two end points are never flagged.
-- Radians, not degrees: to use degrees, put a *Radians* component in front.
-- Curves that are not polylines (arcs, NURBS) give empty output.
-- Doubled points are merged first, so a corner drawn with a repeated point is still found.
-
----
-
 ## InternalAngleDomain
 
 **File:** `InternalAngleDomain.cs` &middot; v0.0.1
 
-Same as [InternalAngleFilter](#internalanglefilter), but finds corners whose inside angle is **within a
-range** (min to max) instead of below one limit. For example, find every
-corner between 80° and 100° to check for right angles.
+Finds the corners of a polyline whose inside angle is **within a range** (min to
+max). For example, find every corner between 80° and 100° to check for right
+angles. To find **sharp corners**, start the range at 0: `Dom = 0 To 1.6` finds
+every corner up to about 92°.
 
 | Input | Access | Meaning |
 |---|---|---|
@@ -219,8 +187,13 @@ corner between 80° and 100° to check for right angles.
 **Example:** an L-shape with `Dom = 4.6 To 4.8` (≈ 264°–275°) → only the concave inside corner (270°).
 
 **Good to know**
-- Everything in InternalAngleFilter's *Good to know* applies here too (closed = true inside
-  angle 0–360°, open = angle between edges 0–180°, radians).
+- **Closed polylines:** the real inside angle is used, 0–360°. The concave
+  corner of an L-shape is 270°.
+- **Open polylines:** there is no inside, so the angle between the two edges
+  (0–180°) is used; the two end points are never flagged.
+- Radians, not degrees: to use degrees, put a *Radians* component in front.
+- Curves that are not polylines (arcs, NURBS) give empty output.
+- Doubled points are merged first, so a corner drawn with a repeated point is still found.
 - The domain works either way round: `2.0 To 1.0` is the same as `1.0 To 2.0`.
 
 ---

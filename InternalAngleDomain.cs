@@ -32,8 +32,6 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         this.Component.Message = "InternalAngleDomain v0.0.1";
-        // "InternalAngleDomain" so it can't be confused with InternalAngleFilter (< Ang)
-        // component when both are on the canvas
         this.Component.NickName = "InternalAngleDomain";
         this.Component.Name = "InternalAngleDomain";
         this.Component.Description = "Finds the polyline corners whose internal angle lies inside an angle range (radians).";
