@@ -49,20 +49,21 @@ public class Script_Instance : GH_ScriptInstance
     // 0) Metadata (names/tooltips once) + live status message every solve
     if (this.Component != null)
     {
-      if (this.Component.Name != "Timer Counter")
+      bool newComponent = this.Component.Name != "Timer Counter";
+      if (PinsChanged() | newComponent)
       {
         this.Component.Name = "Timer Counter";
-        this.Component.NickName = "TimerCnt";
+        if (newComponent) this.Component.NickName = "TimerCnt";
         this.Component.Description =
             "Counts up from start to end, one step per 'delay' ms. Can loop or reset. Each component keeps its own state.";
 
-        SetTip(this.Component.Params.Input, 0, "start", "First count value.");
+        SetTip(this.Component.Params.Input, 0, "start", "First value of the count.");
         SetTip(this.Component.Params.Input, 1, "end",   "Last count value (must be greater than start).");
         SetTip(this.Component.Params.Input, 2, "delay", "Milliseconds per step. 0 or less uses 100.");
         SetTip(this.Component.Params.Input, 3, "loop",  "True = jump back to start after reaching end instead of stopping.");
         SetTip(this.Component.Params.Input, 4, "Run",   "True = count. False = pause (keeps the current value).");
         SetTip(this.Component.Params.Input, 5, "reset", "True = set the count back to start and stop.");
-        SetTip(this.Component.Params.Output, 0, "I",   "Current count value.");
+        SetTip(this.Component.Params.Output, 0, "I",   "Current value of the count.");
         SetTip(this.Component.Params.Output, 1, "pct", "Progress from start to end, 0-100 %.");
       }
       this.Component.Message = Run ? "Counting..." : "Paused";
@@ -167,5 +168,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

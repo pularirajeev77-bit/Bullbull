@@ -21,11 +21,12 @@ public class Script_Instance : GH_ScriptInstance
 		ref object FolderPath,
 		ref object Msg)
     {
-        // 1. Set Component Metadata + pin tooltips (once)
-        if (this.Component != null && this.Component.Message != "Create Folder")
+        // 1. Set Component Metadata + pin tooltips (kept up to date)
+        bool newComponent = this.Component != null && this.Component.Message != "Create Folder";
+        if (this.Component != null && (PinsChanged() | newComponent))
         {
             this.Component.Message = "Create Folder";
-            this.Component.NickName = "CrtFold";
+            if (newComponent) this.Component.NickName = "CrtFold";
             this.Component.Name = "Create Folder";
             this.Component.Description =
                 "Creates a folder at Path\\Name. Runs only when Create is True.";
@@ -52,14 +53,14 @@ public class Script_Instance : GH_ScriptInstance
             if (string.IsNullOrWhiteSpace(Path))
             {
                 Msg = "Please provide a valid base path.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, Msg);
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(Name))
             {
                 Msg = "Please provide a folder name.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, Msg);
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
                 return;
             }
 
@@ -74,7 +75,7 @@ public class Script_Instance : GH_ScriptInstance
             if (cleanName.IndexOfAny(System.IO.Path.GetInvalidPathChars()) >= 0)
             {
                 Msg = "Folder name contains invalid characters.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, Msg);
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
                 return;
             }
 
@@ -126,4 +127,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

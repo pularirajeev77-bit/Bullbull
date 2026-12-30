@@ -29,16 +29,17 @@ public class Script_Instance : GH_ScriptInstance
     {
         // 1. Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data streams
-        if (this.Component != null && this.Component.Message != "Calculator 2.0")
+        bool newComponent = this.Component != null && this.Component.Message != "Calculator 2.0";
+        if (this.Component != null && (PinsChanged() | newComponent))
         {
             this.Component.Message = "Calculator 2.0";
-            this.Component.NickName = "Calci";
+            if (newComponent) this.Component.NickName = "Calci";
             this.Component.Name = "Calci";
             this.Component.Description = "Weight, area and volume of solids (Breps).";
 
             // Tooltips: hover text shown on each input/output pin. Set once,
             // inside the same guard, so it isn't rewritten every solution.
-            SetTip(this.Component.Params.Input,  0, "Breps",      "Solids to measure (list).");
+            SetTip(this.Component.Params.Input,  0, "Breps",      "Closed solids (Breps) to measure (list).");
             SetTip(this.Component.Params.Input,  1, "Density",    "Material density in kg/m3 (steel ~ 7850, concrete ~ 2400).");
             SetTip(this.Component.Params.Input,  2, "ModelUnits", "Rhino file units: mm, cm or m. Anything else gives 0.");
             SetTip(this.Component.Params.Output, 0, "Wt",         "Weight in kilograms (volume in m3 x Density).");
@@ -159,4 +160,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

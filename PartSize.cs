@@ -41,6 +41,17 @@ public class Script_Instance : GH_ScriptInstance
             this.Component.Name = "PartSize";
         }
 
+        // Tooltips: hover text shown on each input / output pin
+        if (this.Component != null && PinsChanged())
+        {
+            this.Component.Description = "Measures the length, width and height of a box, with optional rounding.";
+            SetTip(this.Component.Params.Input,  "Box",    "The box or boxes to measure (item, list or tree).");
+            SetTip(this.Component.Params.Input,  "Round",  "Rounding of the sizes: None (default, 2 decimals), Nearest, Floor or Ceiling. 0 to 3 also works.");
+            SetTip(this.Component.Params.Output, "Length", "The larger of the two base edges.");
+            SetTip(this.Component.Params.Output, "Width",  "The smaller of the two base edges.");
+            SetTip(this.Component.Params.Output, "Height", "The box height, measured along the box's own Z axis.");
+        }
+
         // 2. Prepare output containers
         var lengths = new List<double>();
         var widths = new List<double>();
@@ -165,5 +176,42 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         return tree;
+    }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
+
+    // Pins are matched by name, so an extra "out" pin cannot shift the tooltips.
+    private void SetTip(List<IGH_Param> pins, string name, string tip)
+    {
+        foreach (IGH_Param p in pins)
+            if (string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase) || string.Equals(p.NickName, name, StringComparison.OrdinalIgnoreCase))
+            {
+                p.Description = tip;
+                return;
+            }
     }
 }
