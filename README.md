@@ -1,6 +1,6 @@
-# Bullbull - Shape
+# Bullbull - Mould
 
-C# script components for **Rhino 8 Grasshopper**: shape / joinery tools.
+C# script components for **Rhino 8 Grasshopper**: mould, recess and joinery tools.
 
 Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
