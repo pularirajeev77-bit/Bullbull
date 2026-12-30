@@ -25,7 +25,7 @@
     TargetGeometry : GeometryBase (Item) - Surface, Brep, Extrusion or Mesh to fit onto
 
   Output:
-    MovedSrf : the edited NURBS surface
+    MovedSurface : the edited NURBS surface
 */
 #endregion
 
@@ -53,7 +53,7 @@ public class Script_Instance : GH_ScriptInstance
         bool FixBoundaries,
         bool MatchTarget,
         GeometryBase TargetGeometry,
-        ref object MovedSrf)
+        ref object MovedSurface)
     {
         // Metadata + pin tooltips (kept up to date)
         bool newComponent = Component != null && Component.Name != "MoveUvnMatch";
@@ -72,7 +72,7 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(pi, "FixBoundaries", "Keep the edge control points where they are. Item access.");
             SetTip(pi, "MatchTarget", "True = fit the surface onto TargetGeometry (U/V/N values are ignored). Item access.");
             SetTip(pi, "TargetGeometry", "Surface, Brep, Extrusion or Mesh to fit onto. Item access.");
-            SetTip(Component.Params.Output, "MovedSrf", "The edited surface, as a NURBS surface.");
+            SetTip(Component.Params.Output, "MovedSurface", "The edited surface, as a NURBS surface.");
         }
 
         if (BaseSurface == null)
@@ -194,7 +194,7 @@ public class Script_Instance : GH_ScriptInstance
             Component.Message = "MoveUvnMatch v0.0.1 | UVN";
         }
 
-        MovedSrf = nSrf;
+        MovedSurface = nSrf;
     }
 
     // <Custom additional code>

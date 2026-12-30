@@ -8,7 +8,7 @@
     - Naked         : all naked edges (valence = Naked)
     - Interior      : interior shared edges (valence = Interior)
     - NonManifold   : non-manifold edges (valence = NonManifold)
-    - NakedIdx / InteriorIdx / NonManifoldIdx : BrepEdge indices matching
+    - NakedIndices / InteriorIndices / NonManifoldIndices : BrepEdge indices matching
                       Naked / Interior / NonManifold 1:1
 
   IMPORTANT: set the "Breps" input Access to TREE.
@@ -37,9 +37,9 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Naked,
 		ref object Interior,
 		ref object NonManifold,
-		ref object NakedIdx,
-		ref object InteriorIdx,
-		ref object NonManifoldIdx)
+		ref object NakedIndices,
+		ref object InteriorIndices,
+		ref object NonManifoldIndices)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "EdgeAnalyzer";
@@ -62,11 +62,11 @@ public class Script_Instance : GH_ScriptInstance
         "Interior edges - shared between two faces.");
       SetTip(this.Component.Params.Output, 4, "NonManifold",
         "Non-manifold edges - shared by three or more faces (usually a modelling error).");
-      SetTip(this.Component.Params.Output, 5, "NakedIdx",
+      SetTip(this.Component.Params.Output, 5, "NakedIndices",
         "Edge index of each curve in Naked (matches it 1:1).");
-      SetTip(this.Component.Params.Output, 6, "InteriorIdx",
+      SetTip(this.Component.Params.Output, 6, "InteriorIndices",
         "Edge index of each curve in Interior (matches it 1:1).");
-      SetTip(this.Component.Params.Output, 7, "NonManifoldIdx",
+      SetTip(this.Component.Params.Output, 7, "NonManifoldIndices",
         "Edge index of each curve in NonManifold (matches it 1:1).");
     }
 
@@ -151,9 +151,9 @@ public class Script_Instance : GH_ScriptInstance
     Naked          = nakedTree;
     Interior       = interiorTree;
     NonManifold    = nonManTree;
-    NakedIdx       = nakedIdxTree;
-    InteriorIdx    = interiorIdxTree;
-    NonManifoldIdx = nonManIdxTree;
+    NakedIndices       = nakedIdxTree;
+    InteriorIndices    = interiorIdxTree;
+    NonManifoldIndices = nonManIdxTree;
   }
 
   // ==================== STRUCTURE EXTRACTION ====================

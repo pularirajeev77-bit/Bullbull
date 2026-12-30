@@ -49,15 +49,15 @@ groups - useful for finding open borders, holes, or bad (non-manifold) edges.
 | `Naked` | All naked edges (on only one face), one curve per edge |
 | `Interior` | Interior edges shared between two faces |
 | `NonManifold` | Edges shared by 3+ faces (usually a modelling error) |
-| `NakedIdx` | Edge index of each `Naked` curve (1:1) |
-| `InteriorIdx` | Edge index of each `Interior` curve (1:1) |
-| `NonManifoldIdx` | Edge index of each `NonManifold` curve (1:1) |
+| `NakedIndices` | Edge index of each `Naked` curve (1:1) |
+| `InteriorIndices` | Edge index of each `Interior` curve (1:1) |
+| `NonManifoldIndices` | Edge index of each `NonManifold` curve (1:1) |
 
 **Good to know**
 - `Outer` + `Inner` together are the naked edges, but they come out **joined**
   into fewer curves, while `Naked` lists them **one curve per edge** alongside
-  its `NakedIdx`. Use whichever suits the next step.
-- `NakedIdx` / `InteriorIdx` / `NonManifoldIdx` are BrepEdge indices, for
+  its `NakedIndices`. Use whichever suits the next step.
+- `NakedIndices` / `InteriorIndices` / `NonManifoldIndices` are BrepEdge indices, for
   feeding back into other edge tools.
 - A clean, closed solid has no naked edges; naked edges mean an open border or
   hole. Non-manifold edges usually point to a modelling problem.
@@ -249,7 +249,7 @@ Rhino's **MoveUVN** for surface control points, with a **shrink-wrap** mode.
 
 | Output | Meaning |
 |---|---|
-| `MovedSrf` | The edited NURBS surface |
+| `MovedSurface` | The edited NURBS surface |
 
 In fit mode the component message shows the passes used and the remaining gap.
 
