@@ -1,5 +1,5 @@
 /*
-  Polyline Frame Generator v2.0
+  Polyline Frame Generator v0.0.1
   Converts any polyline or list of curves into:
   - Vertex points
   - Bisector vectors
@@ -7,7 +7,7 @@
 
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.04
+  Version: 0.0.1  (2025-11-04)
 */
 
 using System;
@@ -26,8 +26,10 @@ public class Script_Instance : GH_ScriptInstance
   {
     if (Component != null)
     {
-      Component.Message = "Bisect Frame v2.0";
-      Component.NickName = "Bisect Frame";
+      Component.Message = "BisectFrame v0.0.1";
+      Component.NickName = "BisectFrame";
+      Component.Name = "BisectFrame";
+      Component.Description = "Gives the vertices of a polyline with the bisector direction and a plane at each vertex.";
     }
   }
 
@@ -227,7 +229,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve)");
+    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve). Item access.");
     TipPin(Component.Params.Output, "Pt", "The vertex points of the polyline, in order.");
     TipPin(Component.Params.Output, "Vec", "The bisector vector at each vertex (length 1)");
     TipPin(Component.Params.Output, "Pln", "One plane at each vertex, in the same order as Pt.");

@@ -1,11 +1,8 @@
-# Bullbull — `Vector` branch
+# Bullbull - Vector
 
 C# script components for **Rhino 8 Grasshopper**: vectors and frames on polylines.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) ·
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve division, lines from points) ·
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (weight/area/volume) ·
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -23,13 +20,13 @@ and keeps your list/tree shape) · **list** = the whole list at once ·
 
 | Component | File | What it does |
 |---|---|---|
-| [Bisect Frame](#bisect-frame) | `BisectFrame.cs` | Point, bisector vector and plane at every polyline vertex |
+| [BisectFrame](#bisectframe) | `BisectFrame.cs` | Point, bisector vector and plane at every polyline vertex |
 
 ---
 
-## Bisect Frame
+## BisectFrame
 
-**File:** `BisectFrame.cs`
+**File:** `BisectFrame.cs` &middot; v0.0.1
 
 For every vertex of a polyline, gives the **point**, the **bisector** (the
 direction that splits the corner angle in half) and a **plane** built from it.
