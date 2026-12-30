@@ -17,15 +17,15 @@ using Grasshopper.Kernel.Data;
 public class Script_Instance : GH_ScriptInstance
 {
     // Professional Signature: Strongly Typed Inputs for Rhino 8
-    // Outputs: out object Wt, out object Area, out object Vol, out object VolRaw
+    // Outputs: out object Wt, out object Area, out object Volume, out object VolumeRaw
     private void RunScript(
 		List<Brep> Breps,
 		double Density,
 		string ModelUnits,
 		ref object Weight,
 		ref object Area,
-		ref object Vol,
-		ref object VolRaw)
+		ref object Volume,
+		ref object VolumeRaw)
     {
         // 1. Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data streams
@@ -44,8 +44,8 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(this.Component.Params.Input,  2, "ModelUnits", "Rhino file units: mm, cm or m. Anything else gives 0. Item access.");
             SetTip(this.Component.Params.Output, 0, "Weight",         "Weight in kilograms (volume in m3 x Density).");
             SetTip(this.Component.Params.Output, 1, "Area",       "Surface area in square metres (m2).");
-            SetTip(this.Component.Params.Output, 2, "Vol",        "Volume in cubic metres (m3).");
-            SetTip(this.Component.Params.Output, 3, "VolRaw",     "Volume in the model's own units, before conversion.");
+            SetTip(this.Component.Params.Output, 2, "Volume",        "Volume in cubic metres (m3).");
+            SetTip(this.Component.Params.Output, 3, "VolumeRaw",     "Volume in the model's own units, before conversion.");
         }
 
         // 2. Initialize Output Lists
@@ -59,7 +59,7 @@ public class Script_Instance : GH_ScriptInstance
             // 3. Early exit if no geometry
             if (Breps == null || Breps.Count == 0)
             {
-                Weight = weights; Area = areas; Vol = volumes; VolRaw = raws;
+                Weight = weights; Area = areas; Volume = volumes; VolumeRaw = raws;
                 return;
             }
 
@@ -130,15 +130,15 @@ public class Script_Instance : GH_ScriptInstance
         {
             // Professional error reporting to the component "out" window
             Print("Error in Bullbull_Calculation: " + ex.Message);
-            Weight = Area = Vol = VolRaw = null;
+            Weight = Area = Volume = VolumeRaw = null;
             return;
         }
 
         // 6. Final Assignment to Output Pins
         Weight = weights;
         Area = areas;
-        Vol = volumes;
-        VolRaw = raws;
+        Volume = volumes;
+        VolumeRaw = raws;
     }
 
     // Sets the name, nickname and hover tooltip of one input/output pin,

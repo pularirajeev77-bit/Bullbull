@@ -47,11 +47,11 @@ metric units. Useful for quick material take-offs and mass estimates.
 |---|---|
 | `Weight` | Weight in kilograms (volume in m³ × `Density`) |
 | `Area` | Surface area in square metres (m²) |
-| `Vol` | Volume in cubic metres (m³) |
-| `VolRaw` | Volume in the model's own units, before conversion |
+| `Volume` | Volume in cubic metres (m³) |
+| `VolumeRaw` | Volume in the model's own units, before conversion |
 
 **Example:** a steel block, `Density = 7850`, `ModelUnits = mm` → `Weight` in kg,
-`Area` in m², `Vol` in m³.
+`Area` in m², `Volume` in m³.
 
 **Good to know**
 - `ModelUnits` must be one of `mm`, `cm` or `m`. **Any other value gives 0**
@@ -144,7 +144,7 @@ True, so you can wire it up and preview the path safely first.
 | Output | Meaning |
 |---|---|
 | `FolderPath` | The full path (`Path` + `Name`), whether or not it was created |
-| `Msg` | Status: created, already exists, waiting for Create, or an error |
+| `Message` | Status: created, already exists, waiting for Create, or an error |
 
 **Good to know**
 - With `Create = False` nothing is written - `FolderPath` still shows where it
@@ -152,8 +152,8 @@ True, so you can wire it up and preview the path safely first.
 - Missing parent folders are created automatically.
 - A leading slash on `Name` is stripped, so the folder always lands inside
   `Path` (not at the drive root).
-- If the folder already exists, it is left as-is and `Msg` says so.
-- Errors (bad path, no permission) appear in `Msg` and as a warning on the component.
+- If the folder already exists, it is left as-is and `Message` says so.
+- Errors (bad path, no permission) appear in `Message` and as a warning on the component.
 
 ---
 
@@ -174,7 +174,7 @@ wire it up first and check the folder before triggering.
 | Output | Meaning |
 |---|---|
 | `Deleted` | Names of the files deleted (and any that failed, with the reason) |
-| `Msg` | Summary of what happened |
+| `Message` | Summary of what happened |
 
 **Good to know**
 - **Deletion is permanent.** There is no undo and nothing goes to the Recycle

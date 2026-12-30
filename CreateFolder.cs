@@ -19,7 +19,7 @@ public class Script_Instance : GH_ScriptInstance
 		string Name,
 		bool Create,
 		ref object FolderPath,
-		ref object Msg)
+		ref object Message)
     {
         // 1. Set Component Metadata + pin tooltips (kept up to date)
         bool newComponent = this.Component != null && this.Component.Message != "CreateFolder v0.0.1";
@@ -39,28 +39,28 @@ public class Script_Instance : GH_ScriptInstance
                 "Set True to actually create the folder. False = preview the path only, nothing is written. Item access.");
             SetTip(this.Component.Params.Output, 0, "FolderPath",
                 "The full path (Path + Name), whether or not it was created.");
-            SetTip(this.Component.Params.Output, 1, "Msg",
+            SetTip(this.Component.Params.Output, 1, "Message",
                 "Status: created, already exists, waiting for Create, or an error.");
         }
 
         // 2. Initialize defaults
         FolderPath = null;
-        Msg = "";
+        Message = "";
 
         try
         {
             // 3. Input validation
             if (string.IsNullOrWhiteSpace(Path))
             {
-                Msg = "Please provide a valid base path.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
+                Message = "Please provide a valid base path.";
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Message);
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(Name))
             {
-                Msg = "Please provide a folder name.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
+                Message = "Please provide a folder name.";
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Message);
                 return;
             }
 
@@ -74,8 +74,8 @@ public class Script_Instance : GH_ScriptInstance
             // works; anything else illegal is left to the try/catch below.
             if (cleanName.IndexOfAny(System.IO.Path.GetInvalidPathChars()) >= 0)
             {
-                Msg = "Folder name contains invalid characters.";
-                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Msg);
+                Message = "Folder name contains invalid characters.";
+                this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, (string)Message);
                 return;
             }
 
@@ -85,7 +85,7 @@ public class Script_Instance : GH_ScriptInstance
 
             if (!Create)
             {
-                Msg = "Set 'Create' = True to make the folder.";
+                Message = "Set 'Create' = True to make the folder.";
                 return;
             }
 
@@ -93,17 +93,17 @@ public class Script_Instance : GH_ScriptInstance
             if (!Directory.Exists(target))
             {
                 Directory.CreateDirectory(target);
-                Msg = "Folder created: " + target;
+                Message = "Folder created: " + target;
             }
             else
             {
-                Msg = "Folder already exists: " + target;
+                Message = "Folder already exists: " + target;
             }
         }
         catch (Exception ex)
         {
             // Show the error on the output pin AND as a red balloon
-            Msg = "Error: " + ex.Message;
+            Message = "Error: " + ex.Message;
             this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Folder creation error: " + ex.Message);
         }
     }

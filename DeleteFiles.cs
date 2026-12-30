@@ -20,7 +20,7 @@ public class Script_Instance : GH_ScriptInstance
 		string FileExtension,
 		bool Button,
 		ref object Deleted,
-		ref object Msg)
+		ref object Message)
     {
         // 1. Set Component Metadata + pin tooltips (kept up to date)
         bool newComponent = this.Component != null && this.Component.Message != "DeleteFiles v0.0.1";
@@ -40,7 +40,7 @@ public class Script_Instance : GH_ScriptInstance
                 "Set True (a button) to delete NOW. Deletion is PERMANENT - no Recycle Bin. Item access.");
             SetTip(this.Component.Params.Output, 0, "Deleted",
                 "Names of the files that were deleted (and any that failed, marked with their error).");
-            SetTip(this.Component.Params.Output, 1, "Msg",
+            SetTip(this.Component.Params.Output, 1, "Message",
                 "Message about the last run: how many files were deleted, or why none were.");
         }
 
@@ -53,7 +53,7 @@ public class Script_Instance : GH_ScriptInstance
             // 3. Safety checks
             if (!Button)
             {
-                Msg = "Toggle Button to True to delete files.";
+                Message = "Toggle Button to True to delete files.";
                 Deleted = deletedList;
                 return;
             }
@@ -62,7 +62,7 @@ public class Script_Instance : GH_ScriptInstance
             {
                 message = "Folder not found: " + FolderPath;
                 this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, message);
-                Msg = message;
+                Message = message;
                 Deleted = deletedList;
                 return;
             }
@@ -71,7 +71,7 @@ public class Script_Instance : GH_ScriptInstance
             {
                 message = "No file extension provided (e.g. '.txt' or '.bak').";
                 this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, message);
-                Msg = message;
+                Message = message;
                 Deleted = deletedList;
                 return;
             }
@@ -136,7 +136,7 @@ public class Script_Instance : GH_ScriptInstance
 
         // 6. Final Assignment to Output Pins
         Deleted = deletedList;
-        Msg = message;
+        Message = message;
     }
 
     // Sets the name, nickname and hover tooltip of one input/output pin,
