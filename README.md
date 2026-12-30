@@ -98,7 +98,7 @@ exact intersections.
 |---|---|
 | `Grid` | Points, tree `{row}`, items in column order. **null** where a row and column don't meet |
 | `RowCurves` | Row-direction curves, sorted across the grid |
-| `ColCurves` | Column-direction curves, sorted across the grid |
+| `ColumnCurves` | Column-direction curves, sorted across the grid |
 | `NodeType` | Same tree as `Grid`: `0` exact, `1` gap closed within tolerance, `-1` no node |
 
 The message shows `rows x cols`, plus how many nodes were near misses and how many are missing.

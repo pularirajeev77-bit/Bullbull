@@ -28,7 +28,7 @@
               order. null where a row and column curve do not meet, so every
               branch has the same length and columns stay aligned.
   RowCurves   The row-direction curves, sorted across the grid.
-  ColCurves   The column-direction curves, sorted across the grid.
+  ColumnCurves   The column-direction curves, sorted across the grid.
   NodeType    Tree matching Grid: 0 = exact intersection, 1 = within tolerance
               (gap closed), -1 = no node.
 */
@@ -49,7 +49,7 @@ public class Script_Instance : GH_ScriptInstance
 		bool SwapDirections,
 		ref object Grid,
 		ref object RowCurves,
-		ref object ColCurves,
+		ref object ColumnCurves,
 		ref object NodeType)
     {
         SetMetadata();
@@ -117,7 +117,7 @@ public class Script_Instance : GH_ScriptInstance
 
         Grid = grid;
         RowCurves = rows;
-        ColCurves = cols;
+        ColumnCurves = cols;
         NodeType = types;
 
         Component.Message = rows.Count + " x " + cols.Count +
@@ -254,7 +254,7 @@ public class Script_Instance : GH_ScriptInstance
         var outs = Component.Params.Output;
         SetTip(outs, "Grid", "Point grid: branch {row}, items in column order. null where curves do not meet.");
         SetTip(outs, "RowCurves", "Row-direction curves, sorted across the grid.");
-        SetTip(outs, "ColCurves", "Column-direction curves, sorted across the grid.");
+        SetTip(outs, "ColumnCurves", "Column-direction curves, sorted across the grid.");
         SetTip(outs, "NodeType", "Per node: 0 = exact, 1 = gap closed within tolerance, -1 = no node.");
     }
 
