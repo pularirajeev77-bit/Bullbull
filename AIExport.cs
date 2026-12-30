@@ -124,11 +124,9 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     // ---- pin tooltips (set once, matched by the pin Name = script variable) ----
-    private bool _tipsSet;
     private void SetPinTips()
     {
-        if (_tipsSet) return;
-        _tipsSet = true;
+        if (Component == null || !PinsChanged()) return;
         TipPin(Component.Params.Input, "Geometries", "Geometry and annotations (curves, Breps, meshes, hatches, text, dimensions...). Tree: each branch becomes one .ai file.");
         TipPin(Component.Params.Input, "Colors", "Optional colors per object inside a branch (item i -> color i, the last color repeats). Overrides the Rhino object/layer colors.");
         TipPin(Component.Params.Input, "FilePath", "Output folder. A file path is accepted and its folder used. Empty = folder of the saved Rhino file.");
@@ -629,5 +627,31 @@ public class Script_Instance : GH_ScriptInstance
         // DrawColor resolves object, layer, material and parent (block) color sources
         Color c = obj.Attributes.DrawColor(doc);
         return c.IsEmpty ? Color.Black : c;
+    }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
     }
 }
