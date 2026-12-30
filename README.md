@@ -1,12 +1,8 @@
-# Bullbull - `point` branch
+# Bullbull - Point
 
 C# script components for **Rhino 8 Grasshopper**: point tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) (text tools) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve tools) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (general utilities) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -21,20 +17,20 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [CullDupPt](#cullduppt) | `CullDuplicatePoints.cs` | Removes duplicate points within a tolerance |
-| [FarPts](#farpts) | `FarthestPair.cs` | Finds the two points that are farthest apart |
-| [ClosePts](#closepts) | `ClosestPair.cs` | Finds the two points that are closest together |
-| [SideSort](#sidesort) | `SideSorter.cs` | Sorts points into left and right of a curve |
-| [PtOnCrv](#ptoncrv) | `PointOnCurve.cs` | Tests which points lie on curves, per branch |
-| [RadSort](#radsort) | `RadialSort.cs` | Sorts points counter-clockwise around a plane |
-| [WeightSort](#weightsort) | `WeightedSort.cs` | Sorts points by a weighted key of X, Y, Z |
-| [UVSort](#uvsort) | `SurfaceUVSort.cs` | Sorts points row by row by their UV on a surface |
+| [CullDuplicatePoints](#cullduplicatepoints) | `CullDuplicatePoints.cs` | Removes duplicate points within a tolerance |
+| [FarthestPair](#farthestpair) | `FarthestPair.cs` | Finds the two points that are farthest apart |
+| [ClosestPair](#closestpair) | `ClosestPair.cs` | Finds the two points that are closest together |
+| [SideSorter](#sidesorter) | `SideSorter.cs` | Sorts points into left and right of a curve |
+| [PointOnCurve](#pointoncurve) | `PointOnCurve.cs` | Tests which points lie on curves, per branch |
+| [RadialSort](#radialsort) | `RadialSort.cs` | Sorts points counter-clockwise around a plane |
+| [WeightedSort](#weightedsort) | `WeightedSort.cs` | Sorts points by a weighted key of X, Y, Z |
+| [SurfaceUVSort](#surfaceuvsort) | `SurfaceUVSort.cs` | Sorts points row by row by their UV on a surface |
 
 ---
 
-## CullDupPt
+## CullDuplicatePoints
 
-**File:** `CullDuplicatePoints.cs`
+**File:** `CullDuplicatePoints.cs` &middot; v0.0.1
 
 Removes **duplicate points** from a list. Two points closer together than
 `Tolerance` are treated as the same, and only the first is kept.
@@ -59,9 +55,9 @@ Removes **duplicate points** from a list. Two points closer together than
 
 ---
 
-## FarPts
+## FarthestPair
 
-**File:** `FarthestPair.cs`
+**File:** `FarthestPair.cs` &middot; v0.0.1
 
 Finds the **two points that are farthest apart** in a list, and the distance
 between them - useful for the overall span or bounding size of a point set.
@@ -83,9 +79,9 @@ between them - useful for the overall span or bounding size of a point set.
 
 ---
 
-## ClosePts
+## ClosestPair
 
-**File:** `ClosestPair.cs`
+**File:** `ClosestPair.cs` &middot; v0.0.1
 
 Finds the **two points that are closest together** in a list, and the distance
 between them - useful for spotting the tightest spacing or near-collisions.
@@ -107,9 +103,9 @@ between them - useful for spotting the tightest spacing or near-collisions.
 
 ---
 
-## SideSort
+## SideSorter
 
-**File:** `SideSorter.cs`
+**File:** `SideSorter.cs` &middot; v0.0.1
 
 Splits a set of points into those on the **left** and **right** of a curve.
 Each point is judged against the nearest spot on the curve, using a plane's
@@ -137,9 +133,9 @@ normal to define which way is up.
 
 ---
 
-## PtOnCrv
+## PointOnCurve
 
-**File:** `PointOnCurve.cs`
+**File:** `PointOnCurve.cs` &middot; v0.0.1
 
 For each **branch of curves**, tests which of the points lie **on** a curve
 (within a tolerance). Handy for filtering points that sit on given edges.
@@ -165,9 +161,9 @@ For each **branch of curves**, tests which of the points lie **on** a curve
 
 ---
 
-## RadSort
+## RadialSort
 
-**File:** `RadialSort.cs`
+**File:** `RadialSort.cs` &middot; v0.0.1
 
 Sorts a list of points **counter-clockwise by angle** around a plane - useful
 for ordering scattered points into a clean loop or fan.
@@ -190,21 +186,21 @@ for ordering scattered points into a clean loop or fan.
 
 ---
 
-## WeightSort
+## WeightedSort
 
-**File:** `WeightedSort.cs`
+**File:** `WeightedSort.cs` &middot; v0.0.1
 
 Sorts points by a single **weighted key** built from their coordinates, so you
 can bias the order toward one axis.
 
-Key = `X_Mult * X^2 + Y_Mult * Y^2 + Z_Mult * Z^2`
+Key = `XMult * X^2 + YMult * Y^2 + ZMult * Z^2`
 
 | Input | Access | Meaning |
 |---|---|---|
 | `Points` | list | The points to sort |
-| `X_Mult` | item | Weight on X (used as `X_Mult * X^2`) |
-| `Y_Mult` | item | Weight on Y (used as `Y_Mult * Y^2`) |
-| `Z_Mult` | item | Weight on Z (used as `Z_Mult * Z^2`) |
+| `XMult` | item | Weight on X (used as `XMult * X^2`) |
+| `YMult` | item | Weight on Y (used as `YMult * Y^2`) |
+| `ZMult` | item | Weight on Z (used as `ZMult * Z^2`) |
 
 | Output | Meaning |
 |---|---|
@@ -222,9 +218,9 @@ Key = `X_Mult * X^2 + Y_Mult * Y^2 + Z_Mult * Z^2`
 
 ---
 
-## UVSort
+## SurfaceUVSort
 
-**File:** `SurfaceUVSort.cs`
+**File:** `SurfaceUVSort.cs` &middot; v0.0.1
 
 Sorts points **row by row using their UV position on a surface** - the natural
 order for panel nodes, grid points or fixings on a curved facade. Points whose

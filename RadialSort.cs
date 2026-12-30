@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.04
-  Component: Radial Sort CCW
+  Version: 0.0.1  (2025-11-04)
+  Component: RadialSort
   Purpose: Sort a list of points by angle around a plane, counter-clockwise.
 */
 
@@ -23,18 +23,18 @@ public class Script_Instance : GH_ScriptInstance
   private void RunScript(List<Point3d> Pts, Plane Pln, ref object SortedPts)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Radial Sort CCW";
+    bool newComponent = this.Component != null && this.Component.Name != "RadialSort";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Radial Sort CCW";
-      if (newComponent) this.Component.NickName = "RadSort";
-      this.Component.Message = "Radial Sort CCW v2.0";
+      this.Component.Name = "RadialSort";
+      if (newComponent) this.Component.NickName = "RadialSort";
+      this.Component.Message = "RadialSort v0.0.1";
       this.Component.Description = "Sorts points by angle around a plane, counter-clockwise.";
 
       SetTip(this.Component.Params.Input, 0, "Pts",
-        "Points to sort by angle around the plane.");
+        "Points to sort by angle around the plane. List access.");
       SetTip(this.Component.Params.Input, 1, "Pln",
-        "Plane to sort around. Its origin is the centre, its X axis is angle 0, and its normal sets the CCW direction. Invalid = World XY.");
+        "Plane to sort around. Its origin is the centre, its X axis is angle 0, and its normal sets the CCW direction. Invalid = World XY. Item access.");
       SetTip(this.Component.Params.Output, 0, "SortedPts",
         "The points ordered counter-clockwise, starting from the plane's X axis.");
     }

@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.03
-  Component: Side Sorter
+  Version: 0.0.1  (2025-11-03)
+  Component: SideSorter
   Purpose: Separate points into "Left" and "Right" sides of a curve.
 */
 
@@ -30,20 +30,20 @@ public class Script_Instance : GH_ScriptInstance
 		ref object RightIdx)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Side Sorter";
+    bool newComponent = this.Component != null && this.Component.Name != "SideSorter";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Side Sorter";
-      if (newComponent) this.Component.NickName = "SideSort";
-      this.Component.Message = "Side Sorter v2.0";
+      this.Component.Name = "SideSorter";
+      if (newComponent) this.Component.NickName = "SideSorter";
+      this.Component.Message = "SideSorter v0.0.1";
       this.Component.Description = "Sorts points into Left and Right of a curve, judged in a plane.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "Points to sort into left and right of the curve.");
+        "Points to sort into left and right of the curve. List access.");
       SetTip(this.Component.Params.Input, 1, "Crv",
-        "The dividing curve. 'Left'/'Right' follow the curve's direction.");
+        "The dividing curve. 'Left'/'Right' follow the curve's direction. Item access.");
       SetTip(this.Component.Params.Input, 2, "Pln",
-        "Plane whose normal defines 'up' for the left/right test. Invalid = World XY.");
+        "Plane whose normal defines 'up' for the left/right test. Invalid = World XY. Item access.");
       SetTip(this.Component.Params.Output, 0, "LeftPts",
         "Points on the left of the curve.");
       SetTip(this.Component.Params.Output, 1, "RightPts",

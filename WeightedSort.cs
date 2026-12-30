@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.03
-  Component: Weighted Sort
+  Version: 0.0.1  (2025-11-03)
+  Component: WeightedSort
   Purpose: Sort points by a weighted key built from their X, Y, Z.
 */
 
@@ -22,30 +22,30 @@ public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(
 		List<Point3d> Points,
-		double X_Mult,
-		double Y_Mult,
-		double Z_Mult,
+		double XMult,
+		double YMult,
+		double ZMult,
 		ref object SortedPts,
 		ref object Indices,
 		ref object Keys)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Weighted Sort";
+    bool newComponent = this.Component != null && this.Component.Name != "WeightedSort";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Weighted Sort";
-      if (newComponent) this.Component.NickName = "WeightSort";
-      this.Component.Message = "Weighted Sort v2.0";
-      this.Component.Description = "Sorts points by a weighted key: X_Mult*X^2 + Y_Mult*Y^2 + Z_Mult*Z^2.";
+      this.Component.Name = "WeightedSort";
+      if (newComponent) this.Component.NickName = "WeightedSort";
+      this.Component.Message = "WeightedSort v0.0.1";
+      this.Component.Description = "Sorts points by a weighted key: XMult*X^2 + YMult*Y^2 + ZMult*Z^2.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "Points to sort by the weighted X, Y, Z key.");
-      SetTip(this.Component.Params.Input, 1, "X_Mult",
-        "Weight on X. The key uses X_Mult * X squared (X's sign is lost).");
-      SetTip(this.Component.Params.Input, 2, "Y_Mult",
-        "Weight on Y. The key uses Y_Mult * Y squared.");
-      SetTip(this.Component.Params.Input, 3, "Z_Mult",
-        "Weight on Z. The key uses Z_Mult * Z squared.");
+        "Points to sort by the weighted X, Y, Z key. List access.");
+      SetTip(this.Component.Params.Input, 1, "XMult",
+        "Weight on X. The key uses XMult * X squared (X's sign is lost). Item access.");
+      SetTip(this.Component.Params.Input, 2, "YMult",
+        "Weight on Y. The key uses YMult * Y squared. Item access.");
+      SetTip(this.Component.Params.Input, 3, "ZMult",
+        "Weight on Z. The key uses ZMult * Z squared. Item access.");
       SetTip(this.Component.Params.Output, 0, "SortedPts",
         "The points ordered by their key, smallest first.");
       SetTip(this.Component.Params.Output, 1, "Indices",
@@ -71,11 +71,11 @@ public class Script_Instance : GH_ScriptInstance
     {
       Point3d pt = Points[i];
 
-      double u = pt.X * X_Mult;
-      double v = pt.Y * Y_Mult;
-      double w = pt.Z * Z_Mult;
+      double u = pt.X * XMult;
+      double v = pt.Y * YMult;
+      double w = pt.Z * ZMult;
 
-      // Sort key: X_Mult*X^2 + Y_Mult*Y^2 + Z_Mult*Z^2. Note each term is
+      // Sort key: XMult*X^2 + YMult*Y^2 + ZMult*Z^2. Note each term is
       // squared, so a coordinate's SIGN does not affect the key (x = -5 and
       // x = 5 weigh the same). For a plain signed sort along an axis, this is
       // not what you want - use a Sort with a value from a dot product instead.

@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.03
-  Component: Farthest Pair
+  Version: 0.0.1  (2025-11-03)
+  Component: FarthestPair
   Purpose: Find the two points in a list that are farthest apart.
 */
 
@@ -27,16 +27,16 @@ public class Script_Instance : GH_ScriptInstance
 		ref object MaxDist)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Farthest Pair";
+    bool newComponent = this.Component != null && this.Component.Name != "FarthestPair";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Farthest Pair";
-      if (newComponent) this.Component.NickName = "FarPts";
-      this.Component.Message = "Farthest Pair v2.0";
+      this.Component.Name = "FarthestPair";
+      if (newComponent) this.Component.NickName = "FarthestPair";
+      this.Component.Message = "FarthestPair v0.0.1";
       this.Component.Description = "Finds the two points in a list that are farthest apart.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "The points to search (need at least 2).");
+        "The points to search (need at least 2). List access.");
       SetTip(this.Component.Params.Output, 0, "PtA",
         "One end of the farthest pair.");
       SetTip(this.Component.Params.Output, 1, "PtB",

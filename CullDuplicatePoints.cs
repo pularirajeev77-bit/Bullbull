@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.03
-  Component: Cull Duplicate Points
+  Version: 0.0.1  (2025-11-03)
+  Component: CullDuplicatePoints
   Purpose: Remove duplicate points from a list, within a distance tolerance.
 */
 
@@ -23,18 +23,18 @@ public class Script_Instance : GH_ScriptInstance
   private void RunScript(List<Point3d> Points, double Tolerance, ref object UniquePts)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Cull Duplicate Points";
+    bool newComponent = this.Component != null && this.Component.Name != "CullDuplicatePoints";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Cull Duplicate Points";
-      if (newComponent) this.Component.NickName = "CullDupPt";
-      this.Component.Message = "Cull Duplicate Points";
+      this.Component.Name = "CullDuplicatePoints";
+      if (newComponent) this.Component.NickName = "CullDuplicatePoints";
+      this.Component.Message = "CullDuplicatePoints v0.0.1";
       this.Component.Description = "Removes duplicate points from a list, within a distance tolerance.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "The points to de-duplicate (list).");
+        "The points to de-duplicate (list). List access.");
       SetTip(this.Component.Params.Input, 1, "Tolerance",
-        "Two points closer than this are treated as the same. 0 or less uses the model tolerance.");
+        "Two points closer than this are treated as the same. 0 or less uses the model tolerance. Item access.");
       SetTip(this.Component.Params.Output, 0, "UniquePts",
         "The points with duplicates removed, first occurrence of each kept.");
     }

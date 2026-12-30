@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.23 (v2.3)
-  Component: Point On Curve
+  Version: 0.0.1  (2025-11-23)
+  Component: PointOnCurve
   Purpose: For each branch, tell which CURVES have a point on them (tree-safe).
 
   Pairing curve branches with point branches:
@@ -41,20 +41,20 @@ public class Script_Instance : GH_ScriptInstance
 		ref object OffIdx)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Message != "Point On Curve v2.3";
+    bool newComponent = this.Component != null && this.Component.Message != "PointOnCurve v0.0.1";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Point On Curve";
-      if (newComponent) this.Component.NickName = "PtOnCrv";
-      this.Component.Message = "Point On Curve v2.3";
+      this.Component.Name = "PointOnCurve";
+      if (newComponent) this.Component.NickName = "PointOnCurve";
+      this.Component.Message = "PointOnCurve v0.0.1";
       this.Component.Description = "For each branch, tells which curves have one of the branch's points on them, within a tolerance.";
 
       SetTip(this.Component.Params.Input, 0, "Crv",
-        "Curves to test (tree). Each branch is tested separately.");
+        "Curves to test (tree). Each branch is tested separately. Tree access.");
       SetTip(this.Component.Params.Input, 1, "Pts",
-        "Points (tree). Paired with Crv by matching path, else by branch order. One branch only = used for every curve branch.");
+        "Points (tree). Paired with Crv by matching path, else by branch order. One branch only = used for every curve branch. Tree access.");
       SetTip(this.Component.Params.Input, 2, "Tol",
-        "A point counts as on the curve if it is within this distance. 0 or less uses the model tolerance.");
+        "A point counts as on the curve if it is within this distance. 0 or less uses the model tolerance. Item access.");
       SetTip(this.Component.Params.Output, 0, "OnCrv",
         "Per branch: True/False for each curve - does any point lie on it?");
       SetTip(this.Component.Params.Output, 1, "OnIdx",

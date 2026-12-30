@@ -1,8 +1,8 @@
 /*
   Author: Rajeev Pulari + Gemini
   Rhino 8 | Grasshopper C#
-  Version: 2025.11.03
-  Component: Closest Pair
+  Version: 0.0.1  (2025-11-03)
+  Component: ClosestPair
   Purpose: Find the two points in a list that are closest together.
 */
 
@@ -27,16 +27,16 @@ public class Script_Instance : GH_ScriptInstance
 		ref object MinDist)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
-    bool newComponent = this.Component != null && this.Component.Name != "Closest Pair";
+    bool newComponent = this.Component != null && this.Component.Name != "ClosestPair";
     if (this.Component != null && (PinsChanged() | newComponent))
     {
-      this.Component.Name = "Closest Pair";
-      if (newComponent) this.Component.NickName = "ClosePts";
-      this.Component.Message = "Closest Pair v2.0";
+      this.Component.Name = "ClosestPair";
+      if (newComponent) this.Component.NickName = "ClosestPair";
+      this.Component.Message = "ClosestPair v0.0.1";
       this.Component.Description = "Finds the two points in a list that are closest together.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "The points to search (need at least 2).");
+        "The points to search (need at least 2). List access.");
       SetTip(this.Component.Params.Output, 0, "PtA",
         "One of the two closest points.");
       SetTip(this.Component.Params.Output, 1, "PtB",

@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Surface Point UV Sorter
-  NickName    : UVSort
-  Message     : UV Sort v2.1
+  Component   : SurfaceUVSort
+  NickName    : SurfaceUVSort
+  Message     : SurfaceUVSort v0.0.1
   Description : Sorts points by their UV parameters on a surface - row by row.
                 Points whose primary parameter lies within Tolerance form one row;
                 rows are sorted along the primary axis, points inside a row along
@@ -44,20 +44,20 @@ public class Script_Instance : GH_ScriptInstance
         ref object OriginalIndices)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Surface Point UV Sorter";
+        bool newComponent = Component != null && Component.Name != "SurfaceUVSort";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name        = "Surface Point UV Sorter";
-            if (newComponent) Component.NickName    = "UVSort";
-            Component.Message     = "UV Sort v2.1";
+            Component.Name        = "SurfaceUVSort";
+            if (newComponent) Component.NickName    = "SurfaceUVSort";
+            Component.Message     = "SurfaceUVSort v0.0.1";
             Component.Description = "Sorts points by their UV parameters on a surface, row by row. "
                                   + "Toggle the primary axis between U and V. Returns original indices.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Points", "Points to sort (on or near the surface). List access.");
-            SetTip(pi, "Surface", "Surface whose UV directions set the order of the points.");
-            SetTip(pi, "SortUFirst", "True = rows by U (then V inside a row). False = rows by V (then U).");
-            SetTip(pi, "Tolerance", "Points whose primary parameter differs by less than this form one row. Surface parameter units. 0 = 0.001.");
+            SetTip(pi, "Surface", "Surface whose UV directions set the order of the points. Item access.");
+            SetTip(pi, "SortUFirst", "True = rows by U (then V inside a row). False = rows by V (then U). Item access.");
+            SetTip(pi, "Tolerance", "Points whose primary parameter differs by less than this form one row. Surface parameter units. 0 = 0.001. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "SortedPoints", "The points in sorted order, row by row.");
             SetTip(po, "UVParams", "(u, v) of each sorted point on the surface.");
@@ -122,7 +122,7 @@ public class Script_Instance : GH_ScriptInstance
         SortedPoints    = sortedPts;
         UVParams        = sortedUVs;
         OriginalIndices = sortedIdx;
-        Component.Message = "UV Sort v2.1 | " + rows.Count + " rows";
+        Component.Message = "SurfaceUVSort v0.0.1 | " + rows.Count + " rows";
     }
 
     // <Custom additional code>
