@@ -1,7 +1,7 @@
 /*
-  Component : Grid In Boundary List  (nickname: GridBoundList)
+  Component : GridInBoundary
   Author    : Rajeev Pulari
-  Version   : 2.1  (2026-10-05)
+  Version   : 0.0.1  (2026-10-05)
   Platform  : Rhino 8 | Grasshopper C# Script
 
   Purpose
@@ -29,8 +29,8 @@
   (the V side), V lines along the perpendicular of VDirection. The spacing list
   repeats outward from StartPoint in both directions.
 
-  v2.1 changes
-  ------------
+  Changes
+  -------
   - StartPoint off the boundary's plane put the grid in a parallel plane: the
     lines never crossed the boundary and whole untrimmed lines were output.
     StartPoint is now projected onto the boundary plane.
@@ -247,19 +247,19 @@ public class Script_Instance : GH_ScriptInstance
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "Grid In Boundary List";
-        Component.NickName = "GridBoundList";
+        Component.Name = "GridInBoundary";
+        Component.NickName = "GridInBoundary";
         Component.Description =
             "U/V grid of lines inside a closed planar boundary, with repeating spacing lists, " +
-            "custom directions and a start point. Outputs U lines, V lines and grid nodes. Rajeev Pulari, v2.1.";
+            "custom directions and a start point. Outputs U lines, V lines and grid nodes. Rajeev Pulari, v0.0.1.";
 
         var ins = Component.Params.Input;
-        SetTip(ins, "Boundary", "Closed planar curve the grid is trimmed to.");
-        SetTip(ins, "USpacing", "Spacing between U lines (list, repeats). All values > 0.");
-        SetTip(ins, "VSpacing", "Spacing between V lines (list, repeats). All values > 0.");
-        SetTip(ins, "UDirection", "Direction the U lines run (projected into the boundary plane).");
-        SetTip(ins, "VDirection", "Direction the V lines run. Empty = perpendicular to UDirection.");
-        SetTip(ins, "StartPoint", "Grid origin - one U and one V line pass through it (projected onto the boundary plane).");
+        SetTip(ins, "Boundary", "Closed planar curve the grid is trimmed to. Item access.");
+        SetTip(ins, "USpacing", "Spacing between U lines (list, repeats). All values > 0. List access.");
+        SetTip(ins, "VSpacing", "Spacing between V lines (list, repeats). All values > 0. List access.");
+        SetTip(ins, "UDirection", "Direction the U lines run (projected into the boundary plane). Item access.");
+        SetTip(ins, "VDirection", "Direction the V lines run. Empty = perpendicular to UDirection. Item access.");
+        SetTip(ins, "StartPoint", "Grid origin - one U and one V line pass through it (projected onto the boundary plane). Item access.");
 
         var outs = Component.Params.Output;
         SetTip(outs, "UCurves", "U lines trimmed to the boundary, in order across the grid.");

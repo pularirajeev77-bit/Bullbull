@@ -1,23 +1,8 @@
-# Bullbull - `grid` branch
+# Bullbull - Grid
 
 C# script components for **Rhino 8 Grasshopper**: grid tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) &middot;
-[`intersect`](https://github.com/pularirajeev77-bit/Bullbull/tree/intersect) &middot;
-[`shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/shape) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -30,14 +15,14 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [GridBoundList](#gridboundlist) | `GridInBoundary.cs` | U/V grid of lines inside a closed boundary, with repeating spacing lists, plus grid nodes |
-| [CrvIntGrid](#crvintgrid) | `CurveIntersectGrid.cs` | Intersects curves in two directions into an ordered point grid (like PanelingTools ptIntersect), with a gap tolerance |
+| [GridInBoundary](#gridinboundary) | `GridInBoundary.cs` | U/V grid of lines inside a closed boundary, with repeating spacing lists, plus grid nodes |
+| [CurveIntersectGrid](#curveintersectgrid) | `CurveIntersectGrid.cs` | Intersects curves in two directions into an ordered point grid (like PanelingTools ptIntersect), with a gap tolerance |
 
 ---
 
-## GridBoundList
+## GridInBoundary
 
-**File:** `GridInBoundary.cs` &middot; Component name: *Grid In Boundary List* &middot; v2.1
+**File:** `GridInBoundary.cs` &middot; v0.0.1
 
 Builds a **U/V grid of lines inside a closed planar boundary**. Each direction has its own
 **repeating list of spacings**, measured outward from a start point, and its own direction -
@@ -72,7 +57,7 @@ directions (the negative side uses the same sequence mirrored).
 - Lines running exactly along a straight boundary edge are kept (they are on the boundary).
 - More than 5000 lines in one direction is capped with a warning (spacing too small).
 
-**v2.1 fixes**
+**Fixes**
 - **Off-plane start point:** the grid was built in a parallel plane, never crossed the boundary,
   and whole untrimmed lines came out. The start point is now projected onto the boundary plane.
 - **Tilted directions:** a direction with a Z (out-of-plane) part tilted the grid; directions are
@@ -90,9 +75,9 @@ directions (the negative side uses the same sequence mirrored).
 
 ---
 
-## CrvIntGrid
+## CurveIntersectGrid
 
-**File:** `CurveIntersectGrid.cs` &middot; Component name: *Curve Intersect Grid* &middot; v1.0
+**File:** `CurveIntersectGrid.cs` &middot; v0.0.1
 
 Works like PanelingTools **ptIntersect**: give it curves running in **two directions**, get an
 **ordered point grid** back - one branch per row, items in column order - ready for paneling
@@ -136,4 +121,4 @@ The message shows `rows x cols`, plus how many nodes were near misses and how ma
   split them yourself and merge them in order if needed.
 - Not compiled here (no Rhino) - test in Grasshopper.
 
-**Use with GridBoundList:** merge its `UCurves` and `VCurves` into `Curves` to get the grid nodes as an ordered point tree.
+**Use with GridInBoundary:** merge its `UCurves` and `VCurves` into `Curves` to get the grid nodes as an ordered point tree.

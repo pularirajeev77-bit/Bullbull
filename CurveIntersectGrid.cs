@@ -1,7 +1,7 @@
 /*
-  Component : Curve Intersect Grid  (nickname: CrvIntGrid)
+  Component : CurveIntersectGrid
   Author    : Rajeev Pulari
-  Version   : 1.0  (2026-10-05)
+  Version   : 0.0.1  (2026-10-05)
   Platform  : Rhino 8 | Grasshopper C# Script
 
   Purpose
@@ -53,7 +53,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object NodeType)
     {
         SetMetadata();
-        Component.Message = "CrvIntGrid v1.0";
+        Component.Message = "CurveIntersectGrid v0.0.1";
 
         // ---- Inputs -------------------------------------------------------
         List<Curve> crvs = new List<Curve>();
@@ -240,16 +240,16 @@ public class Script_Instance : GH_ScriptInstance
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "Curve Intersect Grid";
-        Component.NickName = "CrvIntGrid";
+        Component.Name = "CurveIntersectGrid";
+        Component.NickName = "CurveIntersectGrid";
         Component.Description =
             "Intersects curves running in two directions into an ordered point grid (one branch per row), " +
-            "like PanelingTools ptIntersect - plus a Tolerance so near-miss curves still make nodes. Rajeev Pulari, v1.0.";
+            "like PanelingTools ptIntersect - plus a Tolerance so near-miss curves still make nodes. Rajeev Pulari, v0.0.1.";
 
         var ins = Component.Params.Input;
-        SetTip(ins, "Curves", "All grid curves, both directions (list). Split automatically by direction.");
-        SetTip(ins, "Tolerance", "Max gap that still counts as an intersection. 0 = model tolerance (exact only).");
-        SetTip(ins, "SwapDirections", "True = swap rows and columns.");
+        SetTip(ins, "Curves", "All grid curves, both directions (list). Split automatically by direction. List access.");
+        SetTip(ins, "Tolerance", "Max gap that still counts as an intersection. 0 = model tolerance (exact only). Item access.");
+        SetTip(ins, "SwapDirections", "True = swap rows and columns. Item access.");
 
         var outs = Component.Params.Output;
         SetTip(outs, "Grid", "Point grid: branch {row}, items in column order. null where curves do not meet.");
