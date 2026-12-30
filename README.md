@@ -1,24 +1,8 @@
-# Bullbull - `layout` branch
+# Bullbull - Layout
 
 C# script components for **Rhino 8 Grasshopper**: layout (page view) tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) &middot;
-[`intersect`](https://github.com/pularirajeev77-bit/Bullbull/tree/intersect) &middot;
-[`shape`](https://github.com/pularirajeev77-bit/Bullbull/tree/shape) &middot;
-[`grid`](https://github.com/pularirajeev77-bit/Bullbull/tree/grid) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -33,13 +17,13 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [LFT](#lft) | `LayoutFromTemplate.cs` | Creates new layouts (list or tree of names) from one or more template layouts - in this file or picked from another Rhino file |
+| [LayoutFromTemplate](#layoutfromtemplate) | `LayoutFromTemplate.cs` | Creates new layouts (list or tree of names) from one or more template layouts - in this file or picked from another Rhino file |
 
 ---
 
-## LFT
+## LayoutFromTemplate
 
-**File:** `LayoutFromTemplate.cs` &middot; Component name: *Layout From Template* &middot; v2.5
+**File:** `LayoutFromTemplate.cs` &middot; v0.0.1
 
 **Creates one new layout per name**, each a copy of a **template layout**: page size,
 detail views (position, view, scale, projection lock, display mode, layer) and all page-space
@@ -116,19 +100,19 @@ How it works:
 
 ### Changelog
 
-**v2.5** (2026-11-18)
+**v0.0.1** (2026-11-18)
 - **Fix - Run button froze and needed a second click.** The layouts were made inside the Grasshopper
   solution while the button was held, so Grasshopper never saw the release. `Run` now only queues the
   job; it runs on Rhino's Idle event once the mouse button is up, then the component refreshes to
   show the `Report` and its messages.
 
-**v2.4** (2026-10-29)
+**Earlier changes** (2026-10-29)
 - **Fix - names lost on copy.** Detail views only got the name as their *title*; they now get every
   attribute of the template detail (object Name, colour, user text ...).
 - Curves and other page objects from `TemplateFile` get their Name / user text back from the .3dm when
   ImportLayout dropped them.
 
-**v2.3** (2026-10-29)
+**Earlier changes** (2026-10-29)
 - **Fix - all names came from the first template.** When the pins kept an older access (`Template` = item),
   Grasshopper ran the script once per template and the first run made every name from template 1.
   All templates and names are now read straight from the inputs in a single run.
@@ -137,22 +121,22 @@ How it works:
   and the file is searched layout by layout.
 - `Report` shows which layout each template resolved to.
 
-**v2.2** (2026-10-29)
+**Earlier changes** (2026-10-29)
 - `Template` is a **list** and `Names` a **tree**: several templates to several names - item by item for
   a flat list, branch by branch for a tree, last template reused (see the pairing table).
 - Each template is imported once and all imported templates are removed after copying.
 - `Report` shows the template of every created layout; a remark when templates are left over.
 
-**v2.1** (2026-10-29)
+**Earlier changes** (2026-10-29)
 - From another file, the template layout is only **borrowed**: imported, copied, then deleted, so only the
   layouts in `Names` are added. Imported layers that end up empty are removed; any extra layout an import
   brings is removed straight away.
 - With `TemplateFile` set, a same-named layout in the current file is never used.
 - Nothing is imported when all names already exist; repeated names in `Names` are skipped.
 
-**v2.0** (2026-10-29)
+**Earlier changes** (2026-10-29)
 - New `TemplateFile` input; `Template` also accepts the layout number.
 - **Detail scale fix:** `SetScale(PageToModelRatio, ..., 1.0, ...)` passed the ratio as the *model* length
   (1:100 became 100:1). Each detail now copies the template detail's whole view.
 
-**v1.0** (2026-10-12) - first version.
+**Earlier** (2026-10-12) - first version.

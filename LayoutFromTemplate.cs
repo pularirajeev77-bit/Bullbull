@@ -2,9 +2,9 @@
 /*
   Author      : rajeev pulari / Claude
   Platform    : Rhino 8 | Grasshopper C#
-  Version     : 2.5  (2026-11-18)
-  Component   : Layout From Template
-  NickName    : LFT
+  Version     : 0.0.1  (2026-11-18)
+  Component   : LayoutFromTemplate
+  NickName    : LayoutFromTemplate
   Description : Creates new layouts by copying template layouts: page size, detail
                 views (position, view, scale, projection lock, display mode, layer)
                 and all page-space objects (title block, text, lines ...).
@@ -26,19 +26,18 @@
   Output:
     Report       : string - templates used, then created / skipped / failed per name
 
-  v2.5
+  Changes (2026-11-18)
     - Fix: the Run button froze and needed a second click. The layouts were made
       (ImportLayout commands, new pages) INSIDE the Grasshopper solution while the
       button was held, so Grasshopper never saw the release. Run now only queues the
       job; it runs on Rhino's Idle event once the mouse button is up, then the
       component refreshes to show the Report and its messages.
-  v2.4
+  Earlier changes (2026-10-29)
     - Fix: names were lost. Detail views now get ALL attributes of the template
       detail (object Name, colour, user text ...) - the name used to go only to the
       detail's title. Objects imported from TemplateFile get their Name and user
       text back from the .3dm itself when ImportLayout dropped them (matched by
       object type and position on the page).
-  v2.3
     - Fix: every name was made from the FIRST template. If the pins kept the
       access of an older version (Template = item), Grasshopper ran the script once
       per template and the first run made all names from template 1. All templates
@@ -47,13 +46,10 @@
       time. The imported layout's name is now checked; if it is not the requested
       one it is removed and the file is searched layout by layout (1, 2, 3 ...).
     - Report shows which layout each template resolved to.
-  v2.2
     - Template is a list and Names a tree: copy several templates to several names
       (pairing rules above). Each template is imported once; all are removed after.
-  v2.1
     - From TemplateFile the template is only borrowed (imported, copied, deleted with
       its page objects and imported layers left empty).
-  v2.0
     - TemplateFile input; layout numbers; details copied as a whole view (scale fix).
 */
 #endregion
@@ -411,7 +407,7 @@ public class Script_Instance : GH_ScriptInstance
     {
         report.AppendLine("Layouts created : " + made);
         if (made > 0) RhinoDoc.ActiveDoc?.Views.Redraw();
-        Component.Message = "Layout From Template v2.5 | " + made + " new";
+        Component.Message = "LayoutFromTemplate v0.0.1 | " + made + " new";
         _lastReport = report.ToString();
         Report = _lastReport;
     }
@@ -644,17 +640,17 @@ public class Script_Instance : GH_ScriptInstance
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "Layout From Template";
-        Component.NickName = "LFT";
-        Component.Message = "Layout From Template v2.5";
+        Component.Name = "LayoutFromTemplate";
+        Component.NickName = "LayoutFromTemplate";
+        Component.Message = "LayoutFromTemplate v0.0.1";
         Component.Description =
             "Creates new layouts (Names, list or tree) from one or more template layouts - from this file, or picked " +
-            "from another .3dm (TemplateFile), where templates are only borrowed and removed again. Rajeev Pulari, v2.5.";
+            "from another .3dm (TemplateFile), where templates are only borrowed and removed again. Rajeev Pulari, v0.0.1.";
 
-        SetTip(Component.Params.Input, "Run", "Button or toggle. One click creates the layouts - they are made as soon as the button is released; names that already exist are skipped (and nothing is imported), so re-running is safe.");
-        SetTip(Component.Params.Input, "Template", "Template layout(s) - names (case-insensitive) or numbers (1 = first layout). One template: all names use it. Several: template i -> name i (flat list) or -> branch i (tree); a shorter list reuses its last item. With TemplateFile: layouts of THAT file.");
+        SetTip(Component.Params.Input, "Run", "Button or toggle. One click creates the layouts - they are made as soon as the button is released; names that already exist are skipped (and nothing is imported), so re-running is safe. Item access.");
+        SetTip(Component.Params.Input, "Template", "Template layout(s) - names (case-insensitive) or numbers (1 = first layout). One template: all names use it. Several: template i -> name i (flat list) or -> branch i (tree); a shorter list reuses its last item. With TemplateFile: layouts of THAT file. List access.");
         SetTip(Component.Params.Input, "Names", "Names of the new layouts to create in this file - a list or a tree (tree access). Tree: branch i uses template i. Only these layouts are added; blank, repeated or existing names are skipped.");
-        SetTip(Component.Params.Input, "TemplateFile", "Optional. Full path of the .3dm file holding the template layouts. Each template is imported once, copied, then removed. Empty = use layouts of this file.");
+        SetTip(Component.Params.Input, "TemplateFile", "Optional. Full path of the .3dm file holding the template layouts. Each template is imported once, copied, then removed. Empty = use layouts of this file. Item access.");
         SetTip(Component.Params.Output, "Report", "Templates used, then created (with its template) / skipped / failed per name.");
     }
 
