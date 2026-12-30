@@ -105,7 +105,7 @@ Notch axis derivation (per joint, in priority order):
 		ref object SlottedCutters,
 		ref object SlottedAdd)
     {
-        // Set Component Metadata for Rhino 8 (once) and reset per-solve counters
+        // Set Component Metadata for Rhino 8 (kept up to date) and reset per-solve counters
         SetMetadata();
         Component.Message = "Free-Axis Notch Matrix";
         _jointCount = 0;
@@ -1194,7 +1194,6 @@ Notch axis derivation (per joint, in priority order):
     // METADATA / HELPERS
     // ==========================================================================
 
-    private bool _metaSet = false;
     private static readonly string[] InputNames = { "BaseBreps", "CutterBreps", "AddBreps" };
     private static readonly string[] HelperKeys = { "Name", "Color", "LayerIndex" };
 
@@ -1223,8 +1222,7 @@ Notch axis derivation (per joint, in priority order):
 
     private void SetMetadata()
     {
-        if (_metaSet) return;
-        _metaSet = true;
+        if (Component == null || !PinsChanged()) return;
 
         Component.Name = "Hybrid Interlock Notcher";
         Component.NickName = "Hybrid Interlock";
@@ -1265,4 +1263,30 @@ Notch axis derivation (per joint, in priority order):
     }
 
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
