@@ -180,7 +180,7 @@ public class Script_Instance : GH_ScriptInstance
         catch (Exception ex)
         {
             // Red balloon on the component, not only the output window
-            this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Error in PolyPlus: " + ex.Message);
+            this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Error in PolylinePlus: " + ex.Message);
         }
 
         // 4. Final Assignment
