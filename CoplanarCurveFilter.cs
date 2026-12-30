@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Coplanar Curve Filter
-  NickName    : CoplanarFilter
-  Message     : Coplanar Filter v2.1
+  Component   : CoplanarCurveFilter
+  NickName    : CoplanarCurveFilter
+  Message     : CoplanarCurveFilter v0.0.1
   Description : Sorts curves into the ones lying IN a reference plane (within a
                 distance tolerance) and the rest, with their original indices.
 
@@ -46,19 +46,19 @@ public class Script_Instance : GH_ScriptInstance
         ref object NonCoplanarIndices)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Coplanar Curve Filter";
+        bool newComponent = Component != null && Component.Name != "CoplanarCurveFilter";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name        = "Coplanar Curve Filter";
-            if (newComponent) Component.NickName    = "CoplanarFilter";
-            Component.Message     = "Coplanar Filter v2.1";
+            Component.Name        = "CoplanarCurveFilter";
+            if (newComponent) Component.NickName    = "CoplanarCurveFilter";
+            Component.Message     = "CoplanarCurveFilter v0.0.1";
             Component.Description = "Filters a list of curves against a reference plane. "
                                   + "Outputs coplanar and non-coplanar curves with their original indices.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Curves", "Curves to test. List access.");
-            SetTip(pi, "RefPlane", "Reference plane (infinite). Missing = World XY.");
-            SetTip(pi, "Tolerance", "Max distance from the plane. 0 = model tolerance.");
+            SetTip(pi, "RefPlane", "Reference plane (infinite). Missing = World XY. Item access.");
+            SetTip(pi, "Tolerance", "Max distance from the plane. 0 = model tolerance. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "CoplanarCurves", "Curves lying entirely in the plane.");
             SetTip(po, "NonCoplanarCurves", "Curves that do not lie in the reference plane.");
@@ -107,7 +107,7 @@ public class Script_Instance : GH_ScriptInstance
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
                 skipped + " null/invalid curve(s) skipped - they are in neither output.");
 
-        Component.Message = "Coplanar Filter v2.1 | " + coplanar.Count + " in / " + nonCoplanar.Count + " out";
+        Component.Message = "CoplanarCurveFilter v0.0.1 | " + coplanar.Count + " in / " + nonCoplanar.Count + " out";
 
         CoplanarCurves = coplanar;
         NonCoplanarCurves = nonCoplanar;

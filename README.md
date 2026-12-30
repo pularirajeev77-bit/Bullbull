@@ -1,21 +1,8 @@
-# Bullbull - `intersect` branch
+# Bullbull - Intersect
 
 C# script components for **Rhino 8 Grasshopper**: intersection tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -28,15 +15,15 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [CrvPlaneInt](#crvplaneint) | `CurvePlaneIntersect.cs` | Splits curves into those that hit a plane and those that don't, with indices |
-| [DirFilter](#dirfilter) | `CurveDirectionFilter.cs` | Splits curves by how well their direction matches a vector |
-| [CoplanarFilter](#coplanarfilter) | `CoplanarCurveFilter.cs` | Splits curves into those lying in a plane and the rest, with indices |
+| [CurvePlaneIntersect](#curveplaneintersect) | `CurvePlaneIntersect.cs` | Splits curves into those that hit a plane and those that don't, with indices |
+| [CurveDirectionFilter](#curvedirectionfilter) | `CurveDirectionFilter.cs` | Splits curves by how well their direction matches a vector |
+| [CoplanarCurveFilter](#coplanarcurvefilter) | `CoplanarCurveFilter.cs` | Splits curves into those lying in a plane and the rest, with indices |
 
 ---
 
-## CrvPlaneInt
+## CurvePlaneIntersect
 
-**File:** `CurvePlaneIntersect.cs` &middot; Component name: *Curve Plane Intersect*
+**File:** `CurvePlaneIntersect.cs` &middot; v0.0.1
 
 Sorts a list of curves into the ones that **cross, touch or lie in** a reference
 plane and the ones that are **entirely on one side** of it - e.g. find the
@@ -64,14 +51,14 @@ The component message shows `hits / misses`.
 - Messages show on the component (were `Print`, easy to miss). No open document no
   longer crashes the tolerance lookup.
 - Metadata and tooltips are set once. Renamed from *Curve Plane Intersection Filter* /
-  `CrvPlaneFilter` to *Curve Plane Intersect* / `CrvPlaneInt`.
+  `CrvPlaneFilter` to `CurvePlaneIntersect`.
 - Not compiled here (no Rhino) - test in Grasshopper.
 
 ---
 
-## DirFilter
+## CurveDirectionFilter
 
-**File:** `CurveDirectionFilter.cs` &middot; Component name: *Curve Direction Filter*
+**File:** `CurveDirectionFilter.cs` &middot; v0.0.1
 
 Sorts curves by how well their **overall direction** (start point -> end point)
 matches a **target vector**, within an angle tolerance - e.g. pick out the
@@ -107,13 +94,13 @@ The component message shows `in / out`.
 
 ---
 
-## CoplanarFilter
+## CoplanarCurveFilter
 
-**File:** `CoplanarCurveFilter.cs` &middot; Component name: *Coplanar Curve Filter*
+**File:** `CoplanarCurveFilter.cs` &middot; v0.0.1
 
 Sorts curves into the ones lying **in** a reference plane (every part within the
 distance tolerance) and the rest - e.g. pick the outlines on one floor level or
-one facade plane. Compare with [CrvPlaneInt](#crvplaneint), which also accepts
+one facade plane. Compare with [CurvePlaneIntersect](#curveplaneintersect), which also accepts
 curves that just **cross** the plane.
 
 | Input | Access | Meaning |

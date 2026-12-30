@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Curve Direction Filter
-  NickName    : DirFilter
-  Message     : Direction Filter v2.1
+  Component   : CurveDirectionFilter
+  NickName    : CurveDirectionFilter
+  Message     : CurveDirectionFilter v0.0.1
   Description : Sorts curves by how well their overall direction (start -> end)
                 matches a target vector, within an angle tolerance in degrees.
                 Bidirectional also accepts curves pointing the opposite way.
@@ -49,21 +49,21 @@ public class Script_Instance : GH_ScriptInstance
         ref object RejectedIndices)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Curve Direction Filter";
+        bool newComponent = Component != null && Component.Name != "CurveDirectionFilter";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name        = "Curve Direction Filter";
-            if (newComponent) Component.NickName    = "DirFilter";
-            Component.Message     = "Direction Filter v2.1";
+            Component.Name        = "CurveDirectionFilter";
+            if (newComponent) Component.NickName    = "CurveDirectionFilter";
+            Component.Message     = "CurveDirectionFilter v0.0.1";
             Component.Description = "Filters curves by alignment to a target vector within an angular tolerance. "
                                   + "Supports bidirectional matching for anti-parallel curves. "
                                   + "Outputs selected and rejected curves with their original indices.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Curves", "Curves to test (direction = start point -> end point). List access.");
-            SetTip(pi, "TargetVector", "Direction the curves must match.");
-            SetTip(pi, "AngleTolerance", "Max deviation in DEGREES. 0 = model angle tolerance.");
-            SetTip(pi, "Bidirectional", "True = curves pointing the opposite way also match.");
+            SetTip(pi, "TargetVector", "Direction the curves must match. Item access.");
+            SetTip(pi, "AngleTolerance", "Max deviation in DEGREES. 0 = model angle tolerance. Item access.");
+            SetTip(pi, "Bidirectional", "True = curves pointing the opposite way also match. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "SelectedCurves", "Curves within the angle tolerance.");
             SetTip(po, "RejectedCurves", "All other curves, incl. closed / zero-length ones.");
@@ -129,7 +129,7 @@ public class Script_Instance : GH_ScriptInstance
         if (noDirection > 0)
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Remark, noDirection + " closed / zero-length curve(s) have no direction and were rejected.");
 
-        Component.Message = "Direction Filter v2.1 | " + selected.Count + " in / " + rejected.Count + " out";
+        Component.Message = "CurveDirectionFilter v0.0.1 | " + selected.Count + " in / " + rejected.Count + " out";
 
         SelectedCurves = selected;
         RejectedCurves = rejected;

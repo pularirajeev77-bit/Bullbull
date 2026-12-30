@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Curve Plane Intersect
-  NickName    : CrvPlaneInt
-  Message     : Crv Plane Intersect v2.1
+  Component   : CurvePlaneIntersect
+  NickName    : CurvePlaneIntersect
+  Message     : CurvePlaneIntersect v0.0.1
   Description : Sorts curves into the ones that cross / touch a reference plane
                 and the ones that don't, with their original list indices.
 
@@ -47,19 +47,19 @@ public class Script_Instance : GH_ScriptInstance
         ref object NonIntersectingIndices)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Curve Plane Intersect";
+        bool newComponent = Component != null && Component.Name != "CurvePlaneIntersect";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name        = "Curve Plane Intersect";
-            if (newComponent) Component.NickName    = "CrvPlaneInt";
-            Component.Message     = "Crv Plane Intersect v2.1";
+            Component.Name        = "CurvePlaneIntersect";
+            if (newComponent) Component.NickName    = "CurvePlaneIntersect";
+            Component.Message     = "CurvePlaneIntersect v0.0.1";
             Component.Description = "Tests curves for intersection with a reference plane. "
                                   + "Outputs intersecting and non-intersecting curves with their original indices.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Curves", "Curves to test. List access.");
-            SetTip(pi, "RefPlane", "Reference plane (infinite). Missing = World XY.");
-            SetTip(pi, "Tolerance", "Intersection tolerance. 0 = model tolerance.");
+            SetTip(pi, "RefPlane", "Reference plane (infinite). Missing = World XY. Item access.");
+            SetTip(pi, "Tolerance", "Intersection tolerance. 0 = model tolerance. Item access.");
             var po = Component.Params.Output;
             SetTip(po, "IntersectingCurves", "Curves that cross, touch or lie in the plane.");
             SetTip(po, "NonIntersectingCurves", "Curves entirely on one side of the plane.");
@@ -117,7 +117,7 @@ public class Script_Instance : GH_ScriptInstance
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
                 skipped + " null/invalid curve(s) skipped - they are in neither output.");
 
-        Component.Message = "Crv Plane Intersect v2.1 | " + intersecting.Count + " hit / " + nonIntersecting.Count + " miss";
+        Component.Message = "CurvePlaneIntersect v0.0.1 | " + intersecting.Count + " hit / " + nonIntersecting.Count + " miss";
 
         IntersectingCurves = intersecting;
         NonIntersectingCurves = nonIntersecting;
