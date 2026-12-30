@@ -27,7 +27,7 @@ Visual Meta Data:
 ================================================================================
 Inputs:
     Product      (object, item)       : The product to recess.
-    SplitSrf     (List<object>, list) : The split surfaces.
+    SplitSurfaces     (List<object>, list) : The split surfaces.
     Width        (object, item)       : Recess width at the floor, mm. Default 50.
     Depth        (object, item)       : Recess depth, mm. Default 3.
     WallAngle    (object, item)       : Wall angle, 0 to 80 degrees. Default 0.
@@ -65,7 +65,7 @@ the object is always looked up from the first item of Product.
     //                 - closed: the recess is cut into the solid; a flat base stays whole
     //                 - open: the recess is pressed into the surface against its normal (Dir in Rhino flips the side)
     //                   and the stepped surface comes out
-    //         SplitSrf the split surfaces, a list: surfaces or polysurfaces, open or closed (a closed one cuts along its skin)
+    //         SplitSurfaces the split surfaces, a list: surfaces or polysurfaces, open or closed (a closed one cuts along its skin)
     //         Width   recess width, mm (50)
     //         Depth   recess depth, mm (3)
     //         WallAngle wall angle, degrees from the surface normal (0 = straight walls). Width stays the floor width; the
@@ -83,7 +83,7 @@ the object is always looked up from the first item of Product.
 
     private void RunScript(
         object Product,
-        List<object> SplitSrf,
+        List<object> SplitSurfaces,
         object Width,
         object Depth,
         object WallAngle,
@@ -134,9 +134,9 @@ the object is always looked up from the first item of Product.
         if (!string.IsNullOrEmpty(done) && before == null) { Warn("This Rhino object already has a recess (" + done + ") made before its shape was kept, so it is not known which split surfaces are done - nothing more is cut. Ctrl+Z in Rhino brings back the object without it."); return; }
         if (w <= 0 || dep <= 0) { Warn("Width and Depth must be > 0."); return; }
 
-        // ---------- SplitSrf: any surface, polysurface or closed brep ----------
+        // ---------- SplitSurfaces: any surface, polysurface or closed brep ----------
         var cutters = new List<Cutter>();
-        var items = AsList(SplitSrf).Where(o => o != null).ToList();
+        var items = AsList(SplitSurfaces).Where(o => o != null).ToList();
         var conv = items.Select(o => ToBrep(GH_Convert.ToGeometryBase(o))).ToList();
         int skipped = conv.Count(x => x == null || !x.IsValid);
         if (skipped > 0) Warn(skipped + " of the " + items.Count + " split items are not a surface, polysurface, brep, extrusion, SubD or mesh (or are invalid) - left out.");
@@ -168,7 +168,7 @@ the object is always looked up from the first item of Product.
             closed = geo.IsSolid;
             if (closed && geo.SolidOrientation == BrepSolidOrientation.Inward) geo.Flip();
             Say(stored.Count == 0 && !string.IsNullOrEmpty(done), "Rebuilt from the shape before any recess, with " + cutters.Count + " split surface(s)" + (fromStore > 0 ? " (" + fromStore + " of them kept in the object from earlier Bakes)" : "")
-                + (stored.Count == 0 && !string.IsNullOrEmpty(done) ? " - this object was recessed before its split surfaces were kept: give ALL its split surfaces in SplitSrf, or its earlier recesses are left out" : "") + ".");
+                + (stored.Count == 0 && !string.IsNullOrEmpty(done) ? " - this object was recessed before its split surfaces were kept: give ALL its split surfaces in SplitSurfaces, or its earlier recesses are left out" : "") + ".");
         }
 
         var bb = geo.GetBoundingBox(true);
@@ -1030,7 +1030,7 @@ the object is always looked up from the first item of Product.
 
         var ins = Component.Params.Input;
         SetTip(ins, "Product", "The product: a surface, polysurface, closed solid or extrusion. One product at a time - Bake replaces the Rhino object it references. Object, item access.");
-        SetTip(ins, "SplitSrf", "Split surfaces: surfaces, polysurfaces, breps, extrusions, SubDs or meshes, open or closed. The recess follows each line where they cross the product. Object, list access.");
+        SetTip(ins, "SplitSurfaces", "Split surfaces: surfaces, polysurfaces, breps, extrusions, SubDs or meshes, open or closed. The recess follows each line where they cross the product. Object, list access.");
         SetTip(ins, "Width", "Recess width at the floor in mm, half on each side of the split surface. Default 50. Object (number), item access.");
         SetTip(ins, "Depth", "Recess depth in mm, against the product's surface normal. Default 3. Object (number), item access.");
         SetTip(ins, "WallAngle", "Wall angle in degrees from the surface normal, 0 to 80. 0 = straight walls. The opening is Width + 2 x Depth x tan(WallAngle). Default 0. Object (number), item access.");

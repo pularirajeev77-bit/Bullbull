@@ -33,7 +33,7 @@ Inputs (sizes in mm whatever the model units are):
     PartThickness      (object, item)       : GRP part laminate. Default 6.
     MouldThickness     (object, item)       : Mould laminate. Default 2 x PartThickness.
     FlangeWidth        (object, item)       : Rim and split flanges. Default 100.
-    BoltHoleDia        (object, item)       : Bolt hole diameter. Default 11 (M10).
+    BoltHoleDiameter        (object, item)       : Bolt hole diameter. Default 11 (M10).
     BoltSpacing        (object, item)       : Bolt pitch along a split. Default 150.
     FoamBaseThickness  (object, item)       : Foam board under the plug. Default 50.
     MinDraftAngle      (object, item)       : Draft needed to release, deg. Default 2.
@@ -94,7 +94,7 @@ with several, each bake replaces the one before it.
     //   PartThickness      GRP part laminate, mm (6)
     //   MouldThickness     mould laminate, mm (2 x PartThickness)
     //   FlangeWidth        rim and split flanges, mm (100)
-    //   BoltHoleDia        split-flange bolt holes, mm (11, for M10)
+    //   BoltHoleDiameter        split-flange bolt holes, mm (11, for M10)
     //   BoltSpacing        bolt pitch along a split, mm (150)
     //   FoamBaseThickness  foam board under the plug, mm (50)
     //   MinDraftAngle      degrees a mould face needs to release (2)
@@ -156,7 +156,7 @@ with several, each bake replaces the one before it.
         object PartThickness,
         object MouldThickness,
         object FlangeWidth,
-        object BoltHoleDia,
+        object BoltHoleDiameter,
         object BoltSpacing,
         object FoamBaseThickness,
         object MinDraftAngle,
@@ -209,7 +209,7 @@ with several, each bake replaces the one before it.
         var o = new Opt();
         o.Mode = (int)Math.Round(Num(MouldType, 0));
         o.TMm = Num(PartThickness, 6); o.MtMm = Num(MouldThickness, 2 * o.TMm); o.FMm = Num(FlangeWidth, 100);
-        o.BoltDMm = Num(BoltHoleDia, 11); o.BoltSMm = Num(BoltSpacing, 150); o.FoamBaseMm = Num(FoamBaseThickness, 50);
+        o.BoltDMm = Num(BoltHoleDiameter, 11); o.BoltSMm = Num(BoltSpacing, 150); o.FoamBaseMm = Num(FoamBaseThickness, 50);
         o.MinDraft = Num(MinDraftAngle, 2);
         o.Mm = mm; o.M2 = toM * toM; o.M3 = toM * toM * toM;
         bool bake = false; GH_Convert.ToBoolean(Bake, out bake, GH_Conversion.Both);
@@ -1678,7 +1678,7 @@ with several, each bake replaces the one before it.
         SetTip(ins, "PartThickness", "GRP part laminate thickness in mm. Must be above 0. Default 6. Object (number), item access.");
         SetTip(ins, "MouldThickness", "Mould laminate thickness in mm. Must be above 0. Default 2 x PartThickness. Object (number), item access.");
         SetTip(ins, "FlangeWidth", "Width of the rim and split flanges in mm. 0 = no flanges. Default 100. Object (number), item access.");
-        SetTip(ins, "BoltHoleDia", "Diameter of the split-flange bolt holes in mm. 0 = no holes. Default 11, for M10. Object (number), item access.");
+        SetTip(ins, "BoltHoleDiameter", "Diameter of the split-flange bolt holes in mm. 0 = no holes. Default 11, for M10. Object (number), item access.");
         SetTip(ins, "BoltSpacing", "Bolt pitch along a split in mm. Default 150. Object (number), item access.");
         SetTip(ins, "FoamBaseThickness", "Thickness of the foam board under the plug in mm. 0 = no board and, for a product with a flat base, no plug or block either. Default 50. Object (number), item access.");
         SetTip(ins, "MinDraftAngle", "Draft in degrees a mould face needs to release. Default 2. Object (number), item access.");

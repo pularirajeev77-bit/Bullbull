@@ -120,7 +120,7 @@ normal. Works on **surfaces, polysurfaces, closed solids and extrusions**.
 | Input | Type | Access | Meaning |
 |---|---|---|---|
 | `Product` | object | item | Surface, open or closed polysurface, or extrusion to recess |
-| `SplitSrf` | object | list | Split surfaces: surfaces, polysurfaces, breps, extrusions, SubDs or meshes, open or closed |
+| `SplitSurfaces` | object | list | Split surfaces: surfaces, polysurfaces, breps, extrusions, SubDs or meshes, open or closed |
 | `Width` | object | item | Recess width at the floor, mm. Default 50 |
 | `Depth` | object | item | Recess depth, mm. Default 3 |
 | `WallAngle` | object | item | Wall angle from the surface normal, 0 to 80 degrees. 0 = straight walls. Default 0 |
@@ -172,7 +172,7 @@ model units are.
 | `PartThickness` | object | item | GRP part laminate thickness in mm. Must be above 0. Default 6. |
 | `MouldThickness` | object | item | Mould laminate thickness in mm. Must be above 0. Default 2 x PartThickness. |
 | `FlangeWidth` | object | item | Width of the rim and split flanges in mm. 0 = no flanges. Default 100. |
-| `BoltHoleDia` | object | item | Diameter of the split-flange bolt holes in mm. 0 = no holes. Default 11, for M10. |
+| `BoltHoleDiameter` | object | item | Diameter of the split-flange bolt holes in mm. 0 = no holes. Default 11, for M10. |
 | `BoltSpacing` | object | item | Bolt pitch along a split in mm. Default 150. |
 | `FoamBaseThickness` | object | item | Thickness of the foam board under the plug in mm. 0 = no board and, for a product with a flat base, no plug or block either. Default 50. |
 | `MinDraftAngle` | object | item | Draft in degrees a mould face needs to release. Default 2. |
