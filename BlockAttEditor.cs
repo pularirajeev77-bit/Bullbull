@@ -50,23 +50,24 @@ public class Script_Instance : GH_ScriptInstance
     ref object Summary,
     ref object ChangedCount)
   {
-    // Metadata + pin tooltips (once)
-    if (Component != null && Component.Name != "Block Attribute Editor")
+    // Metadata + pin tooltips (kept up to date)
+    bool newComponent = Component != null && Component.Name != "Block Attribute Editor";
+    if (Component != null && (PinsChanged() | newComponent))
     {
       Component.Name = "Block Attribute Editor";
-      Component.NickName = "BlockAttEditor";
+      if (newComponent) Component.NickName = "BlockAttEditor";
       Component.Message = "BlockAttEditor v2.1";
       Component.Description = "Writes attribute user text onto the title block on each layout (partner of BlockAttExtract).";
 
       var pi = Component.Params.Input;
-      SetTip(pi, "Run", "True = write the values.");
+      SetTip(pi, "Run", "True = write the values to the title blocks. False = do nothing.");
       SetTip(pi, "BlockName", "Title-block definition name (not case-sensitive).");
       SetTip(pi, "Keys", "Attribute keys to set. List access.");
       SetTip(pi, "Values", "Tree access: branch {k} = values for LayoutNames[k], in Keys order. One branch = same values on all layouts. Null = leave that key unchanged.");
       SetTip(pi, "LayoutNames", "Layouts to edit, e.g. FoundLayouts from BlockAttExtract. List access.");
       var po = Component.Params.Output;
       SetTip(po, "Success", "True if the block was found on at least one layout.");
-      SetTip(po, "Summary", "What happened.");
+      SetTip(po, "Summary", "Message about the last run: what was changed, or why nothing was.");
       SetTip(po, "ChangedCount", "Number of attribute values changed.");
     }
 
@@ -231,4 +232,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.Description = tip;
   }
   // </Custom additional code>
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
+  }
 }

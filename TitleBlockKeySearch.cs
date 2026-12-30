@@ -39,11 +39,12 @@ public class Script_Instance : GH_ScriptInstance
     ref object MatchIndex,
     ref object Summary)
   {
-    // Metadata + pin tooltips (once)
-    if (Component != null && Component.Name != "Title Block Key Search")
+    // Metadata + pin tooltips (kept up to date)
+    bool newComponent = Component != null && Component.Name != "Title Block Key Search";
+    if (Component != null && (PinsChanged() | newComponent))
     {
       Component.Name = "Title Block Key Search";
-      Component.NickName = "KeySearch";
+      if (newComponent) Component.NickName = "KeySearch";
       Component.Message = "KeySearch v2.1";
       Component.Description = "Flags title-block keys (from BlockAttExtract) that contain any search key. Whole-word, case-insensitive.";
 
@@ -53,7 +54,7 @@ public class Script_Instance : GH_ScriptInstance
       var po = Component.Params.Output;
       SetTip(po, "Matches", "True where the key contains a search key (one per key).");
       SetTip(po, "MatchIndex", "Indices of matching keys - use with List Item on BlockAttExtract Values.");
-      SetTip(po, "Summary", "How many keys matched.");
+      SetTip(po, "Summary", "Text summary of how many keys matched.");
     }
 
     var results = new List<bool>();
@@ -116,5 +117,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }
