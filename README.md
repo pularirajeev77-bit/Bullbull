@@ -44,7 +44,7 @@ H-notch so three members lock together.
 |---|---|
 | `SlottedBases` | Notched BaseBreps, 1:1 with the input |
 | `SlottedCutters` | Notched CutterBreps, 1:1 with the input |
-| `SlottedAdd` | Notched AddBreps, 1:1 with the input |
+| `SlottedAdds` | Notched AddBreps, 1:1 with the input |
 
 Set all three Brep inputs to **List Access** (they are `List<Brep>` in `RunScript`). The
 component warns if it is looping item by item. The message shows the number of joints cut.

@@ -72,7 +72,7 @@ Inputs:
 Outputs:
     SlottedBases   (object) : Matches BaseBreps, preserving all attributes.
     SlottedCutters (object) : Matches CutterBreps, preserving all attributes.
-    SlottedAdd     (object) : Matches AddBreps, preserving all attributes.
+    SlottedAdds     (object) : Matches AddBreps, preserving all attributes.
 
 Joint layout along the joint axis (0 = middle of the intersection line):
     Base + Cutter only   : Base keeps  z > +Gap/2
@@ -103,7 +103,7 @@ Notch axis derivation (per joint, in priority order):
 		bool Bake,
 		ref object SlottedBases,
 		ref object SlottedCutters,
-		ref object SlottedAdd)
+		ref object SlottedAdds)
     {
         // Set Component Metadata for Rhino 8 (kept up to date) and reset per-solve counters
         SetMetadata();
@@ -158,7 +158,7 @@ Notch axis derivation (per joint, in priority order):
         List<Brep> workingAdds = new List<Brep>();
         if (AddBreps == null || AddBreps.Count == 0)
         {
-            Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "AddBreps is null or empty. SlottedAdd will be empty.");
+            Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "AddBreps is null or empty. SlottedAdds will be empty.");
         }
         else
         {
@@ -220,7 +220,7 @@ Notch axis derivation (per joint, in priority order):
         // 5. Final 1-to-1 Output Assigments
         SlottedBases = finalBases;
         SlottedCutters = finalCutters;
-        SlottedAdd = finalAdds;
+        SlottedAdds = finalAdds;
     }
 
     // <Custom additional code>
@@ -1243,7 +1243,7 @@ Notch axis derivation (per joint, in priority order):
         var outs = Component.Params.Output;
         SetTip(outs, "SlottedBases", "Notched BaseBreps, 1:1 with the input (name/colour kept).");
         SetTip(outs, "SlottedCutters", "Notched CutterBreps, 1:1 with the input (name/colour kept).");
-        SetTip(outs, "SlottedAdd", "Notched AddBreps, 1:1 with the input (name/colour kept).");
+        SetTip(outs, "SlottedAdds", "Notched AddBreps, 1:1 with the input (name/colour kept).");
     }
 
     // Match pins by Name (the script variable), fall back to NickName.
