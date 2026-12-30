@@ -1,9 +1,9 @@
 #region Metadata
 /*
   Platform    : Rhino 8 | Grasshopper C#
-  Component   : Format Real Numbers
-  NickName    : Format-RealNumbers
-  Message     : Format Real Numbers v1.1
+  Component   : FormatRealNumbers
+  NickName    : FormatRealNumbers
+  Message     : FormatRealNumbers v0.0.1
   Description : Writes a number as text with exactly 14 decimals, showing the
                 EXACT value stored in the double - no scientific notation, no
                 rounding to 15-17 significant digits. C# port of the Python
@@ -39,12 +39,12 @@ public class Script_Instance : GH_ScriptInstance
   private void RunScript(object Number, ref object Text)
   {
     // Metadata + pin tooltips (kept up to date)
-    bool newComponent = Component != null && Component.Name != "Format Real Numbers";
+    bool newComponent = Component != null && Component.Name != "FormatRealNumbers";
     if (Component != null && (PinsChanged() | newComponent))
     {
-      Component.Name        = "Format Real Numbers";
-      if (newComponent) Component.NickName    = "Format-RealNumbers";
-      Component.Message     = "Format Real Numbers v1.1";
+      Component.Name        = "FormatRealNumbers";
+      if (newComponent) Component.NickName    = "FormatRealNumbers";
+      Component.Message     = "FormatRealNumbers v0.0.1";
       Component.Description = "Writes a number with exactly 14 decimals (exact stored value, no scientific notation). Text passes through.";
 
       SetTip(Component.Params.Input, "Number", "Number to format. Text is passed through unchanged. Item access.");

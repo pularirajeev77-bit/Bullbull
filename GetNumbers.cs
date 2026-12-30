@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -14,8 +15,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "get numbers only";
+        Component.Message = "GetNumbers v0.0.1";
         Component.NickName = "GetNumbers";
+        Component.Name = "GetNumbers";
+        Component.Description = "Takes only the numbers out of a text, in the order they appear.";
 
         // Null/empty input: output an empty list rather than a text message,
         // so downstream Number params never receive a non-numeric value
@@ -97,7 +100,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "String", "The text (a list works; you get one branch of numbers per text)");
+    TipPin(Component.Params.Input, "String", "The text (a list works; you get one branch of numbers per text). Item access.");
     TipPin(Component.Params.Output, "NumbersOnly", "The numbers found, in order.");
   }
 

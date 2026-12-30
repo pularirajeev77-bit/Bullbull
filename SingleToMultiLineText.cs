@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -30,8 +31,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "Single > Multi-Line-Text";
-        Component.NickName = "Single > Multi-Line-Text";
+        Component.Message = "SingleToMultiLineText v0.0.1";
+        Component.NickName = "SingleToMultiLineText";
+        Component.Name = "SingleToMultiLineText";
+        Component.Description = "Splits texts at their line breaks into a list with one line per item.";
 
     // Stext is declared List<string>, so Grasshopper always hands us a
     // list here (an unconnected list input defaults to empty, not a bare
@@ -59,7 +62,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Stext", "One or more texts that may contain line breaks.");
+    TipPin(Component.Params.Input, "Stext", "One or more texts that may contain line breaks. List access.");
     TipPin(Component.Params.Output, "Mtext", "The separate lines, one list item per line.");
   }
 

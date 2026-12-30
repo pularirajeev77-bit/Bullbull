@@ -1,9 +1,9 @@
 // Grasshopper Script Instance  |  Rhino 8  |  C# (Roslyn) Script Component
 // ---------------------------------------------------------------------------
-// Component : Universal Compare Filter
-// NickName  : Compare
+// Component : UniversalCompareFilter
+// NickName  : UniversalCompareFilter
 // Author    : Rajeev Pulari
-// Version   : 1.0.0  |  2026-12-09
+// Version   : 0.0.1  (2026-12-09)
 // Purpose   : One component that builds a filter rule ("Key  operator  Value"),
 //             combines it with other rules (AND / OR / NOT), shows the rule as
 //             readable text, and splits a list of objects into Pass / Fail.
@@ -63,8 +63,8 @@ using FilterItem = System.Tuple<string, System.Func<System.Object, bool>>;
 public class Script_Instance : GH_ScriptInstance
 {
     #region Constants
-    private const string ComponentName     = "Universal Compare Filter";
-    private const string ComponentNickName = "Compare";
+    private const string ComponentName     = "UniversalCompareFilter";
+    private const string ComponentNickName = "UniversalCompareFilter";
     private const string OperatorParamName = "Operator";
     private const string ObjectsParamName  = "Objects";
     private const double NumberTolerance   = 1e-9;
@@ -729,14 +729,14 @@ public class Script_Instance : GH_ScriptInstance
         // Matched by parameter name, so reordering parameters does not shift the tips.
         var tips = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            { "Objects",    "Objects (object list): Items to test. Rhino objects, referenced geometry, Guids, numbers or text. Optional: leave empty to only build a Filter." },
-            { "Key",        "Key (string): Property to read from each object, e.g. 'Layer.Parent', 'Name', 'ObjectType', 'Layer.FullPath', 'UserText.Floor'. Empty = compare the object itself." },
-            { "Value",      "Value (object): Value to compare against, e.g. 'Mesh', 'subtract', 3.5. Empty = no rule of its own; only Chain filters are combined." },
-            { "Operator",   "Operator (string): Equal, NotEqual, LessThan, LessOrEqual, GreaterThan, GreaterOrEqual, Contains, StartsWith, EndsWith, TextEquals, Wildcards, Regex. Symbols like = != < <= > >= also work." },
-            { "IgnoreCase", "IgnoreCase (bool): True = 'WALL' and 'wall' count as the same text. Default False." },
-            { "Negate",     "Negate (bool): True = flips the final result of this component (NOT). Default False." },
-            { "Chain",      "Chain (object list): Filter outputs of other Compare components, combined with this rule using Join." },
-            { "Join",       "Join (string): And or Or. How Chain filters and this rule are combined. Default And." },
+            { "Objects",    "Objects (object list): Items to test. Rhino objects, referenced geometry, Guids, numbers or text. Optional: leave empty to only build a Filter. List access." },
+            { "Key",        "Key (string): Property to read from each object, e.g. 'Layer.Parent', 'Name', 'ObjectType', 'Layer.FullPath', 'UserText.Floor'. Empty = compare the object itself. Item access." },
+            { "Value",      "Value (object): Value to compare against, e.g. 'Mesh', 'subtract', 3.5. Empty = no rule of its own; only Chain filters are combined. Item access." },
+            { "Operator",   "Operator (string): Equal, NotEqual, LessThan, LessOrEqual, GreaterThan, GreaterOrEqual, Contains, StartsWith, EndsWith, TextEquals, Wildcards, Regex. Symbols like = != < <= > >= also work. Item access." },
+            { "IgnoreCase", "IgnoreCase (bool): True = 'WALL' and 'wall' count as the same text. Default False. Item access." },
+            { "Negate",     "Negate (bool): True = flips the final result of this component (NOT). Default False. Item access." },
+            { "Chain",      "Chain (object list): Filter outputs of other Compare components, combined with this rule using Join. List access." },
+            { "Join",       "Join (string): And or Or. How Chain filters and this rule are combined. Default And. Item access." },
             { "Filter",     "Filter (object): The finished filter. Connect it to the Chain input of another Compare component." },
             { "Expression", "Expression (string): The filter as readable text, e.g. x => (x.Layer.Parent.Contains(\"subtract\")) & (x.ObjectType = \"Mesh\")." },
             { "Pass",       "Pass (object list): Objects that match the filter. Referenced Rhino objects keep their reference." },

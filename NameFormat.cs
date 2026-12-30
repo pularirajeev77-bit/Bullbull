@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections.Generic;
 
@@ -14,8 +15,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "Name-Format v2.0";
-        Component.NickName = "Name-Format";
+        Component.Message = "NameFormat v0.0.1";
+        Component.NickName = "NameFormat";
+        Component.Name = "NameFormat";
+        Component.Description = "Makes numbered names: prefix + zero-padded number + suffix, for example B001, B002, B003.";
     // --- Safe converters ---
     Func<object, string> S = o => o == null ? "" : o.ToString();
     Func<object, int> I = o =>
@@ -76,11 +79,11 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Pr", "Prefix text. Name *i* uses prefix *i*; if the list is shorter, the last prefix is reused.");
-    TipPin(Component.Params.Input, "Sn", "Number of the first name, for example 1.");
-    TipPin(Component.Params.Input, "Ct", "How many names to make. 0 or less gives none.");
-    TipPin(Component.Params.Input, "Pn", "Pad digits — total width of the number, filled with zeros.");
-    TipPin(Component.Params.Input, "Sf", "Suffix text, matched to names like Pr.");
+    TipPin(Component.Params.Input, "Pr", "Prefix text. Name *i* uses prefix *i*; if the list is shorter, the last prefix is reused. List access.");
+    TipPin(Component.Params.Input, "Sn", "Number of the first name, for example 1. Item access.");
+    TipPin(Component.Params.Input, "Ct", "How many names to make. 0 or less gives none. Item access.");
+    TipPin(Component.Params.Input, "Pn", "Pad digits — total width of the number, filled with zeros. Item access.");
+    TipPin(Component.Params.Input, "Sf", "Suffix text, matched to names like Pr. List access.");
     TipPin(Component.Params.Output, "T", "The numbered names, for example B001, B002, B003.");
   }
 

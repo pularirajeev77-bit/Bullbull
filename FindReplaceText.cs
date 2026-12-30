@@ -1,3 +1,4 @@
+// Version : 0.0.1
 // ✅ Find & Replace Text – Rhino 8 Grasshopper C#
 // Author: Rajeev Pulari + ChatGPT
 // Inputs: T (item access, one string per run), F (list of find strings), R (list of replace strings)
@@ -18,8 +19,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "Find&Replace v1.0";
-        Component.NickName = "Find&Replace";
+        Component.Message = "FindReplaceText v0.0.1";
+        Component.NickName = "FindReplaceText";
+        Component.Name = "FindReplaceText";
+        Component.Description = "Finds words in a text and replaces each one with its partner: F[0] becomes R[0], F[1] becomes R[1].";
 
     // T is item access: Grasshopper calls RunScript once per entry in the
     // input list and reassembles the outputs into a matching list on its
@@ -93,8 +96,8 @@ public class Script_Instance : GH_ScriptInstance
   {
     if (Component == null || !PinsChanged()) return;
     TipPin(Component.Params.Input, "T", "The text to change (a list works; output keeps the same shape)");
-    TipPin(Component.Params.Input, "F", "Words to find (list). Each one is replaced by the item at the same position in R.");
-    TipPin(Component.Params.Input, "R", "Replacement words — R[0] replaces F[0], R[1] replaces F[1], ….");
+    TipPin(Component.Params.Input, "F", "Words to find (list). Each one is replaced by the item at the same position in R. List access.");
+    TipPin(Component.Params.Input, "R", "Replacement words — R[0] replaces F[0], R[1] replaces F[1], …. List access.");
     TipPin(Component.Params.Output, "Txt", "The changed text, one per input text.");
   }
 

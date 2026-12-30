@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections.Generic;
 using Rhino;
@@ -7,60 +8,62 @@ using Grasshopper.Kernel;
 public class Script_Instance : GH_ScriptInstance
 {
     // Professional Rhino 8 Signature
-    // Inputs: plane (Plane), leader_length (double), parameter (double), landing_leg (double)
-    // Outputs: plcrv (object), pts (object)
+    // Inputs: Plane (Plane), LeaderLength (double), Parameter (double), LandingLeg (double)
+    // Outputs: LeaderCurve (object), Pts (object)
     private void RunScript(
-		Plane plane,
-		double leader_length,
-		double parameter,
-		double landing_leg,
-		ref object plcrv,
-		ref object pts)
+		Plane Plane,
+		double LeaderLength,
+		double Parameter,
+		double LandingLeg,
+		ref object LeaderCurve,
+		ref object Pts)
 
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "Leader Points";
-        Component.NickName = "Leader Points";
+        Component.Message = "LeaderPoints v0.0.1";
+        Component.NickName = "LeaderPoints";
+        Component.Name = "LeaderPoints";
+        Component.Description = "Makes the three points and the polyline of a leader with a landing leg, starting from a plane.";
 
         // Initialize outputs to prevent "unassigned" errors
-        plcrv = null;
-        pts = null;
+        LeaderCurve = null;
+        Pts = null;
 
         try
         {
             // 1. Core Geometry Logic
-            double angle = parameter * 2.0 * Math.PI;
+            double angle = Parameter * 2.0 * Math.PI;
 
             // Compute coordinates on the circle relative to plane origin
-            double x = leader_length * Math.Cos(angle);
-            double y = leader_length * Math.Sin(angle);
+            double x = LeaderLength * Math.Cos(angle);
+            double y = LeaderLength * Math.Sin(angle);
 
             // 2. Determine Vector Direction
             // Landing leg points the same way the leader leans (left/right).
             // Based on the actual x coordinate instead of the old
-            // "parameter > 0.25 && parameter < 0.75" test, which broke for
+            // "Parameter > 0.25 && Parameter < 0.75" test, which broke for
             // parameters outside 0..1: e.g. 1.4 draws the leader on the left
             // (same as 0.4) but the old test sent the landing leg right.
             double direction = (x < 0) ? -1.0 : 1.0;
 
             // 3. Create the Landing Leg Vector
-            Vector3d vec = plane.XAxis;
+            Vector3d vec = Plane.XAxis;
             vec.Unitize();
-            vec *= (landing_leg * direction);
+            vec *= (LandingLeg * direction);
 
             // 4. Construct the Point Sequence
-            Point3d pt0 = plane.Origin;
-            Point3d pt1 = plane.PointAt(x, y);
+            Point3d pt0 = Plane.Origin;
+            Point3d pt1 = Plane.PointAt(x, y);
             Point3d pt2 = pt1 + vec;
 
             // 5. Generate the List Output
             var pointList = new List<Point3d> { pt0, pt1, pt2 };
-            pts = pointList;
+            Pts = pointList;
 
             // 6. Generate the Polyline Output
-            // A zero leader_length or landing_leg makes two points coincide,
+            // A zero LeaderLength or LandingLeg makes two points coincide,
             // and a polyline with a zero-length segment is an invalid curve.
             // Drop the duplicate points; skip the curve if under 2 remain.
             double tol = RhinoDoc.ActiveDoc != null
@@ -71,7 +74,7 @@ public class Script_Instance : GH_ScriptInstance
             pl.DeleteShortSegments(tol);
 
             if (pl.Count >= 2)
-                plcrv = new PolylineCurve(pl);
+                LeaderCurve = new PolylineCurve(pl);
         }
         catch (Exception ex)
         {
@@ -86,12 +89,12 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "plane", "Where the leader starts, and its orientation.");
-    TipPin(Component.Params.Input, "leader_length", "Distance from origin to the elbow.");
-    TipPin(Component.Params.Input, "parameter", "Direction of the elbow, as a fraction of a full turn: 0 = plane X direction, 0.25 = plane Y, 0.5 = −X, 0.75 = −Y.");
-    TipPin(Component.Params.Input, "landing_leg", "Length of the short landing leg at the end of the leader.");
-    TipPin(Component.Params.Output, "plcrv", "The leader and its landing leg as one polyline.");
-    TipPin(Component.Params.Output, "pts", "Its 3 points: origin, elbow, end of landing leg.");
+    TipPin(Component.Params.Input, "Plane", "Where the leader starts, and its orientation. Item access.");
+    TipPin(Component.Params.Input, "LeaderLength", "Distance from origin to the elbow. Item access.");
+    TipPin(Component.Params.Input, "Parameter", "Direction of the elbow, as a fraction of a full turn: 0 = plane X direction, 0.25 = plane Y, 0.5 = −X, 0.75 = −Y. Item access.");
+    TipPin(Component.Params.Input, "LandingLeg", "Length of the short landing leg at the end of the leader. Item access.");
+    TipPin(Component.Params.Output, "LeaderCurve", "The leader and its landing leg as one polyline.");
+    TipPin(Component.Params.Output, "Pts", "Its 3 points: origin, elbow, end of landing leg.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

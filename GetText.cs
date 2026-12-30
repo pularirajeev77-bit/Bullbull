@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,8 +13,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
         // Set Component Metadata for Rhino 8
-        Component.Message = "Get text only";
+        Component.Message = "GetText v0.0.1";
         Component.NickName = "GetText";
+        Component.Name = "GetText";
+        Component.Description = "Takes only the letters out of a text and leaves out numbers and symbols.";
 
         // Null/empty input: output an empty string rather than a message,
         // so "No input provided" never flows downstream as if it were
@@ -70,7 +73,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "String", "The text (a list works; output keeps the same shape)");
+    TipPin(Component.Params.Input, "String", "The text (a list works; output keeps the same shape). Item access.");
     TipPin(Component.Params.Output, "TextOnly", "The letters, with single spaces between words.");
   }
 

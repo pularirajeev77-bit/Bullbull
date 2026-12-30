@@ -1,3 +1,4 @@
+// Version : 0.0.1
 
 using System;
 using System.Collections;
@@ -35,8 +36,10 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata (Rhino 8 feature)
-        Component.Message = "Multi > single line text";
-        Component.NickName = "Multi > Single-Line-Text";
+        Component.Message = "MultiToSingleLineText v0.0.1";
+        Component.NickName = "MultiToSingleLineText";
+        Component.Name = "MultiToSingleLineText";
+        Component.Description = "Joins a list of lines into one text, each line on its own row.";
 
     if (Mtext == null || Mtext.Count == 0)
     {
@@ -58,7 +61,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Mtext", "The lines to join into one multi-line text (list).");
+    TipPin(Component.Params.Input, "Mtext", "The lines to join into one multi-line text (list). List access.");
     TipPin(Component.Params.Output, "Stext", "One text with each line on its own row.");
   }
 

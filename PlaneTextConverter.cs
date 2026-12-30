@@ -18,18 +18,20 @@ public class Script_Instance : GH_ScriptInstance
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
     // Set Component Metadata for Rhino 8
-        Component.Message = "Plane><Text";
-        Component.NickName = "Plane><Text";
+        Component.Message = "PlaneTextConverter v0.0.1";
+        Component.NickName = "PlaneTextConverter";
+        Component.Name = "PlaneTextConverter";
+        Component.Description = "Turns planes into text for Excel or CSV, and turns that text back into planes.";
 
     /*
-      PlaneText Converter v3.0
+      PlaneText Converter v0.0.1
       ✅ Both conversions run independently
       ✅ No warnings/orange balloons
       ✅ Handles single or list inputs
       ✅ Silent when inputs are empty
       Author: Rajeev Pulari + ChatGPT
       Rhino 8 | Grasshopper C#
-      Version: 2025.11.04
+      Version: 0.0.1  (2025-11-04)
     */
 
     var textOut  = new List<string>();
@@ -105,8 +107,8 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Pln", "Planes to turn into text, for storing in Excel or CSV.");
-    TipPin(Component.Params.Input, "Txt", "Texts to turn back into planes.");
+    TipPin(Component.Params.Input, "Pln", "Planes to turn into text, for storing in Excel or CSV. List access.");
+    TipPin(Component.Params.Input, "Txt", "Texts to turn back into planes. List access.");
     TipPin(Component.Params.Output, "Text", "One text per plane in Pln.");
     TipPin(Component.Params.Output, "Plane", "One plane per valid text in Txt.");
   }

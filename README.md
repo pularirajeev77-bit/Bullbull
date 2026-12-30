@@ -1,12 +1,9 @@
-# Bullbull — `TEXT` branch
+# Bullbull - Text
 
 C# script components for **Rhino 8 Grasshopper**: text tools, plus two small
 geometry helpers.
 
-Other branches: [`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) (polyline frames) ·
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) (curve division, lines from points) ·
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) (weight/area/volume) ·
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -25,23 +22,23 @@ and keeps your list/tree shape) · **list** = the whole list at once ·
 
 | Component | File | What it does |
 |---|---|---|
-| [Name-Format](#name-format) | `NameFormat.cs` | Sequential names like `B001, B002, B003` |
-| [Find&Replace](#findreplace) | `FindReplaceText.cs` | Replaces several words in text at once |
-| [Search Text](#search-text) | `SearchText.cs` | True/false: does the text contain any of the words? |
-| [Multi > Single-Line-Text](#multi--single-line-text) | `MultiToSingleLineText.cs` | Joins a list of lines into one text |
-| [Single > Multi-Line-Text](#single--multi-line-text) | `SingleToMultiLineText.cs` | Splits text into separate lines |
+| [NameFormat](#nameformat) | `NameFormat.cs` | Sequential names like `B001, B002, B003` |
+| [FindReplaceText](#findreplacetext) | `FindReplaceText.cs` | Replaces several words in text at once |
+| [SearchText](#searchtext) | `SearchText.cs` | True/false: does the text contain any of the words? |
+| [MultiToSingleLineText](#multitosinglelinetext) | `MultiToSingleLineText.cs` | Joins a list of lines into one text |
+| [SingleToMultiLineText](#singletomultilinetext) | `SingleToMultiLineText.cs` | Splits text into separate lines |
 | [GetNumbers](#getnumbers) | `GetNumbers.cs` | Pulls the numbers out of text |
 | [GetText](#gettext) | `GetText.cs` | Keeps only the letters of text |
-| [Plane><Text](#planetext) | `PlaneTextConverter.cs` | Plane → text, and text → plane |
-| [Leader Points](#leader-points) | `LeaderPoints.cs` | Leader line with a landing leg, from a plane |
-| [Format-RealNumbers](#format-realnumbers) | `FormatRealNumbers.cs` | Number -> text with exactly 14 decimals (exact value, no e-notation) |
-| [Compare](#compare) | `UniversalCompareFilter.cs` | Filter objects by a property (Key / Operator / Value), combine with And / Or / Not |
+| [PlaneTextConverter](#planetextconverter) | `PlaneTextConverter.cs` | Plane → text, and text → plane |
+| [LeaderPoints](#leaderpoints) | `LeaderPoints.cs` | Leader line with a landing leg, from a plane |
+| [FormatRealNumbers](#formatrealnumbers) | `FormatRealNumbers.cs` | Number -> text with exactly 14 decimals (exact value, no e-notation) |
+| [UniversalCompareFilter](#universalcomparefilter) | `UniversalCompareFilter.cs` | Filter objects by a property (Key / Operator / Value), combine with And / Or / Not |
 
 ---
 
-## Name-Format
+## NameFormat
 
-**File:** `NameFormat.cs`
+**File:** `NameFormat.cs` &middot; v0.0.1
 
 Makes a list of numbered names: **prefix + zero-padded number + suffix**.
 
@@ -66,9 +63,9 @@ Makes a list of numbered names: **prefix + zero-padded number + suffix**.
 
 ---
 
-## Find&Replace
+## FindReplaceText
 
-**File:** `FindReplaceText.cs`
+**File:** `FindReplaceText.cs` &middot; v0.0.1
 
 Replaces every find word with its matching replace word, in each text.
 
@@ -93,34 +90,34 @@ Replaces every find word with its matching replace word, in each text.
 
 ---
 
-## Search Text
+## SearchText
 
-**File:** `SearchText.cs`
+**File:** `SearchText.cs` &middot; v0.0.1
 
 For each text, returns **True** if it contains any of the search words.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `texts` | list | Texts to search in |
-| `words` | list | Words to look for |
+| `Texts` | list | Texts to search in |
+| `Words` | list | Words to look for |
 
 | Output | Meaning |
 |---|---|
-| `result` | One True/False per text, same order as `texts` |
+| `Result` | One True/False per text, same order as `Texts` |
 
-**Example:** `texts = [HEA 200 beam, IPE 300 column]`, `words = [Beam]` → `True, False`
+**Example:** `Texts = [HEA 200 beam, IPE 300 column]`, `Words = [Beam]` → `True, False`
 
 **Good to know**
 - Matches **whole words**, ignoring upper/lower case: `beam` matches `Beam`, but not `beams`.
 - Words are separated by spaces, tabs or line breaks, so punctuation stuck to a
   word blocks the match: `beam,` does not match `beam`.
-- No `words` → all False (one per text). No `texts` → empty output.
+- No `Words` → all False (one per text). No `Texts` → empty output.
 
 ---
 
-## Multi > Single-Line-Text
+## MultiToSingleLineText
 
-**File:** `MultiToSingleLineText.cs`
+**File:** `MultiToSingleLineText.cs` &middot; v0.0.1
 
 Joins a list of lines into **one** multi-line text.
 
@@ -143,9 +140,9 @@ Line 3
 
 ---
 
-## Single > Multi-Line-Text
+## SingleToMultiLineText
 
-**File:** `SingleToMultiLineText.cs`
+**File:** `SingleToMultiLineText.cs` &middot; v0.0.1
 
 The reverse: splits multi-line text into **separate lines**.
 
@@ -168,7 +165,7 @@ The reverse: splits multi-line text into **separate lines**.
 
 ## GetNumbers
 
-**File:** `GetNumbers.cs`
+**File:** `GetNumbers.cs` &middot; v0.0.1
 
 Pulls **all numbers** out of a text.
 
@@ -198,7 +195,7 @@ Pulls **all numbers** out of a text.
 
 ## GetText
 
-**File:** `GetText.cs`
+**File:** `GetText.cs` &middot; v0.0.1
 
 Keeps **only the letters** of a text, removing numbers and symbols.
 
@@ -224,9 +221,9 @@ Keeps **only the letters** of a text, removing numbers and symbols.
 
 ---
 
-## Plane><Text
+## PlaneTextConverter
 
-**File:** `PlaneTextConverter.cs`
+**File:** `PlaneTextConverter.cs` &middot; v0.0.1
 
 Converts planes to text and back — useful for storing planes in Excel, CSV
 or object attributes. The two directions work independently.
@@ -252,36 +249,36 @@ O{10.000000,0.000000,0.000000}&X{1.000000,0.000000,0.000000}&Y{0.000000,1.000000
 
 ---
 
-## Leader Points
+## LeaderPoints
 
-**File:** `LeaderPoints.cs`
+**File:** `LeaderPoints.cs` &middot; v0.0.1
 
 Builds a **leader line**: from the plane origin out to an elbow point, then a
 short horizontal **landing leg** (like a dimension or tag leader).
 
 | Input | Access | Meaning |
 |---|---|---|
-| `plane` | item | Where the leader starts, and its orientation |
-| `leader_length` | item | Distance from origin to the elbow |
-| `parameter` | item | Direction of the elbow, as a fraction of a full turn: `0` = plane X direction, `0.25` = plane Y, `0.5` = −X, `0.75` = −Y |
-| `landing_leg` | item | Length of the landing leg |
+| `Plane` | item | Where the leader starts, and its orientation |
+| `LeaderLength` | item | Distance from origin to the elbow |
+| `Parameter` | item | Direction of the elbow, as a fraction of a full turn: `0` = plane X direction, `0.25` = plane Y, `0.5` = −X, `0.75` = −Y |
+| `LandingLeg` | item | Length of the landing leg |
 
 | Output | Meaning |
 |---|---|
-| `plcrv` | The leader as one polyline |
-| `pts` | Its 3 points: origin, elbow, end of landing leg |
+| `LeaderCurve` | The leader as one polyline |
+| `Pts` | Its 3 points: origin, elbow, end of landing leg |
 
 **Good to know**
 - The landing leg runs along the plane's X axis, toward the side the leader
   leans (left leader → leg goes left).
-- `parameter` can be outside 0–1 (`1.25` is the same as `0.25`).
-- A length of 0 gives no curve, but `pts` still has all 3 points.
+- `Parameter` can be outside 0–1 (`1.25` is the same as `0.25`).
+- A length of 0 gives no curve, but `Pts` still has all 3 points.
 
 ---
 
-## Format-RealNumbers
+## FormatRealNumbers
 
-**File:** `FormatRealNumbers.cs` &middot; Component name: *Format Real Numbers*
+**File:** `FormatRealNumbers.cs` &middot; v0.0.1
 
 Writes a number as **text with exactly 14 decimals**, showing the **exact value
 stored** in the number - no scientific notation (`1E-05`) and no rounding to
@@ -320,9 +317,9 @@ to even), and gives the same text.
 
 ---
 
-## Compare
+## UniversalCompareFilter
 
-**File:** `UniversalCompareFilter.cs`
+**File:** `UniversalCompareFilter.cs` &middot; v0.0.1
 
 One component that builds a filter rule like `Layer.Parent contains "subtract"`,
 combines rules with And / Or / Not, shows the rule as text, and splits objects
