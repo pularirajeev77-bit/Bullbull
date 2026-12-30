@@ -26,6 +26,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 | [RhinoModelFolder](#rhinomodelfolder) | `RhinoModelFolder.cs` | Folder of the saved Rhino model and Grasshopper file path |
 | [TimerCounter](#timercounter) | `TimerCounter.cs` | Counts up over time; loops, pauses and resets |
 | [ReferenceCleanser](#referencecleanser) | `ReferenceCleanser.cs` | Clears all Rhino-referenced geometry from the Grasshopper file in one click |
+| [ClusterInspector](#clusterinspector) | `ClusterInspector.cs` | Reads (and optionally overwrites) a named cluster's internal field |
 
 ---
 
@@ -286,3 +287,34 @@ re-reference everything on a new Rhino model.
 - Identity set once; tooltips; new `ClearedParameters` and `SkippedMixed` outputs.
 - Not compiled here (no Rhino) - test on a copy of the file.
 
+
+---
+
+## ClusterInspector
+
+**File:** `ClusterInspector.cs` &middot; v0.0.1
+
+Finds a **GH_Cluster** on the canvas by its NickName and, by reflection, reads
+its first internal (non-public) field - a 16-byte value - as Base64. With
+`Overwrite` On, that field is replaced with a fixed built-in value. Used to
+inspect, and optionally patch, the internal GUID field of locked clusters.
+
+| Input | Access | Meaning |
+|---|---|---|
+| `Overwrite` | item | False = read only (default). True = replace the cluster's first internal field with the fixed value |
+| `ClusterName` | item | NickName of the target cluster on the canvas |
+
+| Output | Meaning |
+|---|---|
+| `Log` | Status and result lines: the field name, its Base64 value before, and (when overwritten) after |
+
+**Good to know**
+- **Read-only by default.** `Overwrite = True` changes the cluster's internal
+  field, so leave it Off unless you mean to patch.
+- The field targeted is `fields[0]` of GH_Cluster's non-public fields. .NET does
+  **not** guarantee field order, so across Grasshopper builds this may not be the
+  intended field - the `Log` prints the field name so you can check.
+- A cluster password is not a real security feature in Grasshopper.
+- Empty `ClusterName`, a cluster that is not found, or an object that is not a
+  cluster gives a warning on the component and a message in `Log`.
+- Not compiled here (no Rhino) - test on a copy of the file.
