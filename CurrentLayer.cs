@@ -23,7 +23,7 @@ using Grasshopper.Kernel.Types;
 
 public class Script_Instance : GH_ScriptInstance
 {
-  private void RunScript(string LayerName, bool Run, ref object Msg)
+  private void RunScript(string LayerName, bool Run, ref object Message)
   {
     // --- Metadata + pin tooltips (kept up to date) ---
     bool newComponent = this.Component != null && this.Component.Name != "CurrentLayer";
@@ -38,7 +38,7 @@ public class Script_Instance : GH_ScriptInstance
         "Name of the layer to make current. Use 'Parent::Child' for a sub-layer; missing layers are created. Item access.");
       SetTip(this.Component.Params.Input, 1, "Run",
         "Set True to apply. False = do nothing. Item access.");
-      SetTip(this.Component.Params.Output, 0, "Msg",
+      SetTip(this.Component.Params.Output, 0, "Message",
         "What happened: which layer was set, whether it was created, or an error.");
     }
 
@@ -47,13 +47,13 @@ public class Script_Instance : GH_ScriptInstance
     // --- Safety checks ---
     if (!Run)
     {
-      Msg = "Set 'Run' = True to execute.";
+      Message = "Set 'Run' = True to execute.";
       return;
     }
 
     if (string.IsNullOrWhiteSpace(LayerName))
     {
-      Msg = "Error: 'LayerName' is empty. Please provide a valid layer name.";
+      Message = "Error: 'LayerName' is empty. Please provide a valid layer name.";
       this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "LayerName is empty.");
       return;
     }
@@ -63,7 +63,7 @@ public class Script_Instance : GH_ScriptInstance
       var doc = RhinoDoc.ActiveDoc;
       if (doc == null)
       {
-        Msg = "Error: No active Rhino document found.";
+        Message = "Error: No active Rhino document found.";
         this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No active Rhino document.");
         return;
       }
@@ -77,7 +77,7 @@ public class Script_Instance : GH_ScriptInstance
 
       if (layerIndex < 0)
       {
-        Msg = "Error: could not find or create layer '" + LayerName + "'.";
+        Message = "Error: could not find or create layer '" + LayerName + "'.";
         this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Could not create the layer.");
         return;
       }
@@ -103,7 +103,7 @@ public class Script_Instance : GH_ScriptInstance
       this.Component?.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, message);
     }
 
-    Msg = message;
+    Message = message;
   }
 
   // Finds a layer by full path, creating each missing level as a real

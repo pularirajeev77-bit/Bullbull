@@ -41,7 +41,7 @@ it is created first, so new geometry lands on the layer you want.
 
 | Output | Meaning |
 |---|---|
-| `Msg` | What happened: which layer was set, whether it was created, or an error |
+| `Message` | What happened: which layer was set, whether it was created, or an error |
 
 **Good to know**
 - **Nested layers work:** `Frame::Steel` finds or creates the `Steel` sub-layer
@@ -50,7 +50,7 @@ it is created first, so new geometry lands on the layer you want.
 - New layers are created white; change their colour in Rhino afterwards.
 - It changes the Rhino document, not Grasshopper, and only when `Run` is True.
 - Runs on the active Rhino document; errors (no document, bad name) are
-  reported in `Msg` and as a warning on the component.
+  reported in `Message` and as a warning on the component.
 
 ---
 
