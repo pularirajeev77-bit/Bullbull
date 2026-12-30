@@ -1,5 +1,5 @@
 // =====================================================================================================
-//  Edge Lines + Leaders   v3.2
+//  EdgeLeaders   v0.0.1
 //  Measures from centre marks to panel edges, lays the measurements onto the panel surface, cuts the
 //  edges into pieces, and labels every length with clear, non-overlapping leaders.
 //
@@ -66,9 +66,9 @@ using Grasshopper.Kernel.Types;
 public class Script_Instance : GH_ScriptInstance
 {
     #region Component info
-    const string CompName    = "Edge Lines + Leaders";
+    const string CompName    = "EdgeLeaders";
     const string CompNick    = "EdgeLeaders";
-    const string CompVersion = "3.2";
+    const string CompVersion = "0.0.1";
     const string CompDesc    = "Measures from centre marks square to panel edges, lays the lines onto the panel, " +
                                "cuts the edges into pieces and labels every length with clear leaders in the current " +
                                "dimension style. Two bake buttons: BakeLeaders / BakePieceLeaders. KeepLeaders keeps earlier " +
@@ -76,14 +76,14 @@ public class Script_Instance : GH_ScriptInstance
 
     static readonly Dictionary<string, string> ParamInfo = new Dictionary<string, string>
     {
-        { "CentreMarks",      "Centre marks: points, cross lines or plugs - as geometry or Rhino object ids (Guid or text)." },
-        { "Panels",           "Panels: Breps, surfaces or extrusions - as geometry or Rhino object ids. Holes are filled before projecting." },
-        { "Edges",            "Edges to measure to: curves - as geometry or Rhino object ids. Joined, then split at corners and joints." },
-        { "BakeLeaders",      "Button: bakes straight lines (Annotation::Lines), measured curves (Annotation::Curves) and their leaders (LineLeader / CurveLeader). Replaces the old ones unless KeepLeaders is on." },
-        { "BakePieceLeaders", "Button: replaces the edge pieces (Annotation::Pieces) and their leaders (Annotation::PieceLeader) - all of them, or with KeepLeaders on only those on the edges given now." },
-        { "UseLineLength",    "Toggle: curve leaders show the straight LINE length (on) or the CURVE length along the surface (off, default)." },
-        { "KeepLeaders",      "Toggle: on = BakeLeaders adds to the earlier lines, curves and leaders; pieces are cut at ALL curves on Annotation::Curves; BakePieceLeaders keeps the pieces of other edges; nothing baked before is deleted, even for marks no longer given. Off (default) = both buttons replace everything." },
-        { "LeaderLength",     "Number: distance from the edge to each leader's text, in model units. Empty = 14.4 x the drawn text height. Leaders are only lengthened (never shortened) to stay clear." },
+        { "CentreMarks",      "Centre marks: points, cross lines or plugs - as geometry or Rhino object ids (Guid or text). List access." },
+        { "Panels",           "Panels: Breps, surfaces or extrusions - as geometry or Rhino object ids. Holes are filled before projecting. List access." },
+        { "Edges",            "Edges to measure to: curves - as geometry or Rhino object ids. Joined, then split at corners and joints. List access." },
+        { "BakeLeaders",      "Button: bakes straight lines (Annotation::Lines), measured curves (Annotation::Curves) and their leaders (LineLeader / CurveLeader). Replaces the old ones unless KeepLeaders is on. Item access." },
+        { "BakePieceLeaders", "Button: replaces the edge pieces (Annotation::Pieces) and their leaders (Annotation::PieceLeader) - all of them, or with KeepLeaders on only those on the edges given now. Item access." },
+        { "UseLineLength",    "Toggle: curve leaders show the straight LINE length (on) or the CURVE length along the surface (off, default). Item access." },
+        { "KeepLeaders",      "Toggle: on = BakeLeaders adds to the earlier lines, curves and leaders; pieces are cut at ALL curves on Annotation::Curves; BakePieceLeaders keeps the pieces of other edges; nothing baked before is deleted, even for marks no longer given. Off (default) = both buttons replace everything. Item access." },
+        { "LeaderLength",     "Number: distance from the edge to each leader's text, in model units. Empty = 14.4 x the drawn text height. Leaders are only lengthened (never shortened) to stay clear. Item access." },
         { "Lines",            "Straight lines from each mark to its edge point (+50 past the edge)." },
         { "LineLengths",      "3D length of each straight line, mark to edge point." },
         { "Curves",           "Measured curves on the panel surface, mark to edge." },

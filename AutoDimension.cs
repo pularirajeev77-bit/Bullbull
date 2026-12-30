@@ -1,3 +1,4 @@
+// Version : 0.0.1
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,9 +53,9 @@ public class Script_Instance : GH_ScriptInstance
   private void SetMeta()
   {
     // Set Component Metadata for Rhino 8
-    Component.Name = "AutoDimension 1.0";
-    Component.NickName = "AutoDim";
-    Component.Message = "Auto Dimensioning";
+    Component.Name = "AutoDimension";
+    Component.NickName = "AutoDimension";
+    Component.Message = "AutoDimension v0.0.1";
     Component.Description = "Automatically dimensions curves, lines, polylines and arcs: segment lengths, angles, corner chains, overall size, hole diameters/counts and name tags. Each input branch is dimensioned as a separate drawing.";
 
     // the nicknames of the parameters are the variable names in the code, so only the tooltips are set here
@@ -64,9 +65,9 @@ public class Script_Instance : GH_ScriptInstance
       if (p != null) p.Description = desc;
     }
     P(Component.Params.Input, "Curves",
-      "Geometry to dimension: curves, lines, polylines or arcs (closed circles are treated as holes). Supply a data tree: every branch is one drawing, and later branches keep clear of the dimensions of earlier ones.");
+      "Geometry to dimension: curves, lines, polylines or arcs (closed circles are treated as holes). Supply a data tree: every branch is one drawing, and later branches keep clear of the dimensions of earlier ones. Tree access.");
     P(Component.Params.Input, "Bake",
-      "Boolean. True writes the dimensions into the Rhino model on layers Drawing::Dimension / Text / Marks / Tag (one Ctrl+Z undoes it). False (default) only previews them.");
+      "Boolean. True writes the dimensions into the Rhino model on layers Drawing::Dimension / Text / Marks / Tag (one Ctrl+Z undoes it). False (default) only previews them. Item access.");
     P(Component.Params.Output, "Dimensions",
       "The generated annotation objects (linear, angular, radial dimensions, text and leaders), one branch per input drawing.");
     P(Component.Params.Output, "Report",

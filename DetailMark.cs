@@ -2,7 +2,7 @@
 //  DETAIL MARK  -  Grasshopper C# Script component (plug and play)
 // ---------------------------------------------------------------------
 //  Name        : DetailMark
-//  Nickname    : DetMark
+//  Nickname    : DetailMark
 //  Category    : Extra / Drawing
 //  Description : Draws a detail mark like the SectionMark family:
 //                a circle standing perpendicular to the detail plane
@@ -26,13 +26,12 @@
 //    ClipPlane    : Plane   (Item)  - Origin = O, X = -Y, Y = -Z
 //
 //  Author  : Rajeev Pulari
-//  Version : 1.2 (2026-11-12)
+//  Version : 0.0.1  (2026-11-12)
 //    - Metadata and pin tooltips are set once (matched by pin Name), not every solve.
 //    - No crash without an active Rhino document: the label falls back to a default
 //      dimension style.
 //    - NaN / infinite Radius, MarkScale and TextHeight fall back to the defaults.
 //    - Label and Mark get the same flag size (MarkScale) and tail direction.
-//  Version 1.1 - first version in Bullbull.
 // =====================================================================
 
 #region Usings
@@ -64,7 +63,7 @@ public class Script_Instance : GH_ScriptInstance
 		ref object ClipPlane)
   {
     SetMetadata();
-    Component.Message = "Detail Mark 1.2";
+    Component.Message = "DetailMark v0.0.1";
 
     // ---- defaults / validation ----
     Plane pl = DetailPlane;
@@ -152,16 +151,16 @@ public class Script_Instance : GH_ScriptInstance
     if (Component == null || !PinsChanged()) return;
 
     Component.Name        = "DetailMark";
-    Component.NickName    = "DetMark";
+    Component.NickName    = "DetailMark";
     Component.Description = "Detail mark like the SectionMark family: a circle standing on the detail plane, " +
-                            "a tail with an arrow flag and a label, plus a clip plane. Rajeev Pulari, v1.2.";
+                            "a tail with an arrow flag and a label, plus a clip plane. Rajeev Pulari, v0.0.1.";
 
-    TipPin(Component.Params.Input, "DetailPlane", "Placement of the mark. Plane X = view direction (circle normal), tail runs along plane -Y. Required (World XY if invalid).");
-    TipPin(Component.Params.Input, "Radius", "Circle radius. Tail length = Radius x 1.333. Default 1.");
-    TipPin(Component.Params.Input, "MarkScale", "Size of the arrow flag at the tail end (flag = 1 x MarkScale). Default 1.");
-    TipPin(Component.Params.Input, "TextHeight", "Label text height. Default 1.");
-    TipPin(Component.Params.Input, "LabelText", "Label written beyond the flag. Default DET-1.");
-    TipPin(Component.Params.Input, "FlipMark", "True = tail, flag and label go to the other side (plane +Y). Default false.");
+    TipPin(Component.Params.Input, "DetailPlane", "Placement of the mark. Plane X = view direction (circle normal), tail runs along plane -Y. Required (World XY if invalid). Item access.");
+    TipPin(Component.Params.Input, "Radius", "Circle radius. Tail length = Radius x 1.333. Default 1. Item access.");
+    TipPin(Component.Params.Input, "MarkScale", "Size of the arrow flag at the tail end (flag = 1 x MarkScale). Default 1. Item access.");
+    TipPin(Component.Params.Input, "TextHeight", "Label text height. Default 1. Item access.");
+    TipPin(Component.Params.Input, "LabelText", "Label written beyond the flag. Default DET-1. Item access.");
+    TipPin(Component.Params.Input, "FlipMark", "True = tail, flag and label go to the other side (plane +Y). Default false. Item access.");
 
     TipPin(Component.Params.Output, "Mark", "Mark curves: the circle and the tail polyline with its flag.");
     TipPin(Component.Params.Output, "Label", "Label text entity - bake it or feed a text/annotation bake component.");

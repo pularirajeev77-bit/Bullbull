@@ -2,7 +2,7 @@
 //  SECTION MARK  -  Grasshopper C# Script component (plug and play)
 // ---------------------------------------------------------------------
 //  Name        : SectionMark
-//  Nickname    : SecMark
+//  Nickname    : SectionMark
 //  Category    : Extra / Drawing
 //  Description : Draws a plan section mark (line, two arrow flags and a
 //                label) flat on the input plane. Line runs along the
@@ -26,7 +26,7 @@
 //    ClipPlane    : Plane   (Item)  - Origin = O, X = -Y, Y = -Z
 //
 //  Author  : Rajeev Pulari
-//  Version : 2.2 (2026-11-12)
+//  Version : 0.0.1  (2026-11-12)
 //    - Moved from the temp repo (Drafting/) to Bullbull, branch Annotation.
 //    - Name, nickname and description are set once, not every solve.
 //    - No crash without an active Rhino document: the label falls back to a
@@ -63,7 +63,7 @@ public class Script_Instance : GH_ScriptInstance
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
-    Component.Message  = "Section Mark 2.2";
+    Component.Message  = "SectionMark v0.0.1";
 
     // ---- defaults / validation ----
     Plane pl = SectionPlane;
@@ -167,14 +167,14 @@ public class Script_Instance : GH_ScriptInstance
   {
     if (Component == null || !PinsChanged()) return;
     Component.Name        = "SectionMark";
-    Component.NickName    = "SecMark";
+    Component.NickName    = "SectionMark";
     Component.Description = "Plan section mark: section line, two arrow flags and a label flat on a plane, " +
-                            "plus its clip plane. Rajeev Pulari, v2.2.";
-    TipPin(Component.Params.Input, "SectionPlane", "Where the section mark goes (required). The line runs along the plane Y axis, arrows face its X axis.");
-    TipPin(Component.Params.Input, "MarkScale", "2D scale of the mark. Default 1 (line length 10).");
-    TipPin(Component.Params.Input, "TextHeight", "Label text height. Default 1.");
-    TipPin(Component.Params.Input, "LabelText", "Text written on the section mark. Empty = SEC-A.");
-    TipPin(Component.Params.Input, "FlipMark", "True = put the label at the other end of the line.");
+                            "plus its clip plane. Rajeev Pulari, v0.0.1.";
+    TipPin(Component.Params.Input, "SectionPlane", "Where the section mark goes (required). The line runs along the plane Y axis, arrows face its X axis. Item access.");
+    TipPin(Component.Params.Input, "MarkScale", "2D scale of the mark. Default 1 (line length 10). Item access.");
+    TipPin(Component.Params.Input, "TextHeight", "Label text height. Default 1. Item access.");
+    TipPin(Component.Params.Input, "LabelText", "Text written on the section mark. Empty = SEC-A. Item access.");
+    TipPin(Component.Params.Input, "FlipMark", "True = put the label at the other end of the line. Item access.");
     TipPin(Component.Params.Output, "Mark", "Section line + 2 arrow flags (curves).");
     TipPin(Component.Params.Output, "Label", "The label as a text entity (bakeable).");
     TipPin(Component.Params.Output, "ClipPlane", "Clip plane built from the section plane: origin O, X = -Y, Y = -Z.");

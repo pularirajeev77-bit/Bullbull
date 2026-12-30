@@ -7,12 +7,12 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 
 ## Components
 
-| Component | Nickname | What it does |
+| Component | File | What it does |
 |---|---|---|
-| [AutoDimension](#autodimension) | `AutoDim` | Automatically dimensions curves, lines, polylines and arcs without overlaps |
-| [SectionMark](#sectionmark) | `SecMark` | Plan section mark: section line, two arrow flags and a label on a plane, plus its clip plane |
-| [DetailMark](#detailmark) | `DetMark` | Detail mark: circle, tail with arrow flag and label on a plane, plus a clip plane |
-| [EdgeLeaders](#edgeleaders) | `EdgeLeaders` | Measures from centre marks square to panel edges, lays the lines onto the panels, cuts the edges into pieces and labels every length with leaders |
+| [AutoDimension](#autodimension) | `AutoDimension.cs` | Automatically dimensions curves, lines, polylines and arcs without overlaps |
+| [SectionMark](#sectionmark) | `SectionMark.cs` | Plan section mark: section line, two arrow flags and a label on a plane, plus its clip plane |
+| [DetailMark](#detailmark) | `DetailMark.cs` | Detail mark: circle, tail with arrow flag and label on a plane, plus a clip plane |
+| [EdgeLeaders](#edgeleaders) | `EdgeLeaders.cs` | Measures from centre marks square to panel edges, lays the lines onto the panels, cuts the edges into pieces and labels every length with leaders |
 
 ## How to use
 1. Drop a **C# Script** component on the Grasshopper canvas.
@@ -25,7 +25,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 
 ## AutoDimension
 
-**File:** `AutoDimension.cs`
+**File:** `AutoDimension.cs` &middot; v0.0.1
 
 Dimensions one or more drawings automatically: the length of every segment, angles at
 the corners (inside angle on closed shapes), corner position chains along the sides,
@@ -62,7 +62,7 @@ dimensioned again.
 
 ## DetailMark
 
-**File:** `DetailMark.cs` &middot; Component name: *DetailMark* &middot; v1.2
+**File:** `DetailMark.cs` &middot; v0.0.1
 
 Draws a detail mark in the style of the SectionMark family: a circle standing perpendicular
 to the detail plane (circle normal = plane X, the view direction), a tail leaving the circle
@@ -92,15 +92,15 @@ clip plane built from the detail plane.
 - Not compiled here (no Rhino) - test in Grasshopper.
 
 **Changelog**
-- **v1.2** (2026-11-12) - Metadata and tooltips set once; no crash without an active document;
+- **v0.0.1** (2026-11-12) - Metadata and tooltips set once; no crash without an active document;
   invalid sizes fall back to the defaults.
-- **v1.1** - First version.
+- **Earlier** - first version.
 
 ---
 
 ## SectionMark
 
-**File:** `SectionMark.cs` &middot; Component name: *SectionMark* &middot; v2.2
+**File:** `SectionMark.cs` &middot; v0.0.1
 
 Draws a **plan section mark** flat on a plane: the section line along the plane's Y axis, two
 arrow flags facing the plane's X axis, and a label at the near end (lower world Y), always
@@ -126,15 +126,15 @@ placed outside the line. Pairs with [DetailMark](#detailmark), which uses the sa
 - Not compiled here (no Rhino) - test in Grasshopper.
 
 **Changelog**
-- **v2.2** (2026-11-12) - Moved here from the temp repo. Metadata set once; no crash without an
+- **v0.0.1** (2026-11-12) - Moved here from the temp repo. Metadata set once; no crash without an
   active document; invalid sizes fall back to the defaults.
-- **v2.1** - Last version in temp (`Drafting/SectionMark.cs`).
+- **Earlier** - last version in temp (`Drafting/SectionMark.cs`).
 
 ---
 
 ## EdgeLeaders
 
-**File:** `EdgeLeaders.cs` &middot; Component name: *Edge Lines + Leaders* &middot; v3.2
+**File:** `EdgeLeaders.cs` &middot; v0.0.1
 
 Measures from centre marks to panel edges. From each mark, one line runs square (in plan) to each
 side it can see square-on, is laid onto the panel surface and stops exactly at the edge point in 3D.
@@ -179,4 +179,4 @@ curves and their leaders, one for the edge pieces and their leaders. Press both 
 - Not compiled here (no Rhino) - test in Grasshopper.
 
 **Changelog**
-- **v3.2** (2026-12-28) - Added to this branch. Metadata and tooltips set on the first run.
+- **v0.0.1** (2026-12-28) - Added to this branch. Metadata and tooltips set on the first run.
