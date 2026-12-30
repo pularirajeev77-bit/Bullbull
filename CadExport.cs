@@ -38,27 +38,28 @@ public class Script_Instance : GH_ScriptInstance
         double TextSize,
         ref object Result)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "CadExport")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "CadExport";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "CadExport";
-            Component.NickName = "CadExport";
+            if (newComponent) Component.NickName = "CadExport";
             Component.Message = "CadExport v2.1";
             Component.Description = "Exports points, curves and text to a DWG/DXF file on one layer, without leaving objects in the model.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Export", "Exports once each time this goes from False to True. Use a Button.");
-            SetTip(pi, "FileType", "DWG or DXF.");
+            SetTip(pi, "FileType", "File format to write: DWG or DXF.");
             SetTip(pi, "Folder", "Existing folder to save into.");
             SetTip(pi, "FileName", "File name without extension (an existing file is overwritten).");
             SetTip(pi, "LayerName", "Layer for the exported objects (nested as Parent::Child). Empty = CadExport.");
             SetTip(pi, "LayerColor", "Layer colour. Empty = black.");
-            SetTip(pi, "Points", "Points to export.");
+            SetTip(pi, "Points", "Points to write to the file, all on LayerName.");
             SetTip(pi, "Curves", "Curves / lines / polylines to export.");
             SetTip(pi, "TextPoints", "Insertion point for each text (centred).");
             SetTip(pi, "Texts", "Text strings, paired with TextPoints by index.");
             SetTip(pi, "TextSize", "Text height. 0 or less = no text exported.");
-            SetTip(Component.Params.Output, "Result", "Status of the last export.");
+            SetTip(Component.Params.Output, "Result", "Message about the last export: the file written, or why it failed.");
         }
 
         // Keep showing the last status between presses
@@ -122,7 +123,7 @@ public class Script_Instance : GH_ScriptInstance
             if (points != null)
                 foreach (var item in points)
                 {
-                    Point3d pt;
+                    Point3d pt = Point3d.Unset;
                     if (item != null && GH_Convert.ToPoint3d(Unwrap(item), ref pt, GH_Conversion.Both))
                         tempIds.Add(doc.Objects.AddPoint(pt, attr));
                     else if (item != null) skipped++;
@@ -251,4 +252,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

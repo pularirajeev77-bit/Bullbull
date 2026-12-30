@@ -34,11 +34,12 @@ public class Script_Instance : GH_ScriptInstance
         bool Group,
         ref object ObjectIds)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Bake_Pro")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Bake_Pro";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "Bake_Pro";
-            Component.NickName = "Bake";
+            if (newComponent) Component.NickName = "Bake";
             Component.Message = "Bake_Pro v2.1";
             Component.Description = "Bakes geometry with name, layer, colour, print width and isocurve density; optional grouping.";
 
@@ -222,4 +223,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

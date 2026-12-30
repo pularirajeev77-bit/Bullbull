@@ -46,17 +46,18 @@ public class Script_Instance : GH_ScriptInstance
         List<Color> LayerColors,
         ref object ExportedFiles)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "DWG/DXF Solid Exporter")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "DWG/DXF Solid Exporter";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "DWG/DXF Solid Exporter";
-            Component.NickName = "SolidExport";
+            if (newComponent) Component.NickName = "SolidExport";
             Component.Message = "Solid Scheme v3.2";
             Component.Description = "Exports one DWG/DXF per branch using the '" + SCHEME + "' scheme, so breps stay solids.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Export", "Exports once each time this goes from False to True. Use a Button.");
-            SetTip(pi, "FileType", "DWG or DXF (empty = DWG).");
+            SetTip(pi, "FileType", "File format to write: DWG or DXF. Empty = DWG.");
             SetTip(pi, "FileNames", "One file name per branch (first item of each branch, no extension). Existing files are overwritten.");
             SetTip(pi, "Folder", "Existing folder to save into.");
             SetTip(pi, "Solids", "Breps per file (branch i -> file i). Open planar holes are capped.");
@@ -301,4 +302,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
