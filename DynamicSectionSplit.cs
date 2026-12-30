@@ -51,11 +51,12 @@ public class Script_Instance : GH_ScriptInstance
         ref object SplitGeometry,
         ref object CutPlane)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Dynamic Section Split")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Dynamic Section Split";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name = "Dynamic Section Split";
-            Component.NickName = "DynSplit";
+            if (newComponent) Component.NickName = "DynSplit";
             Component.Message = "Section & Split v2.1";
             Component.Description = "Slides and rotates a cutting plane over the geometry; outputs section curves and the kept side.";
 
@@ -65,9 +66,9 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(pi, "Rotation", "Rotation about world X, Y, Z in multiples of pi (0.5 = 90 deg). 0,0,0 = horizontal plane.");
             SetTip(pi, "KeepSide", "0 = keep the side behind the plane normal, 1 = in front (any even / odd number works).");
             var po = Component.Params.Output;
-            SetTip(po, "Sections", "Section curves.");
+            SetTip(po, "Sections", "Curves where the cutting plane meets the geometry.");
             SetTip(po, "SplitGeometry", "Kept part of each object (capped where possible); the whole object if the plane misses it.");
-            SetTip(po, "CutPlane", "The cutting plane.");
+            SetTip(po, "CutPlane", "The cutting plane after Location and Rotation are applied.");
         }
 
         if (Geometry == null || Geometry.Count(g => g != null) == 0)
@@ -189,4 +190,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

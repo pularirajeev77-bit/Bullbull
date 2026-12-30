@@ -30,11 +30,12 @@ public class Script_Instance : GH_ScriptInstance
 
     private void RunScript(List<GeometryBase> Geometry)
     {
-        // 1. Metadata + pin tooltip (once)
-        if (this.Component != null && this.Component.Name != "Brushed Gold Emap")
+        // 1. Metadata + pin tooltip (kept up to date)
+        bool newComponent = this.Component != null && this.Component.Name != "Brushed Gold Emap";
+        if (this.Component != null && (PinsChanged() | newComponent))
         {
             this.Component.Name = "Brushed Gold Emap";
-            this.Component.NickName = "GoldEmap";
+            if (newComponent) this.Component.NickName = "GoldEmap";
             this.Component.Message = "Brushed Gold";
             this.Component.Description = "Shades Breps/Meshes with Rhino's brushed-gold environment map to read reflections and curvature. Display only.";
 
@@ -157,4 +158,30 @@ public class Script_Instance : GH_ScriptInstance
     hit.NickName = name;
     hit.Description = tip;
   }
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }
