@@ -123,11 +123,11 @@ Joins a list of lines into **one** multi-line text.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Mtext` | list | The lines |
+| `MultiLineText` | list | The lines |
 
 | Output | Meaning |
 |---|---|
-| `Stext` | One text with each line on its own row |
+| `SingleLineText` | One text with each line on its own row |
 
 **Example:** `[Line 1, Line 2, Line 3]` → one text:
 ```
@@ -148,11 +148,11 @@ The reverse: splits multi-line text into **separate lines**.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Stext` | list | One or more texts that may contain line breaks |
+| `SingleLineText` | list | One or more texts that may contain line breaks |
 
 | Output | Meaning |
 |---|---|
-| `Mtext` | One item per line |
+| `MultiLineText` | One item per line |
 
 **Example:** a Panel with three rows → `[row 1, row 2, row 3]`
 

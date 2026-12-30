@@ -31,7 +31,7 @@ public class Script_Instance : GH_ScriptInstance
 
 
 
-  private void RunScript(List<string> Mtext, ref object Stext)
+  private void RunScript(List<string> MultiLineText, ref object SingleLineText)
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -41,28 +41,28 @@ public class Script_Instance : GH_ScriptInstance
         Component.Name = "MultiToSingleLineText";
         Component.Description = "Joins a list of lines into one text, each line on its own row.";
 
-    if (Mtext == null || Mtext.Count == 0)
+    if (MultiLineText == null || MultiLineText.Count == 0)
     {
-        Stext = "";
+        SingleLineText = "";
         return;
     }
 
     List<string> lines = new List<string>();
-    foreach (var item in Mtext)
+    foreach (var item in MultiLineText)
     {
         if (item != null)
             lines.Add(item.ToString());
     }
 
-    Stext = string.Join(Environment.NewLine, lines);
+    SingleLineText = string.Join(Environment.NewLine, lines);
   }
 
   // ---------------------------------------------------------------- pin tooltips
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Mtext", "The lines to join into one multi-line text (list). List access.");
-    TipPin(Component.Params.Output, "Stext", "One text with each line on its own row.");
+    TipPin(Component.Params.Input, "MultiLineText", "The lines to join into one multi-line text (list). List access.");
+    TipPin(Component.Params.Output, "SingleLineText", "One text with each line on its own row.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

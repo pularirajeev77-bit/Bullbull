@@ -26,7 +26,7 @@ public class Script_Instance : GH_ScriptInstance
       Reflect(object obj, string method_name)
   */
 
-  private void RunScript(List<string> Stext, ref object Mtext)
+  private void RunScript(List<string> SingleLineText, ref object MultiLineText)
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -36,17 +36,17 @@ public class Script_Instance : GH_ScriptInstance
         Component.Name = "SingleToMultiLineText";
         Component.Description = "Splits texts at their line breaks into a list with one line per item.";
 
-    // Stext is declared List<string>, so Grasshopper always hands us a
+    // SingleLineText is declared List<string>, so Grasshopper always hands us a
     // list here (an unconnected list input defaults to empty, not a bare
     // string or null) -- the original "is IList" / "single string" /
     // "null" three-way split was dead code, since only the list branch
-    // could ever actually run. Kept a defensive null-check on Stext
+    // could ever actually run. Kept a defensive null-check on SingleLineText
     // itself as cheap insurance, but dropped the unreachable branches.
     List<string> output = new List<string>();
 
-    if (Stext != null)
+    if (SingleLineText != null)
     {
-      foreach (string item in Stext)
+      foreach (string item in SingleLineText)
       {
         if (item == null) continue;
         // If a list element is itself multi-line text, split it
@@ -55,15 +55,15 @@ public class Script_Instance : GH_ScriptInstance
       }
     }
 
-    Mtext = output;
+    MultiLineText = output;
   }
 
   // ---------------------------------------------------------------- pin tooltips
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Stext", "One or more texts that may contain line breaks. List access.");
-    TipPin(Component.Params.Output, "Mtext", "The separate lines, one list item per line.");
+    TipPin(Component.Params.Input, "SingleLineText", "One or more texts that may contain line breaks. List access.");
+    TipPin(Component.Params.Output, "MultiLineText", "The separate lines, one list item per line.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
