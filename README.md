@@ -155,8 +155,8 @@ which coordinate system.
 | `Steps` | item | Number of passes (0 = 1) |
 | `SmoothX` / `SmoothY` / `SmoothZ` | item | Which directions may move |
 | `FixBoundaries` | item | Keep open edges / curve ends fixed |
-| `CoordSystem` | item | `0` World, `1` CPlane (uses `SmoothPlane`), `2` Object |
-| `SmoothPlane` | item | Plane for `CoordSystem = 1` (missing = World XY) |
+| `CoordinateSystem` | item | `0` World, `1` CPlane (uses `SmoothPlane`), `2` Object |
+| `SmoothPlane` | item | Plane for `CoordinateSystem = 1` (missing = World XY) |
 | `VertexIndices` | list | **Mesh only** - smooth just these vertices (empty = all) |
 
 | Output | Meaning |
@@ -166,7 +166,7 @@ which coordinate system.
 
 **Good to know**
 - **CPlane fix:** the plane was only passed to meshes; curves and surfaces were
-  smoothed in CPlane mode **without** the plane, so `CoordSystem = 1` had no effect
+  smoothed in CPlane mode **without** the plane, so `CoordinateSystem = 1` had no effect
   on them. It is now used for all types.
 - **Mesh smooth result checked:** a failed mesh smooth (e.g. an out-of-range vertex
   index) used to pass silently. Bad indices are now dropped with a warning, and a
@@ -178,7 +178,7 @@ which coordinate system.
 - Renamed to full words: `geometry, smoothFactor, numSteps, xSmooth, ySmooth,
   zSmooth, fixBoundaries, coordSystem, plane, vertexIndices` / `result, info` ->
   `Geometry, SmoothFactor, Steps, SmoothX, SmoothY, SmoothZ, FixBoundaries,
-  CoordSystem, SmoothPlane, VertexIndices` / `Result, Info`. (`plane` became
+  CoordinateSystem, SmoothPlane, VertexIndices` / `Result, Info`. (`plane` became
   `SmoothPlane` so it can't clash with the `Plane` type.)
 - Not compiled here (no Rhino) - test in Grasshopper.
 

@@ -17,8 +17,8 @@
     Steps         : int    (Item) - number of smoothing passes (0 = 1)
     SmoothX/Y/Z   : bool   (Item) - which directions may move
     FixBoundaries : bool   (Item) - keep open edges / curve ends fixed
-    CoordSystem   : int    (Item) - 0 = World, 1 = CPlane (SmoothPlane), 2 = Object
-    SmoothPlane   : Plane  (Item) - plane for CoordSystem 1. Missing = World XY
+    CoordinateSystem   : int    (Item) - 0 = World, 1 = CPlane (SmoothPlane), 2 = Object
+    SmoothPlane   : Plane  (Item) - plane for CoordinateSystem 1. Missing = World XY
     VertexIndices : List<int> (List) - MESH ONLY: smooth just these vertices (empty = all)
 
   Outputs:
@@ -51,7 +51,7 @@ public class Script_Instance : GH_ScriptInstance
     bool SmoothY,
     bool SmoothZ,
     bool FixBoundaries,
-    int CoordSystem,
+    int CoordinateSystem,
     Plane SmoothPlane,
     List<int> VertexIndices,
     ref object Result,
@@ -74,8 +74,8 @@ public class Script_Instance : GH_ScriptInstance
       SetTip(pi, "SmoothY", "Allow movement along Y of the coordinate system. Item access.");
       SetTip(pi, "SmoothZ", "Allow movement along Z of the coordinate system. Item access.");
       SetTip(pi, "FixBoundaries", "Keep open edges / curve end points fixed. Item access.");
-      SetTip(pi, "CoordSystem", "0 = World, 1 = CPlane (uses SmoothPlane), 2 = Object. Item access.");
-      SetTip(pi, "SmoothPlane", "Plane used when CoordSystem = 1. Missing = World XY. Item access.");
+      SetTip(pi, "CoordinateSystem", "0 = World, 1 = CPlane (uses SmoothPlane), 2 = Object. Item access.");
+      SetTip(pi, "SmoothPlane", "Plane used when CoordinateSystem = 1. Missing = World XY. Item access.");
       SetTip(pi, "VertexIndices", "Mesh only: smooth just these vertex indices. Empty = all. List access.");
       SetTip(Component.Params.Output, "Result", "The smoothed geometry, same type as the input.");
       SetTip(Component.Params.Output, "Info", "Message about what was smoothed, or why nothing changed.");
@@ -87,7 +87,7 @@ public class Script_Instance : GH_ScriptInstance
     Plane plane = SmoothPlane.IsValid ? SmoothPlane : Plane.WorldXY;
 
     SmoothingCoordinateSystem csys;
-    switch (CoordSystem)
+    switch (CoordinateSystem)
     {
       case 1:  csys = SmoothingCoordinateSystem.CPlane; break;
       case 2:  csys = SmoothingCoordinateSystem.Object; break;
