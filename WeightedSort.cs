@@ -29,16 +29,17 @@ public class Script_Instance : GH_ScriptInstance
 		ref object Indices,
 		ref object Keys)
   {
-    // --- Metadata + pin tooltips (once) ---
-    if (this.Component != null && this.Component.Name != "Weighted Sort")
+    // --- Metadata + pin tooltips (kept up to date) ---
+    bool newComponent = this.Component != null && this.Component.Name != "Weighted Sort";
+    if (this.Component != null && (PinsChanged() | newComponent))
     {
       this.Component.Name = "Weighted Sort";
-      this.Component.NickName = "WeightSort";
+      if (newComponent) this.Component.NickName = "WeightSort";
       this.Component.Message = "Weighted Sort v2.0";
       this.Component.Description = "Sorts points by a weighted key: X_Mult*X^2 + Y_Mult*Y^2 + Z_Mult*Z^2.";
 
       SetTip(this.Component.Params.Input, 0, "Points",
-        "The points to sort.");
+        "Points to sort by the weighted X, Y, Z key.");
       SetTip(this.Component.Params.Input, 1, "X_Mult",
         "Weight on X. The key uses X_Mult * X squared (X's sign is lost).");
       SetTip(this.Component.Params.Input, 2, "Y_Mult",
@@ -120,5 +121,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }

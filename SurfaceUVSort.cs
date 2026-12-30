@@ -43,22 +43,23 @@ public class Script_Instance : GH_ScriptInstance
         ref object UVParams,
         ref object OriginalIndices)
     {
-        // Metadata + pin tooltips (once)
-        if (Component != null && Component.Name != "Surface Point UV Sorter")
+        // Metadata + pin tooltips (kept up to date)
+        bool newComponent = Component != null && Component.Name != "Surface Point UV Sorter";
+        if (Component != null && (PinsChanged() | newComponent))
         {
             Component.Name        = "Surface Point UV Sorter";
-            Component.NickName    = "UVSort";
+            if (newComponent) Component.NickName    = "UVSort";
             Component.Message     = "UV Sort v2.1";
             Component.Description = "Sorts points by their UV parameters on a surface, row by row. "
                                   + "Toggle the primary axis between U and V. Returns original indices.";
 
             var pi = Component.Params.Input;
             SetTip(pi, "Points", "Points to sort (on or near the surface). List access.");
-            SetTip(pi, "Surface", "Target surface.");
+            SetTip(pi, "Surface", "Surface whose UV directions set the order of the points.");
             SetTip(pi, "SortUFirst", "True = rows by U (then V inside a row). False = rows by V (then U).");
             SetTip(pi, "Tolerance", "Points whose primary parameter differs by less than this form one row. Surface parameter units. 0 = 0.001.");
             var po = Component.Params.Output;
-            SetTip(po, "SortedPoints", "Points in sorted order.");
+            SetTip(po, "SortedPoints", "The points in sorted order, row by row.");
             SetTip(po, "UVParams", "(u, v) of each sorted point on the surface.");
             SetTip(po, "OriginalIndices", "Index of each sorted point in the input list.");
         }
@@ -147,4 +148,30 @@ public class Script_Instance : GH_ScriptInstance
         hit.Description = tip;
     }
     // </Custom additional code>
+
+    // ---- tooltips stay up to date
+    // True when inputs / outputs were added, renamed, recreated or lost their text
+    // since the last check, so the names and tooltips are written again.
+    private string _knownPins = null;
+    private bool _pinsSettled = false;
+
+    private bool PinsChanged()
+    {
+        var state = new System.Text.StringBuilder();
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+        foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+            state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+        string now = state.ToString();
+        if (now != _knownPins)
+        {
+            _knownPins = now;
+            _pinsSettled = false;
+            return true;
+        }
+        if (_pinsSettled) return false;
+        _pinsSettled = true;    // one more pass, then quiet until something changes
+        return true;
+    }
 }

@@ -22,11 +22,12 @@ public class Script_Instance : GH_ScriptInstance
 {
   private void RunScript(List<Point3d> Points, double Tolerance, ref object UniquePts)
   {
-    // --- Metadata + pin tooltips (once) ---
-    if (this.Component != null && this.Component.Name != "Cull Duplicate Points")
+    // --- Metadata + pin tooltips (kept up to date) ---
+    bool newComponent = this.Component != null && this.Component.Name != "Cull Duplicate Points";
+    if (this.Component != null && (PinsChanged() | newComponent))
     {
       this.Component.Name = "Cull Duplicate Points";
-      this.Component.NickName = "CullDupPt";
+      if (newComponent) this.Component.NickName = "CullDupPt";
       this.Component.Message = "Cull Duplicate Points";
       this.Component.Description = "Removes duplicate points from a list, within a distance tolerance.";
 
@@ -88,5 +89,31 @@ public class Script_Instance : GH_ScriptInstance
     if (hit == null) return;
     hit.NickName = name;
     hit.Description = tip;
+  }
+
+  // ---- tooltips stay up to date
+  // True when inputs / outputs were added, renamed, recreated or lost their text
+  // since the last check, so the names and tooltips are written again.
+  private string _knownPins = null;
+  private bool _pinsSettled = false;
+
+  private bool PinsChanged()
+  {
+      var state = new System.Text.StringBuilder();
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Input)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+      foreach (Grasshopper.Kernel.IGH_Param p in Component.Params.Output)
+          state.Append(p.InstanceGuid).Append(p.Name).Append(p.NickName).Append(p.Description).Append('|');
+
+      string now = state.ToString();
+      if (now != _knownPins)
+      {
+          _knownPins = now;
+          _pinsSettled = false;
+          return true;
+      }
+      if (_pinsSettled) return false;
+      _pinsSettled = true;    // one more pass, then quiet until something changes
+      return true;
   }
 }
