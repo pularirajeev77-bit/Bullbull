@@ -2,7 +2,7 @@
 /*
  * Author: Rajeev Pulari
  * Rhino 8 | Grasshopper C#
- * Component: CreateTree v1.1
+ * Component: CreateTree v0.0.1
  * Description: Builds a data tree from a flat list: item i goes into branch
  *              {BranchIndex[i]} (mimics Elefront "Create Tree").
  */
@@ -32,7 +32,7 @@ public class Script_Instance : GH_ScriptInstance
         {
             Component.Name = "CreateTree";
             if (newComponent) Component.NickName = "CreateTree";
-            Component.Message = "Mimic Elefront";
+            Component.Message = "CreateTree v0.0.1";
             Component.Description = "Sorts a flat list into a tree: item i goes into branch {BranchIndex[i]}.";
 
             SetTip(Component.Params.Input, "Data", "Items to sort into branches. List access.");

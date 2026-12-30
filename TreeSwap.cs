@@ -1,6 +1,6 @@
 /*
   Rhino 8 | Grasshopper C#
-  Component: Dynamic TreeSwap v1.1
+  Component: TreeSwap v0.0.1
   Description: Swaps the first two indices of every branch path
                ({A;B;...} -> {B;A;...}), e.g. rows <-> columns.
                A flat tree {i} becomes {0;i}.
@@ -21,12 +21,12 @@ public class Script_Instance : GH_ScriptInstance
     private void RunScript(DataTree<object> Data, ref object SwappedTree)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Dynamic Tree Swap";
+        bool newComponent = Component != null && Component.Name != "TreeSwap";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Dynamic Tree Swap";
-            if (newComponent) Component.NickName = "Dynamic TreeSwap";
-            Component.Message = "Dynamic Data Tree Swapping";
+            Component.Name = "TreeSwap";
+            if (newComponent) Component.NickName = "TreeSwap";
+            Component.Message = "TreeSwap v0.0.1";
             Component.Description = "Swaps the first two path indices of every branch: {A;B;...} -> {B;A;...}. Flat {i} -> {0;i}.";
 
             SetTip(Component.Params.Input, "Data", "Data tree whose first two path indices are swapped. Set to Tree access.");

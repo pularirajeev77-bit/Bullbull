@@ -1,19 +1,8 @@
-# Bullbull - `Tree` branch
+# Bullbull - Tree
 
 C# script components for **Rhino 8 Grasshopper**: data-tree tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -28,13 +17,13 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 |---|---|---|
 | [CreateTree](#createtree) | `CreateTree.cs` | Sorts a flat list into branches by index (like Elefront Create Tree) |
 | [TreeSwap](#treeswap) | `TreeSwap.cs` | Swaps the first two path indices ({A;B} -> {B;A}) |
-| [TreeSwap+](#treeswap-1) | `TreeSwapPrefix.cs` | Swaps indices for 2+ names, prefixes {0} for 1 name |
+| [TreeSwapPrefix](#treeswapprefix) | `TreeSwapPrefix.cs` | Swaps indices for 2+ names, prefixes {0} for 1 name |
 
 ---
 
 ## CreateTree
 
-**File:** `CreateTree.cs`
+**File:** `CreateTree.cs` &middot; v0.0.1
 
 Turns a flat list into a **data tree**: item `i` of `Data` goes into branch
 `{BranchIndex[i]}`. Same idea as Elefront's *Create Tree* - handy for grouping
@@ -64,7 +53,7 @@ Example: `Data = a, b, c, d` and `BranchIndex = 2, 0, 2, 1` gives
 
 ## TreeSwap
 
-**File:** `TreeSwap.cs`
+**File:** `TreeSwap.cs` &middot; v0.0.1
 
 Swaps the **first two indices of every branch path**: `{A;B;...}` becomes
 `{B;A;...}` - e.g. turn rows into columns, or regroup "per panel / per layer"
@@ -95,9 +84,9 @@ becomes `{0;0} a` &middot; `{0;1} c` &middot; `{1;0} b` &middot; `{1;1} d`.
 
 ---
 
-## TreeSwap+
+## TreeSwapPrefix
 
-**File:** `TreeSwapPrefix.cs`
+**File:** `TreeSwapPrefix.cs` &middot; v0.0.1
 
 A **count-driven** version of TreeSwap. The number of items in `Names` decides
 what happens to `Data`, so a definition keeps the same tree shape whether it is
@@ -124,6 +113,6 @@ fed one item (e.g. one panel) or many:
   Mixed-depth input that collides is merged with a warning.
 - An unconnected `Names` counts as empty (no output) instead of a generic message.
 - Renamed: `names, data` / `outTree` -> `Names, Data` / `SwappedTree`. The
-  component is named **TreeSwap+** so it can't be confused with TreeSwap
+  component is named **TreeSwapPrefix** so it can't be confused with TreeSwap
   (both used the same name and nickname before).
 - Not compiled here (no Rhino) - test in Grasshopper.

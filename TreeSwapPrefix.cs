@@ -1,6 +1,6 @@
 /*
   Rhino 8 | Grasshopper C#
-  Component: Dynamic TreeSwap + Prefix v1.1
+  Component: TreeSwapPrefix v0.0.1
   Description: Decides from the Names count how to restructure Data:
                  2+ names -> swap the first two path indices {A;B;...} -> {B;A;...}
                  1 name   -> prefix every path with 0: {A;B} -> {0;A;B}
@@ -26,12 +26,12 @@ public class Script_Instance : GH_ScriptInstance
         ref object SwappedTree)
     {
         // Metadata + pin tooltips (kept up to date)
-        bool newComponent = Component != null && Component.Name != "Dynamic Tree Swap + Prefix";
+        bool newComponent = Component != null && Component.Name != "TreeSwapPrefix";
         if (Component != null && (PinsChanged() | newComponent))
         {
-            Component.Name = "Dynamic Tree Swap + Prefix";
-            if (newComponent) Component.NickName = "TreeSwap+";
-            Component.Message = "Swap / Prefix {0}";
+            Component.Name = "TreeSwapPrefix";
+            if (newComponent) Component.NickName = "TreeSwapPrefix";
+            Component.Message = "TreeSwapPrefix v0.0.1";
             Component.Description = "2+ Names: swap first two path indices. 1 Name: prefix paths with {0}. 0 Names: no output.";
 
             SetTip(Component.Params.Input, "Names", "Only the count matters: 2+ = swap, 1 = prefix {0}, 0 = no output. List access.");
