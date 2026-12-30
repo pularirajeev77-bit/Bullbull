@@ -6,12 +6,12 @@
   Description:
     Detects vertices where INTERNAL angle is BETWEEN min-max (domain).
     Inputs:
-      • Crv → Curve (Polyline)
-      • Dom → Angle domain [min, max] radians
+      • Curve → Curve (Polyline)
+      • Domain → Angle domain [min, max] radians
     Outputs:
       • P → Points where min <= internal angle <= max
       • N → Bisector vector at that corner (pointing inside the shape)
-      • T → Parameter values on Crv
+      • T → Parameter values on Curve
 */
 
 using System;
@@ -23,11 +23,11 @@ using Grasshopper.Kernel;
 public class Script_Instance : GH_ScriptInstance
 {
     private void RunScript(
-		Curve Crv,
-		Interval Dom,
-		ref object P,
-		ref object N,
-		ref object T)
+		Rhino.Geometry.Curve Curve,
+		Interval Domain,
+		ref object Point,
+		ref object Normal,
+		ref object Tangent)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -38,8 +38,8 @@ public class Script_Instance : GH_ScriptInstance
 
         // Min/Max instead of T0/T1: a domain typed the other way round
         // (e.g. 2.0 To 1.0) used to match nothing at all
-        double angMin = Dom.Min;
-        double angMax = Dom.Max;
+        double angMin = Domain.Min;
+        double angMax = Domain.Max;
 
         var outP = new List<Point3d>();
         var outN = new List<Vector3d>();
@@ -51,9 +51,9 @@ public class Script_Instance : GH_ScriptInstance
 
         try
         {
-            if (Crv == null || !Crv.TryGetPolyline(out Polyline pline))
+            if (Curve == null || !Curve.TryGetPolyline(out Polyline pline))
             {
-                P = outP; N = outN; T = outT;
+                Point = outP; Normal = outN; Tangent = outT;
                 return;
             }
 
@@ -63,12 +63,12 @@ public class Script_Instance : GH_ScriptInstance
             pline.DeleteShortSegments(tol);
 
             var pts = new List<Point3d>(pline);
-            bool isClosed = Crv.IsClosed;
+            bool isClosed = Curve.IsClosed;
             if (isClosed && pts.Count >= 2 && pts[0].DistanceTo(pts[pts.Count - 1]) <= tol)
                 pts.RemoveAt(pts.Count - 1);  // treat as n unique vertices
 
             int count = pts.Count;
-            if (count < 3) { P = outP; N = outN; T = outT; return; }
+            if (count < 3) { Point = outP; Normal = outN; Tangent = outT; return; }
 
             // For a closed polyline: the Newell normal. It always points so
             // the polyline runs counter-clockwise around it, which tells us
@@ -121,8 +121,8 @@ public class Script_Instance : GH_ScriptInstance
 
                     // Parameter on the input curve itself. Before, this was
                     // the Polyline's own index parameter (0, 1, 2 ... per
-                    // vertex), which doesn't match Crv's domain.
-                    Crv.ClosestPoint(curr, out double tc);
+                    // vertex), which doesn't match Curve's domain.
+                    Curve.ClosestPoint(curr, out double tc);
                     outT.Add(tc);
 
                     // Bisector of the corner, pointing inside the shape
@@ -146,9 +146,9 @@ public class Script_Instance : GH_ScriptInstance
             Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Error: " + ex.Message);
         }
 
-        P = outP;
-        N = outN;
-        T = outT;
+        Point = outP;
+        Normal = outN;
+        Tangent = outT;
     }
 
     // Normal of a closed polygon (Newell's method), oriented so the
@@ -171,11 +171,11 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "A polyline (a list works; you get one branch per curve). Item access.");
-    TipPin(Component.Params.Input, "Dom", "Angle range as a domain, in radians, min and max included. Item access.");
-    TipPin(Component.Params.Output, "P", "The corner points whose angle is within Dom.");
-    TipPin(Component.Params.Output, "N", "At each of those corners, the direction splitting the angle in half, pointing inside the shape.");
-    TipPin(Component.Params.Output, "T", "Where each corner is on the curve (curve parameter)");
+    TipPin(Component.Params.Input, "Curve", "A polyline (a list works; you get one branch per curve). Item access.");
+    TipPin(Component.Params.Input, "Domain", "Angle range as a domain, in radians, min and max included. Item access.");
+    TipPin(Component.Params.Output, "Point", "The corner points whose angle is within Domain.");
+    TipPin(Component.Params.Output, "Normal", "At each of those corners, the direction splitting the angle in half, pointing inside the shape.");
+    TipPin(Component.Params.Output, "Tangent", "Where each corner is on the curve (curve parameter)");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

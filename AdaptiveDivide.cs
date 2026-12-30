@@ -12,24 +12,24 @@ using Grasshopper.Kernel.Types;
 public class Script_Instance : GH_ScriptInstance
 {
     // Inputs:
-    //   Crv      - curve to divide (any curve: NURBS, polycurve, line, arc, circle ...)
-    //   ForcePts - optional points; the division always passes through their
+    //   Curve      - curve to divide (any curve: NURBS, polycurve, line, arc, circle ...)
+    //   ForcePoints - optional points; the division always passes through their
     //              closest points on the curve
-    //   CullIdx  - optional indices of output points to remove (-1 = last)
-    //   Tol      - max distance allowed between the curve and the polyline
+    //   CullIndices  - optional indices of output points to remove (-1 = last)
+    //   Tolerance      - max distance allowed between the curve and the polyline
     //              (0 / unplugged = 0.01)
-    //   MaxSeg   - max number of polyline segments (0 / unplugged = 100, minimum 4)
+    //   MaxSegments   - max number of polyline segments (0 / unplugged = 100, minimum 4)
     // Outputs:
-    //   Pts   - division points
-    //   PLine - polyline through the points
+    //   Points   - division points
+    //   Polyline - polyline through the points
     private void RunScript(
-		object Crv,
-		List<Point3d> ForcePts,
-		List<int> CullIdx,
-		double Tol,
-		int MaxSeg,
-		ref object Pts,
-		ref object PLine)
+		object Curve,
+		List<Point3d> ForcePoints,
+		List<int> CullIndices,
+		double Tolerance,
+		int MaxSegments,
+		ref object Points,
+		ref object Polyline)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -44,17 +44,17 @@ public class Script_Instance : GH_ScriptInstance
         // Circle and Polyline values. The old "is Curve / is GH_Curve"
         // check returned nothing for those (e.g. a curve coming from a
         // Line or Circle component arrives as a Line/Circle, not a Curve).
-        Curve crv = null;
-        if (Crv is Curve) crv = (Curve)Crv;
-        else GH_Convert.ToCurve(Crv, ref crv, GH_Conversion.Both);
+        Rhino.Geometry.Curve crv = null;
+        if (Curve is Rhino.Geometry.Curve) crv = (Rhino.Geometry.Curve)Curve;
+        else GH_Convert.ToCurve(Curve, ref crv, GH_Conversion.Both);
 
         if (crv == null) return;
 
-        // 2. Safely parse Custom Points (ForcePts)
+        // 2. Safely parse Custom Points (ForcePoints)
         List<Point3d> inputPoints = new List<Point3d>();
-        if (ForcePts != null)
+        if (ForcePoints != null)
         {
-            foreach (object obj in ForcePts)
+            foreach (object obj in ForcePoints)
             {
                 Point3d pOut = Point3d.Unset;
                 if (GH_Convert.ToPoint3d(obj, ref pOut, GH_Conversion.Both))
@@ -66,9 +66,9 @@ public class Script_Instance : GH_ScriptInstance
 
         // 3. Safely parse Cull Indices
         List<int> rawCullIndices = new List<int>();
-        if (CullIdx != null)
+        if (CullIndices != null)
         {
-            foreach (object obj in CullIdx)
+            foreach (object obj in CullIndices)
             {
                 int idx = 0;
                 if (GH_Convert.ToInt32(obj, out idx, GH_Conversion.Both))
@@ -79,17 +79,17 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 4. Tolerance
-        // A double input can never be null, so an unplugged Tol arrives as 0.
+        // A double input can never be null, so an unplugged Tolerance arrives as 0.
         // Before, 0 fell through to the 0.001 fallback instead of the 0.01
         // default. 0 or less now means "use the default".
-        double tol = (Tol > 0) ? Tol : 0.01;
+        double tol = (Tolerance > 0) ? Tolerance : 0.01;
 
         // 5. Max Edges
-        // Same for an int: unplugged MaxSeg arrives as 0, which was raised
+        // Same for an int: unplugged MaxSegments arrives as 0, which was raised
         // to the minimum of 4 -- the 4 starting segments already reach
         // that, so no adaptive division happened at all. 0 or less now
         // means the default of 100; 1-3 still become 4.
-        int maxEdges = (MaxSeg > 0) ? MaxSeg : 100;
+        int maxEdges = (MaxSegments > 0) ? MaxSegments : 100;
         if (maxEdges < 4) maxEdges = 4;
 
         // 6. Bootstrap initial segments & inject custom points
@@ -189,12 +189,12 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 10. Assign Outputs
-        Pts = finalPts;
-        if (finalPts.Count >= 2) PLine = new Polyline(finalPts);
-        else PLine = null;
+        Points = finalPts;
+        if (finalPts.Count >= 2) Polyline = new Rhino.Geometry.Polyline(finalPts);
+        else Polyline = null;
     }
 
-    private double GetMaxDeviation(Curve crv, double t0, double t1, out double worstT)
+    private double GetMaxDeviation(Rhino.Geometry.Curve crv, double t0, double t1, out double worstT)
     {
         Point3d p0 = crv.PointAt(t0);
         Point3d p1 = crv.PointAt(t1);
@@ -225,13 +225,13 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The curve to divide (NURBS, polycurve, line, arc, circle …). Item access.");
-    TipPin(Component.Params.Input, "ForcePts", "Optional points — the division always includes the closest point on the curve to each. List access.");
-    TipPin(Component.Params.Input, "CullIdx", "Optional indices of points to remove from the result; negative counts from the end (-1 = last). List access.");
-    TipPin(Component.Params.Input, "Tol", "Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01. Item access.");
-    TipPin(Component.Params.Input, "MaxSeg", "Max number of polyline segments. Unplugged or 0 → 100; at least 4. Item access.");
-    TipPin(Component.Params.Output, "Pts", "The division points, in order along the curve.");
-    TipPin(Component.Params.Output, "PLine", "The polyline through those points.");
+    TipPin(Component.Params.Input, "Curve", "The curve to divide (NURBS, polycurve, line, arc, circle …). Item access.");
+    TipPin(Component.Params.Input, "ForcePoints", "Optional points — the division always includes the closest point on the curve to each. List access.");
+    TipPin(Component.Params.Input, "CullIndices", "Optional indices of points to remove from the result; negative counts from the end (-1 = last). List access.");
+    TipPin(Component.Params.Input, "Tolerance", "Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01. Item access.");
+    TipPin(Component.Params.Input, "MaxSegments", "Max number of polyline segments. Unplugged or 0 → 100; at least 4. Item access.");
+    TipPin(Component.Params.Output, "Points", "The division points, in order along the curve.");
+    TipPin(Component.Params.Output, "Polyline", "The polyline through those points.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

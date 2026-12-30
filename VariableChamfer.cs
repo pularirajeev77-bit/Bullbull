@@ -12,13 +12,13 @@ using Grasshopper.Kernel.Types;
 public class Script_Instance : GH_ScriptInstance
 {
     // Inputs:
-    //   Crv  - polyline to chamfer (other curves are converted to a polyline first)
-    //   Dist - chamfer distances; the 1st chamfered corner uses Dist[0], the
-    //          2nd Dist[1] ..., cycling back to the start if the list is shorter
-    //   Idx  - vertex indices to chamfer (-1 = last vertex); empty = all corners
+    //   Curve  - polyline to chamfer (other curves are converted to a polyline first)
+    //   Distances - chamfer distances; the 1st chamfered corner uses Distances[0], the
+    //          2nd Distances[1] ..., cycling back to the start if the list is shorter
+    //   Indices  - vertex indices to chamfer (-1 = last vertex); empty = all corners
     // Output:
-    //   PLine - the chamfered polyline
-    private void RunScript(object Crv, List<double> Dist, List<int> Idx, ref object PLine)
+    //   Polyline - the chamfered polyline
+    private void RunScript(object Curve, List<double> Distances, List<int> Indices, ref object Polyline)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -35,17 +35,17 @@ public class Script_Instance : GH_ScriptInstance
         // GH_Convert.ToCurve on the raw input also accepts Polyline, Line,
         // Arc and Circle values, which matched neither "is Curve" nor
         // "is GH_Curve" before and gave no output.
-        Curve crv = null;
-        if (Crv is Curve) crv = (Curve)Crv;
-        else GH_Convert.ToCurve(Crv, ref crv, GH_Conversion.Both);
+        Rhino.Geometry.Curve crv = null;
+        if (Curve is Rhino.Geometry.Curve) crv = (Rhino.Geometry.Curve)Curve;
+        else GH_Convert.ToCurve(Curve, ref crv, GH_Conversion.Both);
 
         if (crv == null) return;
 
-        // 2. Safely Parse Distances (Dist) into a List
+        // 2. Safely Parse Distances (Distances) into a List
         List<double> dists = new List<double>();
-        if (Dist != null)
+        if (Distances != null)
         {
-            foreach (object obj in Dist)
+            foreach (object obj in Distances)
             {
                 double dOut = 0.0;
                 // Grasshopper SDK: Primitives use 'out'
@@ -57,11 +57,11 @@ public class Script_Instance : GH_ScriptInstance
         }
         if (dists.Count == 0) dists.Add(0.0); // Fallback to 0 if list is empty
 
-        // 3. Safely Parse Indices (Idx) into a List
+        // 3. Safely Parse Indices (Indices) into a List
         List<int> targetIndices = new List<int>();
-        if (Idx != null)
+        if (Indices != null)
         {
-            foreach (object obj in Idx)
+            foreach (object obj in Indices)
             {
                 int iOut = 0;
                 // Grasshopper SDK: Primitives use 'out'
@@ -73,7 +73,7 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 4. Extract or Convert to Polyline
-        Polyline poly;
+        Rhino.Geometry.Polyline poly;
         if (!crv.TryGetPolyline(out poly))
         {
             // ToPolyline(tolerance, angleTolerance, minimumLength, maximumLength).
@@ -88,7 +88,7 @@ public class Script_Instance : GH_ScriptInstance
 
         if (poly == null || poly.Count < 3)
         {
-            PLine = crv; // Cannot chamfer a simple line
+            Polyline = crv; // Cannot chamfer a simple line
             return;
         }
 
@@ -111,7 +111,7 @@ public class Script_Instance : GH_ScriptInstance
 
         // 6. Core Variable Chamfer Logic
         List<Point3d> newPts = new List<Point3d>();
-        int chamferCounter = 0; // Tracks how many chamfers we've applied to cycle through 'Dist'
+        int chamferCounter = 0; // Tracks how many chamfers we've applied to cycle through 'Distances'
 
         for (int v = 0; v < end; v++)
         {
@@ -132,7 +132,7 @@ public class Script_Instance : GH_ScriptInstance
                 continue;
             }
 
-            // Get the specific distance for this operation, looping if 'Dist' is shorter than the corners
+            // Get the specific distance for this operation, looping if 'Distances' is shorter than the corners
             double currentDist = dists[chamferCounter % dists.Count];
             chamferCounter++;
 
@@ -193,17 +193,17 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 7. Output the final Polyline Curve
-        PLine = new Polyline(cleanPts);
+        Polyline = new Rhino.Geometry.Polyline(cleanPts);
     }
 
   // ---------------------------------------------------------------- pin tooltips
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The polyline. Other curves are first converted to a polyline. Item access.");
-    TipPin(Component.Params.Input, "Dist", "Chamfer distance, measured from the corner along each edge. List access.");
-    TipPin(Component.Params.Input, "Idx", "Which corners (vertex numbers, 0 = first; -1 = last). Empty → every corner. List access.");
-    TipPin(Component.Params.Output, "PLine", "The polyline with the chosen corners chamfered.");
+    TipPin(Component.Params.Input, "Curve", "The polyline. Other curves are first converted to a polyline. Item access.");
+    TipPin(Component.Params.Input, "Distances", "Chamfer distance, measured from the corner along each edge. List access.");
+    TipPin(Component.Params.Input, "Indices", "Which corners (vertex numbers, 0 = first; -1 = last). Empty → every corner. List access.");
+    TipPin(Component.Params.Output, "Polyline", "The polyline with the chosen corners chamfered.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

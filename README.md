@@ -97,15 +97,15 @@ From a **point**, a **direction vector** and a **length**, makes three lines:
 
 | Output | Line |
 |---|---|
-| `Line` | Centered on the point: half the length each way (total length = `L`) |
-| `PosLine` | From the point, length `L` in the vector direction |
-| `NegLine` | From the point, length `L` in the opposite direction |
+| `Line` | Centered on the point: half the length each way (total length = `Length`) |
+| `PositiveLine` | From the point, length `Length` in the vector direction |
+| `NegativeLine` | From the point, length `Length` in the opposite direction |
 
 | Input | Access | Meaning |
 |---|---|---|
-| `P` | tree | Points |
-| `V` | tree | Direction vectors — only the direction is used, not their length |
-| `L` | tree | Lengths |
+| `Point` | tree | Points |
+| `Vector` | tree | Direction vectors — only the direction is used, not their length |
+| `Length` | tree | Lengths |
 
 **How the inputs are matched**
 - Item by item within each branch, like native Grasshopper components: a
@@ -130,7 +130,7 @@ arc, circle, ellipse, elliptical arc, polycurve or other.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | tree | The curves (a single curve or a list works too) |
+| `Curve` | tree | The curves (a single curve or a list works too) |
 
 | Output | Meaning |
 |---|---|
@@ -170,21 +170,21 @@ arc, circle, ellipse, elliptical arc, polycurve or other.
 
 Finds the corners of a polyline whose inside angle is **within a range** (min to
 max). For example, find every corner between 80° and 100° to check for right
-angles. To find **sharp corners**, start the range at 0: `Dom = 0 To 1.6` finds
+angles. To find **sharp corners**, start the range at 0: `Domain = 0 To 1.6` finds
 every corner up to about 92°.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | item | A polyline (a list works; you get one branch per curve) |
-| `Dom` | item | Angle range as a domain, **in radians**, min and max included |
+| `Curve` | item | A polyline (a list works; you get one branch per curve) |
+| `Domain` | item | Angle range as a domain, **in radians**, min and max included |
 
 | Output | Meaning |
 |---|---|
-| `P` | The corner points whose angle is within `Dom` |
-| `N` | At each of those corners, the direction splitting the angle in half, pointing inside the shape |
-| `T` | Where each corner is on the curve (curve parameter) |
+| `Point` | The corner points whose angle is within `Domain` |
+| `Normal` | At each of those corners, the direction splitting the angle in half, pointing inside the shape |
+| `Tangent` | Where each corner is on the curve (curve parameter) |
 
-**Example:** an L-shape with `Dom = 4.6 To 4.8` (≈ 264°–275°) → only the concave inside corner (270°).
+**Example:** an L-shape with `Domain = 4.6 To 4.8` (≈ 264°–275°) → only the concave inside corner (270°).
 
 **Good to know**
 - **Closed polylines:** the real inside angle is used, 0–360°. The concave
@@ -203,32 +203,32 @@ every corner up to about 92°.
 **File:** `AdaptiveDivide.cs` &middot; v0.0.1
 
 Divides a curve **adaptively**: more points where it bends a lot, fewer
-where it is nearly straight. The result is a polyline that stays within `Tol`
+where it is nearly straight. The result is a polyline that stays within `Tolerance`
 of the curve using as few points as possible.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | item | The curve to divide (NURBS, polycurve, line, arc, circle …) |
-| `ForcePts` | list | Optional points — the division always includes the closest point on the curve to each |
-| `CullIdx` | list | Optional indices of points to remove from the result; negative counts from the end (`-1` = last) |
-| `Tol` | item | Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01 |
-| `MaxSeg` | item | Max number of polyline segments. Unplugged or 0 → 100; at least 4 |
+| `Curve` | item | The curve to divide (NURBS, polycurve, line, arc, circle …) |
+| `ForcePoints` | list | Optional points — the division always includes the closest point on the curve to each |
+| `CullIndices` | list | Optional indices of points to remove from the result; negative counts from the end (`-1` = last) |
+| `Tolerance` | item | Max gap allowed between the curve and the polyline. Unplugged or 0 → 0.01 |
+| `MaxSegments` | item | Max number of polyline segments. Unplugged or 0 → 100; at least 4 |
 
 | Output | Meaning |
 |---|---|
-| `Pts` | The division points, in order along the curve |
-| `PLine` | The polyline through those points |
+| `Points` | The division points, in order along the curve |
+| `Polyline` | The polyline through those points |
 
 **How it works**
-1. Start with 4 equal segments, plus the `ForcePts` locations.
+1. Start with 4 equal segments, plus the `ForcePoints` locations.
 2. Find the segment that is furthest from the curve and split it at that spot.
-3. Repeat until every segment is within `Tol`, or `MaxSeg` is reached.
+3. Repeat until every segment is within `Tolerance`, or `MaxSegments` is reached.
 
 **Good to know**
 - For a closed curve the polyline is closed too.
-- `CullIdx` is applied last, to the finished list of points.
+- `CullIndices` is applied last, to the finished list of points.
 - The gap is checked at 3 spots per segment, so a very small wiggle between
-  two of them can occasionally be missed; lowering `Tol` catches it.
+  two of them can occasionally be missed; lowering `Tolerance` catches it.
 
 ---
 
@@ -241,16 +241,16 @@ and joins everything into one curve. Optionally closes it.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Pts` | tree | The points, in order. **One curve per branch** |
-| `ArcStartIdx` | list | Point number where each arc starts (0 = first point) |
-| `ArcEndIdx` | list | Point number where each arc ends — paired with `ArcStartIdx` (1st start ↔ 1st end …) |
+| `Points` | tree | The points, in order. **One curve per branch** |
+| `ArcStartIndices` | list | Point number where each arc starts (0 = first point) |
+| `ArcEndIndices` | list | Point number where each arc ends — paired with `ArcStartIndices` (1st start ↔ 1st end …) |
 | `Close` | item | True → adds a straight segment back to the first point |
 
 | Output | Meaning |
 |---|---|
-| `Crv` | One joined curve per branch, same branch paths as `Pts` |
+| `Curve` | One joined curve per branch, same branch paths as `Points` |
 
-**Example:** 7 points, `ArcStartIdx = 2`, `ArcEndIdx = 4` → straight 0→1→2,
+**Example:** 7 points, `ArcStartIndices = 2`, `ArcEndIndices = 4` → straight 0→1→2,
 an arc from point 2 through point 3 to point 4, then straight 4→5→6.
 
 **How each arc is made**
@@ -264,7 +264,7 @@ an arc from point 2 through point 3 to point 4, then straight 4→5→6.
 **Good to know**
 - No arc inputs → a plain polyline.
 - The same arc ranges are used for every branch.
-- If `ArcStartIdx` and `ArcEndIdx` have different counts, no arcs are made
+- If `ArcStartIndices` and `ArcEndIndices` have different counts, no arcs are made
   and the component shows a warning.
 - Repeated points in a row are skipped.
 - A branch with fewer than 2 points gives an empty item.
@@ -280,19 +280,19 @@ ones you pick — each with its own distance.
 
 | Input | Access | Meaning |
 |---|---|---|
-| `Crv` | item | The polyline. Other curves are first converted to a polyline |
-| `Dist` | list | Chamfer distance, measured from the corner along each edge |
-| `Idx` | list | Which corners (vertex numbers, 0 = first; `-1` = last). Empty → every corner |
+| `Curve` | item | The polyline. Other curves are first converted to a polyline |
+| `Distances` | list | Chamfer distance, measured from the corner along each edge |
+| `Indices` | list | Which corners (vertex numbers, 0 = first; `-1` = last). Empty → every corner |
 
 | Output | Meaning |
 |---|---|
-| `PLine` | The chamfered polyline |
+| `Polyline` | The chamfered polyline |
 
-**Which distance goes where:** the 1st chamfered corner uses `Dist[0]`, the
-2nd uses `Dist[1]`, and so on. If `Dist` is shorter, it starts again from
-`Dist[0]`. One value → the same chamfer everywhere.
+**Which distance goes where:** the 1st chamfered corner uses `Distances[0]`, the
+2nd uses `Distances[1]`, and so on. If `Distances` is shorter, it starts again from
+`Distances[0]`. One value → the same chamfer everywhere.
 
-**Example:** a rectangle, `Idx = [0, 2]`, `Dist = [50, 100]` → corner 0 cut
+**Example:** a rectangle, `Indices = [0, 2]`, `Distances = [50, 100]` → corner 0 cut
 by 50, corner 2 cut by 100, corners 1 and 3 untouched.
 
 **Good to know**

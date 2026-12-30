@@ -19,13 +19,13 @@ using Grasshopper.Kernel.Data;
 
 public class Script_Instance : GH_ScriptInstance
 {
-  // Crv is tree access, so item, list and tree input all work and the
-  // input's branch paths are kept. (As "object Crv", a list arrived as
+  // Curve is tree access, so item, list and tree input all work and the
+  // input's branch paths are kept. (As "object Curve", a list arrived as
   // List<object> and a tree as DataTree<object>, which matched neither
   // IList<Curve> nor DataTree<Curve> -- so list/tree input fell through
   // to "Invalid Input".)
   private void RunScript(
-		DataTree<Curve> Crv,
+		DataTree<Rhino.Geometry.Curve> Curve,
 		ref object Type,
 		ref object Lines,
 		ref object Polylines,
@@ -62,11 +62,11 @@ public class Script_Instance : GH_ScriptInstance
       : 0.001;
 
     // --- Classification ---
-    if (Crv != null)
+    if (Curve != null)
     {
-      foreach (GH_Path path in Crv.Paths)
+      foreach (GH_Path path in Curve.Paths)
       {
-        foreach (Curve crv in Crv.Branch(path))
+        foreach (Rhino.Geometry.Curve crv in Curve.Branch(path))
         {
           if (crv == null)
           {
@@ -111,7 +111,7 @@ public class Script_Instance : GH_ScriptInstance
   // PolylineCurve/PolyCurve), so a degree-1 NURBS polyline -- common from
   // imports and many Grasshopper operations -- came out as "Other", and a
   // 2-point PolylineCurve was called "Polyline" instead of "Line".
-  private string Classify(Curve crv, double tol)
+  private string Classify(Rhino.Geometry.Curve crv, double tol)
   {
     // Straight curve of any kind (LineCurve, 2-point polyline, straight NURBS)
     if (crv.IsLinear(tol)) return "Line";
@@ -137,7 +137,7 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Crv", "The curves (a single curve or a list works too). Tree access.");
+    TipPin(Component.Params.Input, "Curve", "The curves (a single curve or a list works too). Tree access.");
     TipPin(Component.Params.Output, "Type", "The type name of every curve, in input order.");
     TipPin(Component.Params.Output, "Lines", "Curves that are straight lines.");
     TipPin(Component.Params.Output, "Polylines", "Polylines with 3 or more points.");

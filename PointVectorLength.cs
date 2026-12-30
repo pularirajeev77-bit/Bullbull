@@ -7,8 +7,8 @@
   Description:
     Creates three types of lines from a point, vector, and length:
       • Line     – Centered line (± L/2 about P)
-      • PosLine  – From P in +V direction (length L)
-      • NegLine  – From P in –V direction (length L)
+      • PositiveLine  – From P in +V direction (length L)
+      • NegativeLine  – From P in –V direction (length L)
     Fully adaptive to Item / List / Tree input.
     Preserves branch structure (if input is grafted → outputs grafted).
 */
@@ -26,12 +26,12 @@ public class Script_Instance : GH_ScriptInstance
   // (object), so wiring a list of vectors or lengths made Grasshopper run
   // the whole component once per item and duplicate every output.
   private void RunScript(
-		DataTree<object> P,
-		DataTree<object> V,
-		DataTree<object> L,
+		DataTree<object> Point,
+		DataTree<object> Vector,
+		DataTree<object> Length,
 		ref object Line,
-		ref object PosLine,
-		ref object NegLine)
+		ref object PositiveLine,
+		ref object NegativeLine)
   {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -44,16 +44,16 @@ public class Script_Instance : GH_ScriptInstance
     var posTree  = new DataTree<object>();
     var negTree  = new DataTree<object>();
 
-    var ptsTree  = ToTree<Point3d>(P);
-    var vecsTree = ToTree<Vector3d>(V);
-    var lensTree = ToTree<double>(L);
+    var ptsTree  = ToTree<Point3d>(Point);
+    var vecsTree = ToTree<Vector3d>(Vector);
+    var lensTree = ToTree<double>(Length);
 
     if (ptsTree.BranchCount == 0 || vecsTree.BranchCount == 0 || lensTree.BranchCount == 0)
     {
       this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Connect all inputs (P, V, L)");
       Line = lineTree;
-      PosLine = posTree;
-      NegLine = negTree;
+      PositiveLine = posTree;
+      NegativeLine = negTree;
       return;
     }
 
@@ -117,8 +117,8 @@ public class Script_Instance : GH_ScriptInstance
     }
 
     Line    = lineTree;
-    PosLine = posTree;
-    NegLine = negTree;
+    PositiveLine = posTree;
+    NegativeLine = negTree;
   }
 
   private DataTree<T> ToTree<T>(DataTree<object> input)
@@ -156,12 +156,12 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "P", "Points the lines start from (tree). Tree access.");
-    TipPin(Component.Params.Input, "V", "Direction vectors — only the direction is used, not their length. Tree access.");
-    TipPin(Component.Params.Input, "L", "Length of each line (tree). Tree access.");
-    TipPin(Component.Params.Output, "Line", "Centered on the point: half the length each way (total length = L)");
-    TipPin(Component.Params.Output, "PosLine", "From the point, length L in the vector direction.");
-    TipPin(Component.Params.Output, "NegLine", "From the point, length L in the opposite direction.");
+    TipPin(Component.Params.Input, "Point", "Points the lines start from (tree). Tree access.");
+    TipPin(Component.Params.Input, "Vector", "Direction vectors — only the direction is used, not their length. Tree access.");
+    TipPin(Component.Params.Input, "Length", "Length of each line (tree). Tree access.");
+    TipPin(Component.Params.Output, "Line", "Centered on the point: half the length each way (total length = Length)");
+    TipPin(Component.Params.Output, "PositiveLine", "From the point, long in the vector direction.");
+    TipPin(Component.Params.Output, "NegativeLine", "From the point, long in the opposite direction.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.

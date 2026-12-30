@@ -6,10 +6,10 @@
 
   Description:
     Creates joined curves (polyline + arc segments) branch-wise.
-    • If arc ranges are given (ArcStartIdx, ArcEndIdx) → arcs are fitted.
+    • If arc ranges are given (ArcStartIndices, ArcEndIndices) → arcs are fitted.
     • Otherwise → pure polyline.
     • Optionally closes the curve based on the 'Close' boolean.
-    • Preserves input tree structure of Pts.
+    • Preserves input tree structure of Points.
 */
 
 using System;
@@ -23,18 +23,18 @@ using Grasshopper.Kernel;
 public class Script_Instance : GH_ScriptInstance
 {
     // Inputs:
-    //   Pts         - points, tree access: one curve is made per branch
-    //   ArcStartIdx - point index where each arc starts (same for every branch)
-    //   ArcEndIdx   - point index where each arc ends, paired with ArcStartIdx
+    //   Points         - points, tree access: one curve is made per branch
+    //   ArcStartIndices - point index where each arc starts (same for every branch)
+    //   ArcEndIndices   - point index where each arc ends, paired with ArcStartIndices
     //   Close       - true: close the curve back to the first point
     // Output:
-    //   Crv         - one joined curve per branch (null for branches with < 2 points)
+    //   Curve         - one joined curve per branch (null for branches with < 2 points)
     private void RunScript(
-		DataTree<Point3d> Pts,
-		List<int> ArcStartIdx,
-		List<int> ArcEndIdx,
+		DataTree<Point3d> Points,
+		List<int> ArcStartIndices,
+		List<int> ArcEndIndices,
 		bool Close,
-		ref object Crv)
+		ref object Curve)
     {
     SetPinTips();   // pin tooltips (kept up to date, matched by name)
 
@@ -50,38 +50,38 @@ public class Script_Instance : GH_ScriptInstance
 
         try
         {
-            if (Pts == null || Pts.BranchCount == 0)
+            if (Points == null || Points.BranchCount == 0)
             {
                 // Warning balloon + empty tree. Before, the text
-                // "⚠ Empty input Pts tree." was sent out as if it were
+                // "⚠ Empty input Points tree." was sent out as if it were
                 // a curve, which breaks anything downstream.
-                this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Empty input Pts tree.");
-                Crv = resultTree;
+                this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "Empty input Points tree.");
+                Curve = resultTree;
                 return;
             }
 
             // Collect arc ranges into a modern C# tuple list
             var arcRanges = new List<(int start, int end)>();
-            if (ArcStartIdx != null && ArcEndIdx != null)
+            if (ArcStartIndices != null && ArcEndIndices != null)
             {
-                if (ArcStartIdx.Count == ArcEndIdx.Count)
+                if (ArcStartIndices.Count == ArcEndIndices.Count)
                 {
-                    for (int j = 0; j < ArcStartIdx.Count; j++)
-                        arcRanges.Add((ArcStartIdx[j], ArcEndIdx[j]));
+                    for (int j = 0; j < ArcStartIndices.Count; j++)
+                        arcRanges.Add((ArcStartIndices[j], ArcEndIndices[j]));
                 }
                 else
                 {
                     // Before: all arcs were silently dropped
                     this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
-                        "ArcStartIdx and ArcEndIdx have different counts - no arcs made.");
+                        "ArcStartIndices and ArcEndIndices have different counts - no arcs made.");
                 }
             }
 
             // 3. Process each branch independently
-            for (int b = 0; b < Pts.BranchCount; b++)
+            for (int b = 0; b < Points.BranchCount; b++)
             {
-                GH_Path path = Pts.Path(b);
-                List<Point3d> pts = Pts.Branch(b);
+                GH_Path path = Points.Path(b);
+                List<Point3d> pts = Points.Branch(b);
 
                 if (pts == null || pts.Count < 2)
                 {
@@ -89,7 +89,7 @@ public class Script_Instance : GH_ScriptInstance
                     continue;
                 }
 
-                var segments = new List<Curve>();
+                var segments = new List<Rhino.Geometry.Curve>();
                 int i = 0;
 
                 while (i < pts.Count - 1)
@@ -163,7 +163,7 @@ public class Script_Instance : GH_ScriptInstance
                 }
 
                 // Join segments back into a single curve per branch
-                Curve[] joined = Curve.JoinCurves(segments, tol);
+                Rhino.Geometry.Curve[] joined = Rhino.Geometry.Curve.JoinCurves(segments, tol);
                 if (joined != null && joined.Length > 0)
                 {
                     if (joined.Length > 1)
@@ -184,17 +184,17 @@ public class Script_Instance : GH_ScriptInstance
         }
 
         // 4. Final Assignment
-        Crv = resultTree;
+        Curve = resultTree;
     }
 
     // Adds a straight segment, skipping zero-length ones. Before, two
     // identical points in a row made Line.ToNurbsCurve() return null; the
     // null went into JoinCurves, which threw -- and that error wiped out the
     // curves of every branch after it, not just the one with the duplicate.
-    private void AddLine(List<Curve> segments, Point3d a, Point3d b, double tol)
+    private void AddLine(List<Rhino.Geometry.Curve> segments, Point3d a, Point3d b, double tol)
     {
         if (a.DistanceTo(b) <= tol) return;
-        Curve c = new Line(a, b).ToNurbsCurve();
+        Rhino.Geometry.Curve c = new Line(a, b).ToNurbsCurve();
         if (c != null) segments.Add(c);
     }
 
@@ -202,11 +202,11 @@ public class Script_Instance : GH_ScriptInstance
   private void SetPinTips()
   {
     if (Component == null || !PinsChanged()) return;
-    TipPin(Component.Params.Input, "Pts", "The points, in order. One curve per branch. Tree access.");
-    TipPin(Component.Params.Input, "ArcStartIdx", "Point number where each arc starts (0 = first point). List access.");
-    TipPin(Component.Params.Input, "ArcEndIdx", "Point number where each arc ends — paired with ArcStartIdx (1st start ↔ 1st end …). List access.");
+    TipPin(Component.Params.Input, "Points", "The points, in order. One curve per branch. Tree access.");
+    TipPin(Component.Params.Input, "ArcStartIndices", "Point number where each arc starts (0 = first point). List access.");
+    TipPin(Component.Params.Input, "ArcEndIndices", "Point number where each arc ends — paired with ArcStartIndices (1st start ↔ 1st end …). List access.");
     TipPin(Component.Params.Input, "Close", "True → adds a straight segment back to the first point. Item access.");
-    TipPin(Component.Params.Output, "Crv", "One joined curve per branch, same branch paths as Pts.");
+    TipPin(Component.Params.Output, "Curve", "One joined curve per branch, same branch paths as Points.");
   }
 
   // Match pins by Name (the script variable), fall back to NickName.
