@@ -101,9 +101,7 @@ structure and type - as text/values you can panel out or use downstream.
 **Good to know**
 - Planarity is checked at the model tolerance (with a fallback when no document
   is open, so it no longer crashes headless).
-- This is a data/reporting tool rather than a viewport display; it lives here on
-  the `display` branch by request, but fits the `curves` branch topically - say
-  the word to move it.
+- This is a data/reporting tool rather than a viewport display.
 
 ---
 
