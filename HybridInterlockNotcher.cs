@@ -1,7 +1,7 @@
 // Grasshopper Script Instance
-// Hybrid Interlock Notcher (Pro) - v2.1 (2026-10-03) - Rajeev Pulari
-// Rhino 8 | Grasshopper C# Script. Branch: Bullbull/shape
-// v2.1 fixes: see README (input-goo lookup with nulls, metadata wipe,
+// HybridInterlockNotcher - v0.0.1 (2026-10-03) - Rajeev Pulari
+// Rhino 8 | Grasshopper C# Script. Branch: Bullbull/Shape
+// Fixes: see README (input-goo lookup with nulls, metadata wipe,
 // 1.001 retry scale shifting the seat, silent failed cuts, tooltips).
 #region Usings
 using System;
@@ -38,7 +38,7 @@ public class Script_Instance : GH_ScriptInstance
 /*
 ================================================================================
 Visual Meta Data:
-- Component Name : Hybrid Interlock Notcher (Pro)   v2.1
+- Component Name : HybridInterlockNotcher v0.0.1
 - Author         : Rajeev Pulari
 - Category       : Intersect
 - Subcategory    : Shape
@@ -107,7 +107,7 @@ Notch axis derivation (per joint, in priority order):
     {
         // Set Component Metadata for Rhino 8 (kept up to date) and reset per-solve counters
         SetMetadata();
-        Component.Message = "Free-Axis Notch Matrix";
+        Component.Message = "HybridInterlockNotcher v0.0.1";
         _jointCount = 0;
         _failedCuts = 0;
 
@@ -214,7 +214,7 @@ Notch axis derivation (per joint, in priority order):
                 _failedCuts + " cut(s) failed (boolean could not be solved) - those members were left uncut at that joint. " +
                 "Check for bad/open geometry or try a slightly different Tolerance.");
         }
-        Component.Message = "Free-Axis Notch Matrix\n" + _jointCount + " joint(s)" +
+        Component.Message = "HybridInterlockNotcher v0.0.1\n" + _jointCount + " joint(s)" +
                             (_failedCuts > 0 ? ", " + _failedCuts + " failed" : "");
 
         // 5. Final 1-to-1 Output Assigments
@@ -1194,7 +1194,7 @@ Notch axis derivation (per joint, in priority order):
     // METADATA / HELPERS
     // ==========================================================================
 
-    private static readonly string[] InputNames = { "BaseBreps", "CutterBreps", "AddBreps" };
+    private static readonly string[] InputNames = { "BaseBreps", "CutterBreps. List access.", "AddBreps. List access." };
     private static readonly string[] HelperKeys = { "Name", "Color", "LayerIndex" };
 
     /// <summary>Input pin by script name (falls back to its index).</summary>
@@ -1224,21 +1224,21 @@ Notch axis derivation (per joint, in priority order):
     {
         if (Component == null || !PinsChanged()) return;
 
-        Component.Name = "Hybrid Interlock Notcher";
-        Component.NickName = "Hybrid Interlock";
+        Component.Name = "HybridInterlockNotcher";
+        Component.NickName = "HybridInterlockNotcher";
         Component.Description =
             "Cuts 3D interlocking (egg-crate / lap) notches between Base, Cutter and optional Add Breps " +
             "in any orientation. Works on solids and open surfaces, measures every joint on the uncut input, " +
-            "keeps names/colours and can replace the originals in Rhino. Rajeev Pulari, v2.1.";
+            "keeps names/colours and can replace the originals in Rhino. Rajeev Pulari, v0.0.1.";
 
         var ins = Component.Params.Input;
-        SetTip(ins, "BaseBreps", "Primary members (list). Keep the POSITIVE side of each joint axis - the slot opens from below.");
-        SetTip(ins, "CutterBreps", "Crossing members (list). Keep the NEGATIVE side of each joint axis - the slot opens from above.");
-        SetTip(ins, "AddBreps", "Optional third members (list) that get a two-sided H-notch, web centred on the joint.");
-        SetTip(ins, "Gap", "Clearance along the joint axis between mating parts. 0 = flush.");
-        SetTip(ins, "AddGap", "Web height left on AddBreps, centred on the joint. 0 = AddBreps cut clean through.");
-        SetTip(ins, "Tolerance", "Extra slot width (in-plane clearance). 0 = 10 x model tolerance.");
-        SetTip(ins, "Bake", "Connect a Button. On press: replaces referenced inputs in Rhino, or adds the result for internal geometry.");
+        SetTip(ins, "BaseBreps", "Primary members (list). Keep the POSITIVE side of each joint axis - the slot opens from below. List access.");
+        SetTip(ins, "CutterBreps", "Crossing members (list). Keep the NEGATIVE side of each joint axis - the slot opens from above. List access.");
+        SetTip(ins, "AddBreps", "Optional third members (list) that get a two-sided H-notch, web centred on the joint. List access.");
+        SetTip(ins, "Gap", "Clearance along the joint axis between mating parts. 0 = flush. Item access.");
+        SetTip(ins, "AddGap", "Web height left on AddBreps, centred on the joint. 0 = AddBreps cut clean through. Item access.");
+        SetTip(ins, "Tolerance", "Extra slot width (in-plane clearance). 0 = 10 x model tolerance. Item access.");
+        SetTip(ins, "Bake", "Connect a Button. On press: replaces referenced inputs in Rhino, or adds the result for internal geometry. Item access.");
 
         var outs = Component.Params.Output;
         SetTip(outs, "SlottedBases", "Notched BaseBreps, 1:1 with the input (name/colour kept).");

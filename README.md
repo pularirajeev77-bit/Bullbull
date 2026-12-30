@@ -1,22 +1,8 @@
-# Bullbull - `shape` branch
+# Bullbull - Shape
 
 C# script components for **Rhino 8 Grasshopper**: shape / joinery tools.
 
-Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEXT) &middot;
-[`Vector`](https://github.com/pularirajeev77-bit/Bullbull/tree/Vector) &middot;
-[`curves`](https://github.com/pularirajeev77-bit/Bullbull/tree/curves) &middot;
-[`utility`](https://github.com/pularirajeev77-bit/Bullbull/tree/utility) &middot;
-[`point`](https://github.com/pularirajeev77-bit/Bullbull/tree/point) &middot;
-[`surface`](https://github.com/pularirajeev77-bit/Bullbull/tree/surface) &middot;
-[`Plane`](https://github.com/pularirajeev77-bit/Bullbull/tree/Plane) &middot;
-[`Layers`](https://github.com/pularirajeev77-bit/Bullbull/tree/Layers) &middot;
-[`display`](https://github.com/pularirajeev77-bit/Bullbull/tree/display) &middot;
-[`SpaceFrame`](https://github.com/pularirajeev77-bit/Bullbull/tree/SpaceFrame) &middot;
-[`Creation`](https://github.com/pularirajeev77-bit/Bullbull/tree/Creation) &middot;
-[`Tree`](https://github.com/pularirajeev77-bit/Bullbull/tree/Tree) &middot;
-[`TitleBlock`](https://github.com/pularirajeev77-bit/Bullbull/tree/TitleBlock) &middot;
-[`intersect`](https://github.com/pularirajeev77-bit/Bullbull/tree/intersect) &middot;
-[`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main) (overview)
+Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/main)
 
 ## How to use a script
 
@@ -29,13 +15,13 @@ Other branches: [`TEXT`](https://github.com/pularirajeev77-bit/Bullbull/tree/TEX
 
 | Component | File | What it does |
 |---|---|---|
-| [Hybrid Interlock](#hybrid-interlock) | `HybridInterlockNotcher.cs` | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
+| [HybridInterlockNotcher](#hybridinterlocknotcher) | `HybridInterlockNotcher.cs` | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
 
 ---
 
-## Hybrid Interlock
+## HybridInterlockNotcher
 
-**File:** `HybridInterlockNotcher.cs` &middot; Component name: *Hybrid Interlock Notcher* &middot; v2.1
+**File:** `HybridInterlockNotcher.cs` &middot; v0.0.1
 
 Cuts **interlocking notches** wherever Base and Cutter members cross - egg-crate ribs,
 waffle structures, half-lap beams - in **any orientation**, on **closed solids or open
@@ -97,7 +83,7 @@ measured on the **uncut** input, so earlier cuts never shift later joints.
 
 ### Changelog
 
-**v2.1** (2026-10-03)
+**v0.0.1** (2026-10-03)
 - **Wrong input attributes with null items:** the input lookup skipped nulls (`AllData(true)`),
   so after a null every later member got the name/colour/bake id of the *next* input. Nulls
   are now kept so indices line up; the input pins are found by name.
