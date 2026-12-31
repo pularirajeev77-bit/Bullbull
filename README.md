@@ -195,7 +195,7 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 
 | Code | Version | What it does |
 |---|---|---|
-| [BullbullCalculation](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/BullbullCalculation.cs) | 0.0.1 | Weight, area and volume of solids (Breps) |
+| [Calculator](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/Calculator.cs) | 0.0.1 | Weight, area and volume of solids (Breps) |
 | [ClusterInspector](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/ClusterInspector.cs) | 0.0.1 | Reads (and optionally overwrites) a named cluster's internal field |
 | [CreateFolder](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/CreateFolder.cs) | 0.0.1 | Creates a folder on disk when toggled on |
 | [DeleteFiles](https://github.com/pularirajeev77-bit/Bullbull/blob/Utility/DeleteFiles.cs) | 0.0.1 | Deletes files of one extension from a folder |
@@ -221,8 +221,8 @@ branch with its codes and a full guide. Click a branch or a code below to open i
 
 ## Versions
 
-Every code starts at 0.0.1. Each later change to a code raises its own number by one
-(0.0.2, 0.0.3 and so on), in the code, in its branch guide and in the tables above.
+Nothing here is officially released yet: every code is under test and stays at 0.0.1,
+also after changes, until the official release.
 The commit history of each file shows what changed.
 
 ## Naming
