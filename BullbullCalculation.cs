@@ -1,7 +1,7 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 0.0.2  (2026-12-31)
+  Version: 0.0.1  (2026-12-31)
   Component: BullbullCalculation
   Description:
     Calculates weight (kg), area (m²), and volume (m³) from Breps.
@@ -29,10 +29,10 @@ public class Script_Instance : GH_ScriptInstance
     {
         // 1. Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data streams
-        bool newComponent = this.Component != null && this.Component.Message != "BullbullCalculation v0.0.2";
+        bool newComponent = this.Component != null && this.Component.Message != "BullbullCalculation v0.0.1";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Message = "BullbullCalculation v0.0.2";
+            this.Component.Message = "BullbullCalculation v0.0.1";
             if (newComponent) this.Component.NickName = "BullbullCalculation";
             this.Component.Name = "BullbullCalculation";
             this.Component.Description = "Weight, area and volume of solids (Breps).";
