@@ -18,7 +18,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 
 | Component | File | What it does |
 |---|---|---|
-| [BullbullCalculation](#bullbullcalculation) | `BullbullCalculation.cs` | Weight, area and volume of solids (Breps) |
+| [Calculator](#calculator) | `Calculator.cs` | Weight, area and volume of solids (Breps) |
 | [RemoveThroughHoles](#removethroughholes) | `RemoveThroughHoles.cs` | Removes through holes from Brep faces by size or index |
 | [PartSize](#partsize) | `PartSize.cs` | Length, width and height of a box |
 | [CreateFolder](#createfolder) | `CreateFolder.cs` | Creates a folder on disk when toggled on |
@@ -30,9 +30,9 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 
 ---
 
-## BullbullCalculation
+## Calculator
 
-**File:** `BullbullCalculation.cs` &middot; v0.0.1
+**File:** `Calculator.cs` &middot; v0.0.1
 
 For each solid (Brep), works out its **weight, surface area and volume** in
 metric units. Useful for quick material take-offs and mass estimates.
