@@ -32,7 +32,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 
 ## BullbullCalculation
 
-**File:** `BullbullCalculation.cs` &middot; v0.0.1
+**File:** `BullbullCalculation.cs` &middot; v0.0.2
 
 For each solid (Brep), works out its **weight, surface area and volume** in
 metric units. Useful for quick material take-offs and mass estimates.

@@ -1,7 +1,7 @@
 /*
   Author: Rajeev Pulari + ChatGPT
   Rhino 8 | Grasshopper C#
-  Version: 0.0.1  (2026-04-05)
+  Version: 0.0.2  (2026-12-31)
   Component: BullbullCalculation
   Description:
     Calculates weight (kg), area (m²), and volume (m³) from Breps.
@@ -17,7 +17,7 @@ using Grasshopper.Kernel.Data;
 public class Script_Instance : GH_ScriptInstance
 {
     // Professional Signature: Strongly Typed Inputs for Rhino 8
-    // Outputs: out object Wt, out object Area, out object Volume, out object VolumeRaw
+    // Outputs: ref object Weight, ref object Area, ref object Volume, ref object VolumeRaw
     private void RunScript(
 		List<Brep> Breps,
 		double Density,
@@ -29,10 +29,10 @@ public class Script_Instance : GH_ScriptInstance
     {
         // 1. Set Component Metadata (Rhino 8 Native)
         // Check prevents unnecessary UI refreshes which can disrupt data streams
-        bool newComponent = this.Component != null && this.Component.Message != "BullbullCalculation v0.0.1";
+        bool newComponent = this.Component != null && this.Component.Message != "BullbullCalculation v0.0.2";
         if (this.Component != null && (PinsChanged() | newComponent))
         {
-            this.Component.Message = "BullbullCalculation v0.0.1";
+            this.Component.Message = "BullbullCalculation v0.0.2";
             if (newComponent) this.Component.NickName = "BullbullCalculation";
             this.Component.Name = "BullbullCalculation";
             this.Component.Description = "Weight, area and volume of solids (Breps).";
@@ -46,6 +46,9 @@ public class Script_Instance : GH_ScriptInstance
             SetTip(this.Component.Params.Output, 1, "Area",       "Surface area in square metres (m2).");
             SetTip(this.Component.Params.Output, 2, "Volume",        "Volume in cubic metres (m3).");
             SetTip(this.Component.Params.Output, 3, "VolumeRaw",     "Volume in the model's own units, before conversion.");
+
+            // The built-in "out" text pin is not needed: errors show on the component.
+            HideOutPin();
         }
 
         // 2. Initialize Output Lists
@@ -128,8 +131,9 @@ public class Script_Instance : GH_ScriptInstance
         }
         catch (Exception ex)
         {
-            // Professional error reporting to the component "out" window
-            Print("Error in Bullbull_Calculation: " + ex.Message);
+            // Errors show as a warning balloon on the component itself
+            if (this.Component != null)
+                this.Component.AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "BullbullCalculation: " + ex.Message);
             Weight = Area = Volume = VolumeRaw = null;
             return;
         }
@@ -139,6 +143,28 @@ public class Script_Instance : GH_ScriptInstance
         Area = areas;
         Volume = volumes;
         VolumeRaw = raws;
+    }
+
+    // Turns off Rhino 8's built-in "out" text pin (same as right-click >
+    // Standard Output/Error Parameter). Pins must not change while Grasshopper is
+    // calculating, so the switch is made just before the next solution.
+    private void HideOutPin()
+    {
+        IGH_Component comp = this.Component;
+        GH_Document doc = this.GrasshopperDocument;
+        if (comp == null || doc == null) return;
+
+        var outSwitch = comp.GetType().GetProperty("UsingStandardOutputParam");
+        if (outSwitch == null || !outSwitch.CanWrite || !true.Equals(outSwitch.GetValue(comp, null))) return;
+
+        doc.ScheduleSolution(5, d =>
+        {
+            outSwitch.SetValue(comp, false, null);
+            var pins = comp as IGH_VariableParameterComponent;
+            if (pins != null) pins.VariableParameterMaintenance();
+            comp.Params.OnParametersChanged();
+            comp.ExpireSolution(false);
+        });
     }
 
     // Sets the name, nickname and hover tooltip of one input/output pin,
