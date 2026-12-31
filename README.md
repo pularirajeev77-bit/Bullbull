@@ -18,6 +18,7 @@ Back to the index: [`main`](https://github.com/pularirajeev77-bit/Bullbull/tree/
 | [HybridInterlockNotcher](#hybridinterlocknotcher) | `HybridInterlockNotcher.cs` | 3D interlocking (egg-crate / lap) notches between crossing members, any orientation, solids or surfaces |
 | [SplitRecess](#splitrecess) | `SplitRecess.cs` | Cuts a recess (width x depth, straight or sloped walls) into a surface or solid along every line where split surfaces cross it |
 | [GrpMould](#grpmould) | `GrpMould.cs` | GRP (fibreglass) female mould for hand lay-up from a product shape: foam plug, split dams, mould pieces with bolted flanges, GRP part and pull directions |
+| [EdgeLeaders](#edgeleaders) | `EdgeLeaders.cs` | Measures from centre marks square to panel edges, lays the lines onto the panels, cuts the edges into pieces and labels every length with leaders |
 
 ---
 
@@ -209,3 +210,54 @@ model units are.
 - Output `GRPPart` is named `GrpPart` (PascalCase).
 - `Print()` messages now show as component warnings and remarks; name, description and tooltips added.
 - Compiled against the Rhino 8 libraries; not yet run in Rhino - test in Grasshopper.
+
+---
+
+## EdgeLeaders
+
+**File:** `EdgeLeaders.cs` &middot; v0.0.1
+
+Measures from centre marks to panel edges. From each mark, one line runs square (in plan) to each
+side it can see square-on, is laid onto the panel surface and stops exactly at the edge point in 3D.
+The edges are then cut at every measurement, corner and joint into pieces, and every length is labelled
+with a leader in the current dimension style. Two bake buttons write the results: one for the lines,
+curves and their leaders, one for the edge pieces and their leaders. Press both after changing the marks.
+
+| Input | Access | Meaning |
+|---|---|---|
+| `CentreMarks` | list | Centre marks: points, cross lines or plugs, as geometry or Rhino object ids |
+| `Panels` | list | Panels: Breps, surfaces or extrusions, as geometry or ids. Holes are filled before projecting |
+| `Edges` | list | Edges to measure to: curves, as geometry or ids. Joined, then split at corners and joints |
+| `BakeLeaders` | item (button) | Bakes straight lines, measured curves and their leaders. Replaces the old ones unless `KeepLeaders` is on |
+| `BakePieceLeaders` | item (button) | Bakes the edge pieces and their leaders. With `KeepLeaders` on, only the pieces of the edges given now are replaced |
+| `UseLineLength` | item (toggle) | On: curve leaders show the straight LINE length. Off (default): the CURVE length along the surface |
+| `KeepLeaders` | item (toggle) | On: keeps everything baked before and adds the new ones. Pieces are cut at all kept curves. Off (default): both buttons replace everything they baked before |
+| `LeaderLength` | item (number) | Distance from the edge to each leader's text, in model units. Empty = 14.4 x text height. Leaders are only ever lengthened to stay clear |
+
+| Output | Access | Meaning |
+|---|---|---|
+| `Lines` | list | Straight lines from each mark to its edge point (+50 past the edge) |
+| `LineLengths` | list | 3D length of each straight line |
+| `Curves` | list | Measured curves on the panel surface, mark to edge |
+| `CurveLengths` | list | Length of each measured curve along the surface |
+| `Leaders` | list | Leaders of the measured curves (preview copy) |
+| `FilledPanels` | list | The panels with their holes filled |
+| `Pieces` | list | The edges cut at every measurement, corner and joint |
+| `PieceLengths` | list | Length of each edge piece |
+| `PieceLeaders` | list | Leaders of the edge pieces (preview copy) |
+
+**Layers** (created when baking): `Annotation::Lines`, `Annotation::Curves`, `Annotation::LineLeader`
+(or `Annotation::CurveLeader` when `UseLineLength` is off), `Annotation::Mark` (one point per centre mark),
+`Annotation::Pieces`, `Annotation::PieceLeader`.
+
+**Notes**
+- Press `BakeLeaders` and `BakePieceLeaders` together so all leaders come from the same layout. With
+  `KeepLeaders` on, press `BakeLeaders` first, then `BakePieceLeaders`.
+- Piece leaders show a live `CurveLength` field, so they update when the piece changes.
+- Leaders use the current Rhino dimension style (linked, no overrides); size and spacing scale with its text height.
+- Leaders are kept off the panels in plan and clear of each other and of all measured curves. A leader that
+  still clashes or sits over a panel is counted in the report line; check those by eye.
+- Not compiled here (no Rhino) - test in Grasshopper.
+
+**Changelog**
+- **v0.0.1** (2026-12-28) - Added to this branch. Metadata and tooltips set on the first run.
